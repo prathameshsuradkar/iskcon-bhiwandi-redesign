@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer a Puja — ISKCON Bhiwandi</title>
+  <meta name="description" content="Book special pujas and archana offerings at the lotus feet of Sri Sri Radha Madhava online. Join our daily Zoom live arati.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    .puja-catalog {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .puja-card {
+      background: var(--white);
+      border: var(--light-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+    }
+    .puja-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+    .puja-card-img {
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .puja-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .puja-card-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .puja-card-body h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .puja-card-body p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    .puja-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--light-border);
+    }
+    .puja-price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+    .puja-book-btn {
+      padding: 0.45rem 1.1rem;
+      border-radius: 50px;
+      background: var(--gold);
+      color: var(--dark-bg);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .puja-book-btn:hover {
+      background: var(--crimson);
+      color: var(--white);
+      box-shadow: 0 4px 10px rgba(159, 29, 33, 0.2);
+    }
+    @media (max-width: 991px) {
+      .puja-catalog {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 576px) {
+      .puja-catalog {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html" class="active">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html" class="active">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER HEADER -->
+  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.9)), url('images/raj_bhog_offering.jpg'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="label" style="color:var(--gold)">Sacred Service</span>
+      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Offer a Puja <em>Online</em></h1>
+      <div class="sacred-divider"><span>🛕</span></div>
+    </div>
+  </section>
+
+  <!-- LIVE ZOOM PUJA DETAILS -->
+  <section class="section bg-warm" style="padding: 4rem 0;">
+    <div class="container">
+      <div class="zoom-info reveal">
+        <div class="zoom-icon">🎥</div>
+        <div class="zoom-text">
+          <h4>Join Daily Zoom Raj Bhog Arati</h4>
+          <p>Every single day at 12:30 PM, join the temple zoom stream to witness the offerings live and receive arati blessings in your home. Meeting ID: 885-321-4478 | Passcode: 108</p>
+        </div>
+        <div style="margin-left:auto; flex-shrink:0;">
+          <a href="https://zoom.us" target="_blank" class="btn btn-primary btn-shine" style="padding: 0.65rem 1.4rem; font-size: 0.72rem;">Join Zoom Live</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUJA SELECTION CATALOG -->
+  <section class="section" style="background-color: var(--light-bg);">
+    <div class="container">
+      
+      <div class="section-header reveal">
+        <span class="label">Sponsorship Options</span>
+        <h2>Select Your Sacred Offering</h2>
+        <div class="sacred-divider"><span>🌸</span></div>
+        <p>Book special offerings to be made in your name. You will receive holy prasadam and deity charanamrita by post, along with booking confirmation.</p>
+      </div>
+
+      <div class="puja-catalog reveal">
+        
+        <!-- Card 1 -->
+        <div class="puja-card">
+          <div class="puja-card-img"><img src="images/deity_altar.jpg" alt="Altar Flower Puja"></div>
+          <div class="puja-card-body">
+            <h3>Daily Altar Flower Seva</h3>
+            <p>Sponsor fresh flower garlands and altar arrangements for Sri Sri Radha Madhava's daily morning dress.</p>
+            <div class="puja-card-footer">
+              <span class="puja-price">₹1,100</span>
+              <a href="#bookingForm" class="puja-book-btn" onclick="selectPuja('Daily Altar Flower Seva', 1100)">Book Seva</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="puja-card">
+          <div class="puja-card-img"><img src="images/raj_bhog_offering.jpg" alt="Raj Bhog offering"></div>
+          <div class="puja-card-body">
+            <h3>Radha Madhava Raj Bhog Offering</h3>
+            <p>Sponsor the complete midday vegetarian bhog offering, featuring various sweetmeats, subjis, and rice.</p>
+            <div class="puja-card-footer">
+              <span class="puja-price">₹5,100</span>
+              <a href="#bookingForm" class="puja-book-btn" onclick="selectPuja('Radha Madhava Raj Bhog Offering', 5100)">Book Seva</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="puja-card">
+          <div class="puja-card-img"><img src="images/deity_radha_madhava.jpg" alt="Special Archana Puja"></div>
+          <div class="puja-card-body">
+            <h3>Special Archana & Altar Puja</h3>
+            <p>Individual Archana offering performed by the temple pujari reciting gotra and names at the lotus feet.</p>
+            <div class="puja-card-footer">
+              <span class="puja-price">₹501</span>
+              <a href="#bookingForm" class="puja-book-btn" onclick="selectPuja('Special Archana & Altar Puja', 501)">Book Seva</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Booking Form -->
+      <div class="contact-grid" id="bookingForm" style="margin-top: 5rem;">
+        
+        <div class="contact-info reveal">
+          <span class="label">Offerings Details</span>
+          <h2>Submit Gotra & Name</h2>
+          <div class="sacred-divider" style="margin: 1rem 0; justify-content: flex-start;"><span>🛕</span></div>
+          <p>Please enter details of the family members for whom the prayers should be offered. You will be redirected to the secure page to complete the seva contribution.</p>
+          <div class="contact-details-list">
+            <div class="contact-item">
+              <div class="contact-item-icon">📑</div>
+              <div>
+                <h4>Prasadam Shipping</h4>
+                <p>Divine sweets, dry fruits, tulsi leaves, and sacred thread (Raksha Sutra) will be shipped to your address in India.</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🛡️</div>
+              <div>
+                <h4>80G Exemption</h4>
+                <p>All online puja bookings are eligible for 80G tax benefit receipt under the ISKCON Trust.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-box reveal reveal-d2">
+          <h3>Puja Booking Details</h3>
+          <form action="donation-form.html" method="GET" id="actualBookingForm">
+            
+            <div class="form-row">
+              <label for="pujaSelect">Selected Seva Option</label>
+              <select name="cause" id="pujaSelect" onchange="adjustAmount()">
+                <option value="deity">Daily Altar Flower Seva — ₹1,100</option>
+                <option value="deity">Radha Madhava Raj Bhog Offering — ₹5,100</option>
+                <option value="deity">Special Archana & Altar Puja — ₹501</option>
+              </select>
+            </div>
+            
+            <input type="hidden" name="amount" id="hiddenAmount" value="1100">
+
+            <div class="form-2col">
+              <div class="form-row">
+                <label for="devoteeName">Devotee Full Name</label>
+                <input type="text" name="name" id="devoteeName" placeholder="Full Name" required>
+              </div>
+              <div class="form-row">
+                <label for="devoteeGotra">Gotra (If known)</label>
+                <input type="text" name="gotra" id="devoteeGotra" placeholder="e.g. Kashyap / Shandilya">
+              </div>
+            </div>
+
+            <div class="form-2col">
+              <div class="form-row">
+                <label for="offeringDate">Date of Offering</label>
+                <input type="date" name="date" id="offeringDate" required>
+              </div>
+              <div class="form-row">
+                <label for="devoteeNakshatra">Nakshatra / Rashi</label>
+                <input type="text" name="rashi" id="devoteeNakshatra" placeholder="e.g. Ashwini / Mesha">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="devoteePhone">Contact Mobile</label>
+              <input type="tel" name="phone" id="devoteePhone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+            
+            <button type="submit" class="donate-submit-btn">Proceed to Sponsor Page 🙏</button>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPIRITUAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR (ELEGANT SVG OUTLINES) -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+  <script>
+    function selectPuja(name, price) {
+      const select = document.getElementById('pujaSelect');
+      const hidden = document.getElementById('hiddenAmount');
+      
+      // Loop select option to match text
+      for(let i=0; i<select.options.length; i++) {
+        if (select.options[i].text.includes(name)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      hidden.value = price;
+      
+      // Smooth scroll to form
+      const bookingForm = document.getElementById('bookingForm');
+      window.scrollTo({
+        top: bookingForm.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    }
+
+    function adjustAmount() {
+      const select = document.getElementById('pujaSelect');
+      const hidden = document.getElementById('hiddenAmount');
+      
+      if (select.selectedIndex === 0) hidden.value = "1100";
+      else if (select.selectedIndex === 1) hidden.value = "5100";
+      else if (select.selectedIndex === 2) hidden.value = "501";
+    }
+  </script>
+</body>
+</html>

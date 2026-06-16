@@ -1,0 +1,456 @@
+﻿=========================================
+IMAGE INDEX: 1
+--- BEFORE ---
+t-grid,.founder-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .imm-grid{grid-template-columns:1fr;}
+  .sched-grid{grid-template-columns:1fr 1fr;}
+  .video-grid,.blog-grid,.testi-grid{grid-template-columns:1fr 1fr;}
+  .insta-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr;gap:2rem;}
+  .form-2col{grid-template-columns:1fr;}
+  .hero-scroll{display:none;}
+  .section{padding:4rem 0;}
+}
+@media(max-width:480px){
+  .quick-grid{grid-template-columns:repeat(2,1fr);}
+  .video-grid,.blog-grid,.testi-grid{grid-template-columns:1fr;}
+  .insta-grid{grid-template-columns:repeat(2,1fr);}
+  .sched-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-top" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      
+--- AFTER ---
+ src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtoAAALaCAIAAACAjGNkAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAEAAElEQVR42uz9aZMl2XElCB5VvWb2Ft+X2CMjV+SCxEIALHJYLFazp7p6WmRGpGfmR858nPnQMt1TIlMssqrYVUWCBEksCSD3zNjD97eY2VXV+XDN3nseEZlYiExEhN8jjkCkh0e4P3tm95579OhRQUZGxnMKghAkwKyCjBC8MvsW8H3iM/iMUAjMId1XBxADAPxZegX9/1H/cxJAKMPQDARwGZwNhH3Hq8C/RDGEHTB00L+OUIJDaS5wBcCLf5cBeqZebEZGxpeA8yXIyHhe2YgDgBkAwBzu4yCvjjbefv0bl7aHwcEAA9w95fYcbc0xRj6/TgXg6mD9m6++favaColmMAGAO1SXzCYj
+
+=========================================
+IMAGE INDEX: 2
+--- BEFORE ---
+ service</p></a>
+      <a href="#puja" class="quick-card reveal"><div class="q-icon">📚</div><h4>Courses</h4><p>Bhakti Yoga &amp; Gita studies</p></a>
+      <a href="#annadaan" class="quick-card reveal reveal-d1"><div class="q-icon">🍛</div><h4>Food for Life</h4><p>Annadaan prasadam seva</p></a>
+      <a href="#puja" class="quick-card reveal reveal-d2"><div class="q-icon">🎵</div><h4>Kirtan at Home</h4><p>Host a devotional session</p></a>
+      <a href="#connect" class="quick-card reveal reveal-d3"><div class="q-icon">🌐</div><h4>Connect</h4><p>Join our community</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:var(--cream);">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img-wrap reveal">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCALuA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABAUDBgECBwAI/8QAURAAAgEDAwIEAwQIAgcFBwALAQIDAAQRBRIhMUEGEyJRFGFxMoGRoQcVI0JSscHRM2IWJHKCkuHwQ1OisvEXJTQ1Y3ODk0QmVFXCJzZFZLP/xAAbAQACAwEBAQAAAAAAAAAAAAACAwEEBQAGB//EADkRAAICAQMDAwIDBgcAAwEBAQECAAMRBBIhBTFBEyJRYXEUMoEGI5GhscEVM0JS0eHwJEPxFlOS/9oADAMBAAIRAxEAPwD55EEWMb6z5EakeokfKskgVjJc4Xt1JppIAxiNwJsILcDktWfJg7FqibKscZZayrg1ykZnYElMcGPssawIYM8K2D1rTdk4UE14FicbcH58VO4fE7aJN5Vv3Q/jW6xWwH2T+NDDKyEFs/fmphyKYhB8TsSQR2nQofxrJjs8Y2H7zULEfShwdznJwB70TOE5wIOIf5NoR9huP81bG3tgmVhJ+rUAGDONvA7CjliOKfVqFI/IIJTPmbLFZgg
+
+=========================================
+IMAGE INDEX: 3
+--- BEFORE ---
+tat-box"><div class="stat-num">365</div><div class="stat-lbl">Days Open</div></div>
+          <div class="stat-box"><div class="stat-num">∞</div><div class="stat-lbl">Divine Grace</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMMERSIONS / DARSHAN PROGRAMS -->
+<section class="section immersions" id="darshan">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Upcoming Immersions</span>
+      <h2 style="color:var(--white);">Daily Darshan &amp;<br>Sacred Programs</h2>
+      <div class="gold-bar"></div>
+      <p style="color:rgba(255,255,255,.5);">Immerse yourself in the three pillars of devotional life at ISKCON Bhiwandi.</p>
+    </div>
+    <div class="imm-grid">
+      <a href="#schedule" class="imm-card reveal">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCALuA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABAUDBgECBwAI/8QAURAAAgEDAwIEAwQIAgcFBwALAQIDAAQRBRIhMUEGEyJRFGFxMoGRoQcVI0JSscHRM2IWJHKCkuHwQ1OisvEXJTQ1Y3ODk0QmVFXCJzZFZLP/xAAbAQACAwEBAQAAAAAAAAAAAAACAwEEBQAGB//EADkRAAICAQMDAwIDBgcAAwEBAQECAAMRBBIhBTFBEyJRYXEUMoEGI5GhscEVM0JS0eHwJEPxFlOS/9oADAMBAAIRAxEAPwD55EEWMb6z5EakeokfKskgVjJc4Xt1JppIAxiNwJsILcDktWfJg7FqibKscZZayrg1ykZnYElMcGPssawIYM8K2D1rTdk4UE14FicbcH58VO4fE7aJN5Vv3Q/jW6xWwH2T+NDDKyEFs/fmphyKYhB8TsSQR2nQofxrJjs8Y2H7zULEfShwdznJwB70TOE5wIOIf5NoR9huP81bG3tgmVhJ+rUAGDONvA7CjliOKfVqFI/IIJTPmbLFZgg
+
+=========================================
+IMAGE INDEX: 4
+--- BEFORE ---
+LwB5bzardkHNH2/hOw4aQNNj+NifyqVrHgSDYcyrtNYRBI9puljGFV/WB93c0bateXWBbWyxp7kBB+VXK20OzgXCQxgfJaNTTrcf9mv4U3Z8wN0ox8O6ndPue8SIE9FG40baeEIkfdPJJOfeRuPwq4rbQqeIxW/kRHqgrgoEjdEP6jiRAEG0L0UHj8KLjMCRhfLww4wetMmtoTzs/Oo/grdmBMfI5BzRceJE1jCAA7AD8ql80DqK8bWMHgEffWDaoRg5/GuzOmfN9mrxk55IqP4WMH977mrf4VCMgsP96uzOnt3q+VZzWnwoHR2H31sLbj/FeuzOmd1ZDA961Nt/9V61+FfPE7D6gVInSTODWwbjmofIk6Cc/hWRDL/335VOZE3J4rG41HLFMi58wH5YqHExGd6/hXZkycsK8G4ofZL1LishH/jrszoUG45rdSOuaFCSNwGH31rvmXjcKGRD9wHetC/NAtPKP4a186U9l/OunQ84zXqXtdSL7V6unT//2Q==" alt="Daily Darshan — Sri Sri Radha Madhava">
+        <div class="imm-overlay"></div>
+        <div class="imm-label"><div class="imm-cat">Every Day</div><div class="imm-title">Daily<br>Darshan</div></div>
+      </a>
+      <a href="#events" class="imm-card reveal reveal-d1">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAJYA4QDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQIDBAYHAQAI/8QASxAAAgEDAwIEAwYEAwYFAwALAQIDAAQRBRIhBjETQVFhInGBBxQjMpGhQlKxwRVi0RYkM3Lh8EOCkqLxJTRTF2OywkQ1VGRzg9L/xAAcAQABBQEBAQAAAAAAAAAAAAAEAAECAwUGBwj/xAA8EQABBAAEAwYFAwQCAQQDAQABAAIDEQQSITEFQVETImFxgfAykaGxwRQj0QZC4fEVM1IkNGJyJbLCQ//aAAwDAQACEQMRAD8A1cDinAK7tPnS1WrVWFwA0oCugUoDFMnScV3Ax86728q4cUyS4a9XcV3aciknSfKk4pzbiuAc0kkgjnNJKbhjHFOkVw/CaSSH3GhabdndPYW8hP8AEYwD+o5qG/SWn94GurU//qZ2A/Q5FHVAIOSRXslaYgFSBIQJdB1CBQLbW7jI7eMgb+mKYvv9obS0czXNncwryTtKtVmDZPbFQNdIGi3R2lx4bZAPtUcoUg4oK888dqZJkVQq7uDnNUy
+
+=========================================
+IMAGE INDEX: 5
+--- BEFORE ---
+Gc9zXq9SpSCdJCnjiubjg16vVJMkbjmuFufM5r1eqSS7kkZJpJB4IP0r1ep0kncN+Dn9O9L4z716vUky9yRXMGvV6nTr2Mdq8V3AgjvXq9SSKae0CAtH8JPOPI1GErKdrjDe9er1MVILxcKy5B5/au7wBkng16vUk6UMHtwK9tAU5869XqSQTTuF44xUWS6ydsa7j7V6vU1J1z7q84/Hb4T/CvFS4reOJMKuAPKvV6p0opZ4xtximpIhIOR/wBK9XqdMm2kaE8kuD5edc8YSAmNhj9xXq9Tc0lC1DVbXTLdpbmZVRfNqomsdaXepn7vpiGGI8GZvzH/AJRXq9TFIale0foy8v5TcXe+PdyXk5dvl6VeNM0W201AsMQQ+bdyfma9XqlSSJSTRQIQcDHOap2u9dW9rM9tZR/e7gcfCfhHzNer1InWlFU9bTVepb7xJg0xJ8vhjQf3q5aT0jbWO15sTzDkMwwF+Q8q9XqhVmlM6bI4tiiDAjJ+XFer1eqwNCpzFf/Z" alt="Harinaam Sankirtan & Festivals">
+        <div class="imm-overlay"></div>
+        <div class="imm-label"><div class="imm-cat">Weekly</div><div class="imm-title">Harinaam<br>Sankirtan ↗</div></div>
+      </a>
+      <a href="#events" class="imm-card reveal reveal-d2">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAOQA+gDASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABQYDBAcCAQAI/8QAVhAAAQMDAgQDBQYDBAYIBAAPAQIDBAAFERIhBhMxQSJRYQcUMnGBFSNCkaGxUsHRFjNiciQ0gpLh8BclQ1NzorLxNWODkyZEVFXSNoTCCGR0lLNFVv/EABsBAAIDAQEBAAAAAAAAAAAAAAIDAQQFAAYH/8QANxEAAgIBBAEEAQIFAgUFAQEAAQIAAxEEEiExQQUTIlEyFGEjQnGBoTORFVKxwdEGJOHw8WJD/9oADAMBAAIRAxEAPwADzfIivQ6MbGgfvh8xXSZqgOorP2kS3mG+Z610HRjqKB+/eav1r7331H50QBM7MOB4HvXaXNutAROOd1E1M1OyMA712IMOB3PevuZ60MTI2zmu0vgnc12J0MxyZD6EIBJJ2SKJyIslMZtD7gZj5BPg1b5yKAW95BlNhRwCcZPanFqK60yht1w9MaSrI+W9CV5ibJ4xPfKkIATlKionGdj2PpUkhKG1pKnkKK9ylI+H6muY1vbYlKe
+
+=========================================
+IMAGE INDEX: 6
+--- BEFORE ---
+v class="sched-card reveal reveal-d1"><div class="sched-time">4:30 PM</div><div class="sched-name">Utthapana Arati</div><div class="sched-desc">Lord awakens from His afternoon rest</div></div>
+      <div class="sched-card reveal reveal-d2"><div class="sched-time">6:45 PM</div><div class="sched-name">Sandhya Arati</div><div class="sched-desc">Evening devotional program &amp; kirtan</div></div>
+      <div class="sched-card reveal reveal-d3"><div class="sched-time">8:30 PM</div><div class="sched-name">Shayana Arati</div><div class="sched-desc">Final arati as Lord retires for the night</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ONLINE PUJA -->
+<section class="section online-puja" id="puja">
+  <div class="container">
+    <div class="puja-grid">
+      <div class="puja-img reveal">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAOQA+gDASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABQYDBAcCAQAI/8QAVhAAAQMDAgQDBQYDBAYIBAAPAQIDBAAFERIhBhMxQSJRYQcUMnGBFSNCkaGxUsHRFjNiciQ0gpLh8BclQ1NzorLxNWODkyZEVFXSNoTCCGR0lLNFVv/EABsBAAIDAQEBAAAAAAAAAAAAAAIDAQQFAAYH/8QANxEAAgIBBAEEAQIFAgUFAQEAAQIAAxEEEiExQQUTIlEyFGEjQnGBoTORFVKxwdEGJOHw8WJD/9oADAMBAAIRAxEAPwADzfIivQ6MbGgfvh8xXSZqgOorP2kS3mG+Z610HRjqKB+/eav1r7331H50QBM7MOB4HvXaXNutAROOd1E1M1OyMA712IMOB3PevuZ60MTI2zmu0vgnc12J0MxyZD6EIBJJ2SKJyIslMZtD7gZj5BPg1b5yKAW95BlNhRwCcZPanFqK60yht1w9MaSrI+W9CV5ibJ4xPfKkIATlKionGdj2PpUkhKG1pKnkKK9ylI+H6muY1vbYlKe
+
+=========================================
+IMAGE INDEX: 7
+--- BEFORE ---
+p:1rem;flex-wrap:wrap;margin-top:1.7rem;">
+          <a href="#donate" class="btn-gold">Sponsor a Meal</a>
+          <a href="#annadaan" class="btn-outline-light">Learn About Annadaan</a>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-stat"><div class="impact-num">500+</div><div class="impact-lbl">Meals Daily</div></div>
+          <div class="impact-stat"><div class="impact-num">12+</div><div class="impact-lbl">Years of Seva</div></div>
+          <div class="impact-stat"><div class="impact-num">₹51</div><div class="impact-lbl">Feeds One Child</div></div>
+          <div class="impact-stat"><div class="impact-num">100%</div><div class="impact-lbl">Sattvic Prasadam</div></div>
+        </div>
+      </div>
+      <div class="annadaan-img reveal reveal-d2">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAKaA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABQYDBAECBwAI/8QAVRAAAgECBAQDBQYDBgIGCAENAQIDBBEABRIhBhMxQSJRYRQycYGRByNCobHBFVLRJDNicuHwFoI0Q1OSovEXJTVEVHOywtImY4OTRWRGVXSjw9Pi/8QAHAEAAQUBAQEAAAAAAAAAAAAAAwECBAUGAAcI/8QAOxEAAgIBAwMCBAQFBAIBBQEBAQIAAxEEEiEFMUETURQiMmEVcZGhBiNCgbFSwdHwM+HxFiRDU2I0cv/aAAwDAQACEQMRAD8A7lmdRqqoEYabHz33wWJKwDv0wtSlqzigIP7uC23mfPDJMPugO+BIckmPYcCRVQAy6T4XxXyVQKZmFrluuNM0qGiyph1djpW3fHslg0UAIYkm5JPc4Qn+YJ39MuSEcwk9MCiL5wtvPBAi/huRgdSlnz0llIA2AOEs5IEcvAMNSdBgfWxhImYHcm9r4JSC9sD6+4gtta4wR+0YveW6L/oSHptjCqTqN7bYzRH+xIbb2xo8pQb
+
+=========================================
+IMAGE INDEX: 8
+--- BEFORE ---
+INTERLUDE -->
+<div class="sloka-sec">
+  <div class="sloka-ring"></div><div class="sloka-ring"></div>
+  <div class="container">
+    <div class="sloka-content reveal">
+      <p class="sloka-text">"Always think of Me, become My devotee, worship Me and bow down to Me. Thus you will come to Me without fail. I promise you this because you are My very dear friend."</p>
+      <div class="gold-bar"></div>
+      <p class="sloka-trans">The Lord's eternal promise to every sincere soul — given with love, unconditionally, across all ages.</p>
+      <span class="sloka-src">— Bhagavad Gita 18.65</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER / SRILA PRABHUPADA -->
+<section class="section founder-sec">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-img reveal">
+        
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAU0A+gDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAj/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJtAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+=========================================
+IMAGE INDEX: 9
+--- BEFORE ---
+� Donate Securely Now</button>
+        <div class="trust-badges">
+          <div class="trust-badge"><div class="trust-dot"></div>SSL Secured</div>
+          <div class="trust-badge"><div class="trust-dot"></div>80G Eligible</div>
+          <div class="trust-badge"><div class="trust-dot"></div>Instant Receipt</div>
+          <div class="trust-badge"><div class="trust-dot"></div>FCRA Registered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED -->
+<section class="section-sm social-feed" id="gallery">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:2.5rem;">
+      <span class="label">Latest from Instagram</span>
+      <h2>@iskconbhiwandi</h2>
+    </div>
+    <div class="insta-grid reveal">
+      <div class="insta-item">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCALuA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABAUDBgECBwAI/8QAURAAAgEDAwIEAwQIAgcFBwALAQIDAAQRBRIhMUEGEyJRFGFxMoGRoQcVI0JSscHRM2IWJHKCkuHwQ1OisvEXJTQ1Y3ODk0QmVFXCJzZFZLP/xAAbAQACAwEBAQAAAAAAAAAAAAACAwEEBQAGB//EADkRAAICAQMDAwIDBgcAAwEBAQECAAMRBBIhBTFBEyJRYXEUMoEGI5GhscEVM0JS0eHwJEPxFlOS/9oADAMBAAIRAxEAPwD55EEWMb6z5EakeokfKskgVjJc4Xt1JppIAxiNwJsILcDktWfJg7FqibKscZZayrg1ykZnYElMcGPssawIYM8K2D1rTdk4UE14FicbcH58VO4fE7aJN5Vv3Q/jW6xWwH2T+NDDKyEFs/fmphyKYhB8TsSQR2nQofxrJjs8Y2H7zULEfShwdznJwB70TOE5wIOIf5NoR9huP81bG3tgmVhJ+rUAGDONvA7CjliOKfVqFI/IIJTPmbLFZgg
+
+=========================================
+IMAGE INDEX: 10
+--- BEFORE ---
+gX9kZCB+9RjkwO0Vz7GRvLVmIH7qk1V3S+S6K/BztCxyw2HP3V0C51FIY/wBnCFx0xSafVbq7l8uMhf8AaNLsrU94aMR2iCazubgILWydWRdqvcEKoz3x1NS2/hiwW3xqF3JO3UrGdq1YoNAuLwB5bzardkHNH2/hOw4aQNNj+NifyqVrHgSDYcyrtNYRBI9puljGFV/WB93c0bateXWBbWyxp7kBB+VXK20OzgXCQxgfJaNTTrcf9mv4U3Z8wN0ox8O6ndPue8SIE9FG40baeEIkfdPJJOfeRuPwq4rbQqeIxW/kRHqgrgoEjdEP6jiRAEG0L0UHj8KLjMCRhfLww4wetMmtoTzs/Oo/grdmBMfI5BzRceJE1jCAA7AD8ql80DqK8bWMHgEffWDaoRg5/GuzOmfN9mrxk55IqP4WMH977mrf4VCMgsP96uzOnt3q+VZzWnwoHR2H31sLbj/FeuzOmd1ZDA961Nt/9V61+FfPE7D6gVInSTODWwbjmofIk6Cc/hWRDL/335VOZE3J4rG41HLFMi58wH5YqHExGd6/hXZkycsK8G4ofZL1LishH/jrszoUG45rdSOuaFCSNwGH31rvmXjcKGRD9wHetC/NAtPKP4a186U9l/OunQ84zXqXtdSL7V6unT//2Q==" alt="Sri Sri Radha Madhava Darshan"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAJYA4QDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQIDBAYHAQAI/8QASxAAAgEDAwIEAwYEAwYFAwALAQIDAAQRBRIhBjETQVFhInGBBxQjMpGhQlKxwRVi0RYkM3Lh8EOCkqLxJTRTF2OywkQ1VGRzg9L/xAAcAQABBQEBAQAAAAAAAAAAAAAEAAECAwUGBwj/xAA8EQABBAAEAwYFAwQCAQQDAQABAAIDEQQSITEFQVETImFxgfAykaGxwRQj0QZC4fEVM1IkNGJyJbLCQ//aAAwDAQACEQMRAD8A1cDinAK7tPnS1WrVWFwA0oCugUoDFMnScV3Ax86728q4cUyS4a9XcV3aciknSfKk4pzbiuAc0kkgjnNJKbhjHFOkVw/CaSSH3GhabdndPYW8hP8AEYwD+o5qG/SWn94GurU//qZ2A/Q5FHVAIOSRXslaYgFSBIQJdB1CBQLbW7jI7eMgb+mKYvv9obS0czXNncwryTtKtVmDZPbFQNdIGi3R2lx4bZAPtUcoUg4oK888dqZJkVQq7uDnNUy
+
+=========================================
+IMAGE INDEX: 11
+--- BEFORE ---
+wKlBVU8DFer1XDQKpcLnNILZFer1MkkluDTZlBr1epk6SZOMU2z8cGvV6knTRmOfam3kBPJr1eqNp0y7ZpmRzjI7ivV6kUkjxxjPYVFmvo1bYp3P6KMmvV6oEqQFpn/AHqZuwjT9TSlgVTk/Gc9zXq9SpSCdJCnjiubjg16vVJMkbjmuFufM5r1eqSS7kkZJpJB4IP0r1ep0kncN+Dn9O9L4z716vUky9yRXMGvV6nTr2Mdq8V3AgjvXq9SSKae0CAtH8JPOPI1GErKdrjDe9er1MVILxcKy5B5/au7wBkng16vUk6UMHtwK9tAU5869XqSQTTuF44xUWS6ydsa7j7V6vU1J1z7q84/Hb4T/CvFS4reOJMKuAPKvV6p0opZ4xtximpIhIOR/wBK9XqdMm2kaE8kuD5edc8YSAmNhj9xXq9Tc0lC1DVbXTLdpbmZVRfNqomsdaXepn7vpiGGI8GZvzH/AJRXq9TFIale0foy8v5TcXe+PdyXk5dvl6VeNM0W201AsMQQ+bdyfma9XqlSSJSTRQIQcDHOap2u9dW9rM9tZR/e7gcfCfhHzNer1InWlFU9bTVepb7xJg0xJ8vhjQf3q5aT0jbWO15sTzDkMwwF+Q8q9XqhVmlM6bI4tiiDAjJ+XFer1eqwNCpzFf/Z" alt="Festival at ISKCON Bhiwandi"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAOQA+gDASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABQYDBAcCAQAI/8QAVhAAAQMDAgQDBQYDBAYIBAAPAQIDBAAFERIhBhMxQSJRYQcUMnGBFSNCkaGxUsHRFjNiciQ0gpLh8BclQ1NzorLxNWODkyZEVFXSNoTCCGR0lLNFVv/EABsBAAIDAQEBAAAAAAAAAAAAAAIDAQQFAAYH/8QANxEAAgIBBAEEAQIFAgUFAQEAAQIAAxEEEiExQQUTIlEyFGEjQnGBoTORFVKxwdEGJOHw8WJD/9oADAMBAAIRAxEAPwADzfIivQ6MbGgfvh8xXSZqgOorP2kS3mG+Z610HRjqKB+/eav1r7331H50QBM7MOB4HvXaXNutAROOd1E1M1OyMA712IMOB3PevuZ60MTI2zmu0vgnc12J0MxyZD6EIBJJ2SKJyIslMZtD7gZj5BPg1b5yKAW95BlNhRwCcZPanFqK60yht1w9MaSrI+W9CV5ibJ4xPfKkIATlKionGdj2PpUkhKG1pKnkKK9ylI+H6muY1vbYlKe
+
+=========================================
+IMAGE INDEX: 12
+--- BEFORE ---
+qT/8ADpY+bZrk2+5g49xlD/6Z/pRq1B4nYeexH37Zh2GoNyQc84gEp+WelXpXEd2uEYsznWJiCMDnMpJHyPUUNVEuPQwJH/2lVx7rM6mE/wDRB/pSCumDfHucDZ9yEMEnavuWU7ahUqm5YGoRHkjz0GoymWT4mXc/5D/Smh6V6nYY9z3SpO4OK6SHD1VkVCpD+Blh76ivMO4/1dz8jUC+uTsMug4T8RNaL7M5OYUhrIwHdh8x/wAKzBIl5wGVjP8Ahp39nMaezdXXHUaWSnG5/F2/SlazVLbVsEmupgcma214HNY79aKt+NII70KYyqr8dwp8J+lYTHxLU7ebBBBGaDzbK3LB6pV2I6j60e1BRr0YHYVAnRIkWa7xshgiSjyWcH8xQObDvKjj7NI8+9akQMdKhKQTvSBpqy2cQzYTMqVw0JK9cqKsrx1Vuatx+F4reCGMfLNaSW0nsK4LCM7IH5VYCASNxiL/AGbjaSUtnPlXsfhKIpWVsZyc5IzT3ykYxpFectI2AxU7RIDGLjXC8JCMCOgfIYqF/g6K6SU+E9sjNNaQBtivcDyqQBJ3RHf4AYdGyk59BX0bgRMdaVIX09OtPGAK+wDUbRO3GBYlhLIGAn8qMR4qkADFWUDbrUgVp7mpAxIJzOm0FIwa+r0LGa+qZE//2Q==" alt="Raj Bhog Offering"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAKaA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABQYDBAECBwAI/8QAVRAAAgECBAQDBQYDBgIGCAENAQIDBBEABRIhBhMxQSJRYRQycYGRByNCobHBFVLRJDNicuHwFoI0Q1OSovEXJTVEVHOywtImY4OTRWRGVXSjw9Pi/8QAHAEAAQUBAQEAAAAAAAAAAAAAAwECBAUGAAcI/8QAOxEAAgIBAwMCBAQFBAIBBQEBAQIAAxEEEiEFMUETURQiMmEVcZGhBiNCgbFSwdHwM+HxFiRDU2I0cv/aAAwDAQACEQMRAD8A7lmdRqqoEYabHz33wWJKwDv0wtSlqzigIP7uC23mfPDJMPugO+BIckmPYcCRVQAy6T4XxXyVQKZmFrluuNM0qGiyph1djpW3fHslg0UAIYkm5JPc4Qn+YJ39MuSEcwk9MCiL5wtvPBAi/huRgdSlnz0llIA2AOEs5IEcvAMNSdBgfWxhImYHcm9r4JSC9sD6+4gtta4wR+0YveW6L/oSHptjCqTqN7bYzRH+xIbb2xo8pQb
+
+=========================================
+IMAGE INDEX: 13
+--- BEFORE ---
+lzCuEkruFYgBmJtvgKsRyIYjI5ifUSVFNUlqcGBF2KhzZWv1t69/LENTV1UjT3kkjliF41I0lr9gRcf6d8MvE8af8QyjQtjThiLdTfrgCYozl9Q5RS4GzW3G+Jy4OOJFJIgjKM/qWNXFWUMrJ4UV44mW5OxO3bucEa1JTQwzqpiqddpEtqTTuQL23/wBcW8uUfxKY2Fwrb4KUuyREdSN/XY4ezAHIEGBngxdqZ62qiielp6emqlj25cezgdL3+GLEE5jni9qoJJpioJjjW4v32Iuu/mcMmURoJpgEUAJHtbzBvi8QBTuw2a/XvhnqnviKa/GYnZxHDV0jU0LyUlWwLpFLGHUMB0JI6nzwHlWrpmp0dJBI0ShtEQDtIe9txtvuMO+bgaQ1hfUN8AuJVUTUcgUaxqAa248Pngi2lhgxrVgcwLS5tG+aRUuY0kBeIoWmWRjdTve/p3wbkm4XzCtquTW6LAJffxDuRcXIJwCmRA6sFXUQLm25wRzCGIwxOY01qws2kXHTBMxgUGAM8p5Y6t4srzOoeFFBZy9wPgB+mDOVZhA3DcmUmraRmACl4iHZu429fPFKsZmzum1Em7Ne5/w4xmjNFArRkobg3U274eD4iECGpchfQXqNAYkMCb7HoT67Y9gjTzStRJqkc+EdWPkMewwjmJkz/9k=" alt="Annadaan Seva"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCALRA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABAUDBgECBwAI/8QAWRAAAgEDAwIEAwQHBAcEBwATAQIDAAQRBRIhMUEGEyJRFGFxMoGRoQcVI0KxwdEzUmJyFiRDgpLh8DRTovElVHODk7LC0hcmNURjRQhVZJSjs8M2dITT4v/EABsBAAIDAQEBAAAAAAAAAAAAAAIDAAEEBQYH/8QAOBEAAgIBBAEEAQIDBwMFAQEAAAECEQMEEiExQQUTIlFhFDIjcYFCkaGxwdHwFTNSBiQ0Q+Fi8f/aAAwDAQACEQMRAD8A+ca9Unlk/utXjEQPstRBkderfY39xq2EDkfYapZRFWcVIbeQD+zb8KysEp6RN+FVZCGvVOLSbP8AZN+FeNrODjyW/CrshBXqJFlcZ/sWrPwM/eM/hVWiAteolrK4/wC7rHwM/wDcNVaIRV6pjZTgfZr3wc/90fjVFkHNbL1qYWM56qB99biwnAzx+NQoHrIqUWU/sB99bixm91FSyEFZFTNZTdiD9K0+Dnz1x99SyGDWRUn
+
+=========================================
+IMAGE INDEX: 14
+--- BEFORE ---
+DYdK8eler1AQhn+xWsP7ter1QgWlSV6vVCGF61tXq9UIeHWvV6vVCH//Z" alt="Temple Deity"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="btn-primary" style="background:var(--earth-mid);">View All on Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE VIDEOS -->
+<section class="section videos-sec" id="videos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Latest from YouTube</span>
+      <h2>Watch &amp; Grow Spiritually</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <div class="video-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAU0A+gDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAj/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AJtAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+=========================================
+IMAGE INDEX: 15
+--- BEFORE ---
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//9k=" alt="Bhagavatam Class"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>Srimad Bhagavatam Special Class by HH Ananta Krishna Das Goswami</h4><div class="video-meta">171 views · 1 day ago</div></div>
+      </div>
+      <div class="video-card reveal reveal-d1">
+        <div class="video-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCALuA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABAUDBgECBwAI/8QAURAAAgEDAwIEAwQIAgcFBwALAQIDAAQRBRIhMUEGEyJRFGFxMoGRoQcVI0JSscHRM2IWJHKCkuHwQ1OisvEXJTQ1Y3ODk0QmVFXCJzZFZLP/xAAbAQACAwEBAQAAAAAAAAAAAAACAwEEBQAGB//EADkRAAICAQMDAwIDBgcAAwEBAQECAAMRBBIhBTFBEyJRYXEUMoEGI5GhscEVM0JS0eHwJEPxFlOS/9oADAMBAAIRAxEAPwD55EEWMb6z5EakeokfKskgVjJc4Xt1JppIAxiNwJsILcDktWfJg7FqibKscZZayrg1ykZnYElMcGPssawIYM8K2D1rTdk4UE14FicbcH58VO4fE7aJN5Vv3Q/jW6xWwH2T+NDDKyEFs/fmphyKYhB8TsSQR2nQofxrJjs8Y2H7zULEfShwdznJwB70TOE5wIOIf5NoR9huP81bG3tgmVhJ+rUAGDONvA7CjliOKfVqFI/IIJTPmbLFZgg
+
+=========================================
+IMAGE INDEX: 16
+--- BEFORE ---
+BbWyxp7kBB+VXK20OzgXCQxgfJaNTTrcf9mv4U3Z8wN0ox8O6ndPue8SIE9FG40baeEIkfdPJJOfeRuPwq4rbQqeIxW/kRHqgrgoEjdEP6jiRAEG0L0UHj8KLjMCRhfLww4wetMmtoTzs/Oo/grdmBMfI5BzRceJE1jCAA7AD8ql80DqK8bWMHgEffWDaoRg5/GuzOmfN9mrxk55IqP4WMH977mrf4VCMgsP96uzOnt3q+VZzWnwoHR2H31sLbj/FeuzOmd1ZDA961Nt/9V61+FfPE7D6gVInSTODWwbjmofIk6Cc/hWRDL/335VOZE3J4rG41HLFMi58wH5YqHExGd6/hXZkycsK8G4ofZL1LishH/jrszoUG45rdSOuaFCSNwGH31rvmXjcKGRD9wHetC/NAtPKP4a186U9l/OunQ84zXqXtdSL7V6unT//2Q==" alt="Shringar Darshan"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>First Day of Purushottam Maas | Divine Shringar Darshan of Sri Sri...</h4><div class="video-meta">791 views · 1 day ago</div></div>
+      </div>
+      <div class="video-card reveal reveal-d2">
+        <div class="video-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAJYA4QDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQIDBAYHAQAI/8QASxAAAgEDAwIEAwYEAwYFAwALAQIDAAQRBRIhBjETQVFhInGBBxQjMpGhQlKxwRVi0RYkM3Lh8EOCkqLxJTRTF2OywkQ1VGRzg9L/xAAcAQABBQEBAQAAAAAAAAAAAAAEAAECAwUGBwj/xAA8EQABBAAEAwYFAwQCAQQDAQABAAIDEQQSITEFQVETImFxgfAykaGxwRQj0QZC4fEVM1IkNGJyJbLCQ//aAAwDAQACEQMRAD8A1cDinAK7tPnS1WrVWFwA0oCugUoDFMnScV3Ax86728q4cUyS4a9XcV3aciknSfKk4pzbiuAc0kkgjnNJKbhjHFOkVw/CaSSH3GhabdndPYW8hP8AEYwD+o5qG/SWn94GurU//qZ2A/Q5FHVAIOSRXslaYgFSBIQJdB1CBQLbW7jI7eMgb+mKYvv9obS0czXNncwryTtKtVmDZPbFQNdIGi3R2lx4bZAPtUcoUg4oK888dqZJkVQq7uDnNUy
+
+=========================================
+IMAGE INDEX: 17
+--- BEFORE ---
++Dn9O9L4z716vUky9yRXMGvV6nTr2Mdq8V3AgjvXq9SSKae0CAtH8JPOPI1GErKdrjDe9er1MVILxcKy5B5/au7wBkng16vUk6UMHtwK9tAU5869XqSQTTuF44xUWS6ydsa7j7V6vU1J1z7q84/Hb4T/CvFS4reOJMKuAPKvV6p0opZ4xtximpIhIOR/wBK9XqdMm2kaE8kuD5edc8YSAmNhj9xXq9Tc0lC1DVbXTLdpbmZVRfNqomsdaXepn7vpiGGI8GZvzH/AJRXq9TFIale0foy8v5TcXe+PdyXk5dvl6VeNM0W201AsMQQ+bdyfma9XqlSSJSTRQIQcDHOap2u9dW9rM9tZR/e7gcfCfhHzNer1InWlFU9bTVepb7xJg0xJ8vhjQf3q5aT0jbWO15sTzDkMwwF+Q8q9XqhVmlM6bI4tiiDAjJ+XFer1eqwNCpzFf/Z" alt="Festival Darshan"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>Kheer Chor Gopinath | The Lord Who Stole Kheer for His Devotee</h4><div class="video-meta">9.7K views · 1 day ago</div></div>
+      </div>
+      <div class="video-card reveal reveal-d3">
+        <div class="video-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAOQA+gDASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABQYDBAcCAQAI/8QAVhAAAQMDAgQDBQYDBAYIBAAPAQIDBAAFERIhBhMxQSJRYQcUMnGBFSNCkaGxUsHRFjNiciQ0gpLh8BclQ1NzorLxNWODkyZEVFXSNoTCCGR0lLNFVv/EABsBAAIDAQEBAAAAAAAAAAAAAAIDAQQFAAYH/8QANxEAAgIBBAEEAQIFAgUFAQEAAQIAAxEEEiExQQUTIlEyFGEjQnGBoTORFVKxwdEGJOHw8WJD/9oADAMBAAIRAxEAPwADzfIivQ6MbGgfvh8xXSZqgOorP2kS3mG+Z610HRjqKB+/eav1r7331H50QBM7MOB4HvXaXNutAROOd1E1M1OyMA712IMOB3PevuZ60MTI2zmu0vgnc12J0MxyZD6EIBJJ2SKJyIslMZtD7gZj5BPg1b5yKAW95BlNhRwCcZPanFqK60yht1w9MaSrI+W9CV5ibJ4xPfKkIATlKionGdj2PpUkhKG1pKnkKK9ylI+H6muY1vbYlKe
+
+=========================================
+IMAGE INDEX: 18
+--- BEFORE ---
+v></div></div>
+        <div class="video-info"><h4>How Mala Maas Became Purushottam Maas | Lord Krishna's Blessing</h4><div class="video-meta">3.1K views · 2 days ago</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="btn-primary">View All on YouTube →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section class="section blog-sec" id="blog">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Latest Blogs</span>
+      <h2>Vedic Wisdom &amp;<br>Spiritual Insights</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="blog-grid">
+      <a href="#" class="blog-card reveal">
+        <div class="blog-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCALuA+gDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABAUDBgECBwAI/8QAURAAAgEDAwIEAwQIAgcFBwALAQIDAAQRBRIhMUEGEyJRFGFxMoGRoQcVI0JSscHRM2IWJHKCkuHwQ1OisvEXJTQ1Y3ODk0QmVFXCJzZFZLP/xAAbAQACAwEBAQAAAAAAAAAAAAACAwEEBQAGB//EADkRAAICAQMDAwIDBgcAAwEBAQECAAMRBBIhBTFBEyJRYXEUMoEGI5GhscEVM0JS0eHwJEPxFlOS/9oADAMBAAIRAxEAPwD55EEWMb6z5EakeokfKskgVjJc4Xt1JppIAxiNwJsILcDktWfJg7FqibKscZZayrg1ykZnYElMcGPssawIYM8K2D1rTdk4UE14FicbcH58VO4fE7aJN5Vv3Q/jW6xWwH2T+NDDKyEFs/fmphyKYhB8TsSQR2nQofxrJjs8Y2H7zULEfShwdznJwB70TOE5wIOIf5NoR9huP81bG3tgmVhJ+rUAGDONvA7CjliOKfVqFI/IIJTPmbLFZgg
+
+=========================================
+IMAGE INDEX: 19
+--- BEFORE ---
+f4VCMgsP96uzOnt3q+VZzWnwoHR2H31sLbj/FeuzOmd1ZDA961Nt/9V61+FfPE7D6gVInSTODWwbjmofIk6Cc/hWRDL/335VOZE3J4rG41HLFMi58wH5YqHExGd6/hXZkycsK8G4ofZL1LishH/jrszoUG45rdSOuaFCSNwGH31rvmXjcKGRD9wHetC/NAtPKP4a186U9l/OunQ84zXqXtdSL7V6unT//2Q==" alt="Purushottam Maas"><div class="blog-badge"><div class="day">13</div><div class="mon">May</div></div></div>
+        <div class="blog-body">
+          <span class="blog-tag">Festivals</span>
+          <h3>Purushottam Adhik Maas 2026: Understanding Purushottam</h3>
+          <p>During this sacred month, we explore Chapter 15 of Bhagavad Gita — Purushottam Yoga and the supreme nature of the Lord.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-d1">
+        <div class="blog-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAOQA+gDASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAABQYDBAcCAQAI/8QAVhAAAQMDAgQDBQYDBAYIBAAPAQIDBAAFERIhBhMxQSJRYQcUMnGBFSNCkaGxUsHRFjNiciQ0gpLh8BclQ1NzorLxNWODkyZEVFXSNoTCCGR0lLNFVv/EABsBAAIDAQEBAAAAAAAAAAAAAAIDAQQFAAYH/8QANxEAAgIBBAEEAQIFAgUFAQEAAQIAAxEEEiExQQUTIlEyFGEjQnGBoTORFVKxwdEGJOHw8WJD/9oADAMBAAIRAxEAPwADzfIivQ6MbGgfvh8xXSZqgOorP2kS3mG+Z610HRjqKB+/eav1r7331H50QBM7MOB4HvXaXNutAROOd1E1M1OyMA712IMOB3PevuZ60MTI2zmu0vgnc12J0MxyZD6EIBJJ2SKJyIslMZtD7gZj5BPg1b5yKAW95BlNhRwCcZPanFqK60yht1w9MaSrI+W9CV5ibJ4xPfKkIATlKionGdj2PpUkhKG1pKnkKK9ylI+H6muY1vbYlKe
+
+=========================================
+IMAGE INDEX: 20
+--- BEFORE ---
++F4reCGMfLNaSW0nsK4LCM7IH5VYCASNxiL/AGbjaSUtnPlXsfhKIpWVsZyc5IzT3ykYxpFectI2AxU7RIDGLjXC8JCMCOgfIYqF/g6K6SU+E9sjNNaQBtivcDyqQBJ3RHf4AYdGyk59BX0bgRMdaVIX09OtPGAK+wDUbRO3GBYlhLIGAn8qMR4qkADFWUDbrUgVp7mpAxIJzOm0FIwa+r0LGa+qZE//2Q==" alt="Krishna Source"><div class="blog-badge"><div class="day">13</div><div class="mon">May</div></div></div>
+        <div class="blog-body">
+          <span class="blog-tag">Philosophy</span>
+          <h3>Purushottam Adhik Maas 2026: Krishna, The Source of Everything</h3>
+          <p>Verses 12–15 of Chapter 15 explored — Krishna's glories as the supreme source of all existence and consciousness.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-d2">
+        <div class="blog-thumb">
+--- AFTER ---
+ src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCAJYA4QDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQIDBAYHAQAI/8QASxAAAgEDAwIEAwYEAwYFAwALAQIDAAQRBRIhBjETQVFhInGBBxQjMpGhQlKxwRVi0RYkM3Lh8EOCkqLxJTRTF2OywkQ1VGRzg9L/xAAcAQABBQEBAQAAAAAAAAAAAAAEAAECAwUGBwj/xAA8EQABBAAEAwYFAwQCAQQDAQABAAIDEQQSITEFQVETImFxgfAykaGxwRQj0QZC4fEVM1IkNGJyJbLCQ//aAAwDAQACEQMRAD8A1cDinAK7tPnS1WrVWFwA0oCugUoDFMnScV3Ax86728q4cUyS4a9XcV3aciknSfKk4pzbiuAc0kkgjnNJKbhjHFOkVw/CaSSH3GhabdndPYW8hP8AEYwD+o5qG/SWn94GurU//qZ2A/Q5FHVAIOSRXslaYgFSBIQJdB1CBQLbW7jI7eMgb+mKYvv9obS0czXNncwryTtKtVmDZPbFQNdIGi3R2lx4bZAPtUcoUg4oK888dqZJkVQq7uDnNUy
+
+=========================================
+IMAGE INDEX: 21
+--- BEFORE ---
+/div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal"><a href="#" class="btn-primary">Read More Blogs</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Devotee Voices</span>
+      <h2>Words from the Heart</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">Coming to ISKCON Bhiwandi has completely transformed my life. The energy here is unlike anywhere else. The deities are breathtaking and the devotees are so welcoming.</div>
+        <div class="testi-author">
+          
+--- AFTER ---
+ class="testi-avatar" src="https://i.pravatar.cc/100?img=1" alt="Priya Sharma">
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Bhiwandi, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">The Sunday feast and the kirtan here are simply divine. Five years of visiting and every time I leave, my heart feels completely at peace and filled with joy.</div>
+        <div class="testi-author">
+          
+
+=========================================
+IMAGE INDEX: 22
+--- BEFORE ---
+ class="testi-avatar" src="https://i.pravatar.cc/100?img=1" alt="Priya Sharma">
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Bhiwandi, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">The Sunday feast and the kirtan here are simply divine. Five years of visiting and every time I leave, my heart feels completely at peace and filled with joy.</div>
+        <div class="testi-author">
+          
+--- AFTER ---
+ class="testi-avatar" src="https://i.pravatar.cc/100?img=3" alt="Rajesh Mehta">
+          <div><div class="testi-name">Rajesh Mehta</div><div class="testi-loc">Thane, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">I booked a puja online for my parents' anniversary and the priests conducted it with such devotion. The 80G certificate was instant. Truly world-class seva at ISKCON Bhiwandi.</div>
+        <div class="testi-author">
+          
+
+=========================================
+IMAGE INDEX: 23
+--- BEFORE ---
+ class="testi-avatar" src="https://i.pravatar.cc/100?img=3" alt="Rajesh Mehta">
+          <div><div class="testi-name">Rajesh Mehta</div><div class="testi-loc">Thane, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">I booked a puja online for my parents' anniversary and the priests conducted it with such devotion. The 80G certificate was instant. Truly world-class seva at ISKCON Bhiwandi.</div>
+        <div class="testi-author">
+          
+--- AFTER ---
+ class="testi-avatar" src="https://i.pravatar.cc/100?img=5" alt="Anjali Desai">
+          <div><div class="testi-name">Anjali Desai</div><div class="testi-loc">Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-ring"></div><div class="cta-ring"></div>
+  <div class="container">
+    <div class="cta-content reveal">
+      <span class="label">Open Invitation</span>
+      <h2>Come, Experience the<br><em>Divine Presence</em></h2>
+      <p>Whether you are a lifelong devotee or a first-time visitor, the doors of Sri Sri Radha Madhava temple are always open for you.</p>
+      <div class="cta-btns">
+        <a href="#connect" class="btn-gold">Visit the Temple</a>
+        <a href="#schedule" class=
+
+=========================================
+IMAGE INDEX: 24
+--- BEFORE ---
+t</label>
+          <select><option>General Enquiry</option><option>Puja Booking</option><option>Volunteering</option><option>Donation Query</option><option>Speak with a Priest</option></select>
+        </div>
+        <div class="form-row"><label>Message</label><textarea style="width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:.9rem;color:var(--ink);background:var(--cream);resize:vertical;min-height:110px;" placeholder="How can we serve you?"></textarea></div>
+        <button class="donate-submit">Send Message 🙏</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          
+--- AFTER ---
+ src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAtoAAALaCAIAAACAjGNkAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGA8wQAELAYMDLl5JUVB7k4KEZFRCuwPGBiBEAwSk4sLGHADoKpv1yBqL+viUYcLcKakFicD6Q9ArFIEtBxopAiQLZIOYWuA2EkQtg2IXV5SUAJkB4DYRSFBzkB2CpCtkY7ETkJiJxcUgdT3ANk2uTmlyQh3M/Ck5oUGA2kOIJZhKGYIYnBncAL5H6IkfxEDg8VXBgbmCQixpJkMDNtbGRgkbiHEVBYwMPC3MDBsO48QQ4RJQWJRIliIBYiZ0tIYGD4tZ2DgjWRgEL7AwMAVDQsIHG5TALvNnSEfCNMZchhSgSKeDHkMyQx6QJYRgwGDIYMZAKbWPz9HbOBQAAEAAElEQVR42uz9aZMl2XElCB5VvWb2Ft+X2CMjV+SCxEIALHJYLFazp7p6WmRGpGfmR858nPnQMt1TIlMssqrYVUWCBEksCSD3zNjD97eY2VXV+XDN3nseEZlYiExEhN8jjkCkh0e4P3tm95579OhRQUZGxnMKghAkwKyCjBC8MvsW8H3iM/iMUAjMId1XBxADAPxZegX9/1H/cxJAKMPQDARwGZwNhH3Hq8C/RDGEHTB00L+OUIJDaS5wBcCLf5cBeqZebEZGxpeA8yXIyHhe2YgDgBkAwBzu4yCvjjbefv0bl7aHwcEAA9w95fYcbc0xRj6/TgXg6mD9m6++favaColmMAGAO1SXzCYj
+
+

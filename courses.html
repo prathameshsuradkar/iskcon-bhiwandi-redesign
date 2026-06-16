@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vedic Courses — ISKCON Bhiwandi</title>
+  <meta name="description" content="Embark on a journey of self-discovery. Explore our Bhagavad Gita courses, Children's Vedic school, and youth programs at ISKCON Bhiwandi.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    /* Custom style overrides for courses layout if needed */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .course-card {
+      background: var(--white);
+      border: 1px solid var(--light-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+    .course-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .course-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--saffron);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      border-radius: 50px;
+      letter-spacing: 0.1em;
+    }
+    .course-info {
+      padding: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(197, 168, 128, 0.15);
+      padding-bottom: 0.8rem;
+    }
+    .course-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .course-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+    }
+    .course-desc {
+      font-size: 0.92rem;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .course-cta {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .course-price {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--saffron-deep);
+      font-size: 1.1rem;
+    }
+    .enroll-btn {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.8rem;
+    }
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      background: var(--light-surface);
+      border: 1px solid var(--light-border);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--crimson);
+      color: var(--white);
+      border-color: var(--crimson);
+    }
+    .enroll-form-card {
+      background: var(--light-surface);
+      border: 1px solid var(--light-border);
+      border-radius: var(--r-lg);
+      padding: 3rem;
+      max-width: 650px;
+      margin: 4rem auto 0;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html" class="active">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER HEADER -->
+  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: linear-gradient(rgba(17,9,5,0.75), rgba(17,9,5,0.92)), url('images/srila_prabhupada.jpg'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="label" style="color:var(--gold)">Vedic Academy</span>
+      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Spiritual Courses & <em>Wisdom</em></h1>
+      <div class="sacred-divider"><span>🪔</span></div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION -->
+  <section class="section" style="background-color: var(--light-bg);">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Learn Bhakti</span>
+        <h2>Explore Our Spiritual Programs</h2>
+        <div class="sacred-divider"><span>🌸</span></div>
+        <p>Unlock the secrets of Vedic science and applying timeless wisdom in modern lifestyle. Join our online and offline interactive cohorts.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterCourses('all')">All Programs</button>
+        <button class="filter-tab" onclick="filterCourses('beginners')">Beginners</button>
+        <button class="filter-tab" onclick="filterCourses('advanced')">Advanced</button>
+        <button class="filter-tab" onclick="filterCourses('youth')">Youth & Kids</button>
+      </div>
+
+      <!-- Courses Grid -->
+      <div class="course-grid">
+        <!-- Card 1 -->
+        <div class="course-card reveal" data-category="beginners">
+          <div class="course-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/srila_prabhupada.jpg');">
+            <span class="course-badge">Beginner Friendly</span>
+          </div>
+          <div class="course-info">
+            <div class="course-meta">
+              <span>⏱ 4 Weeks</span>
+              <span>🎓 Certification</span>
+              <span>💻 Online Zoom</span>
+            </div>
+            <h3>Gita Life: Introductory Course</h3>
+            <p class="course-desc">A structured overview of the Bhagavad Gita's fundamental philosophy, including karma, reincarnation, the soul, and the path of devotion.</p>
+            <div class="course-cta">
+              <span class="course-price">Free Registration</span>
+              <a href="#enrollForm" class="btn btn-primary btn-shine enroll-btn" onclick="selectCourse('Gita Life')">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="course-card reveal reveal-d1" data-category="advanced">
+          <div class="course-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/deity_altar.jpg');">
+            <span class="course-badge">Advanced Study</span>
+          </div>
+          <div class="course-info">
+            <div class="course-meta">
+              <span>⏱ 1 Year</span>
+              <span>🎓 Degree Course</span>
+              <span>🏛 Offline/Online</span>
+            </div>
+            <h3>Bhakti Sastri Course</h3>
+            <p class="course-desc">In-depth systematic study of Sri Ishopanishad, Bhagavad Gita, Nectar of Instruction, and Nectar of Devotion for serious spiritual practitioners.</p>
+            <div class="course-cta">
+              <span class="course-price">₹1,500 <small>(Materials)</small></span>
+              <a href="#enrollForm" class="btn btn-primary btn-shine enroll-btn" onclick="selectCourse('Bhakti Sastri')">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="course-card reveal reveal-d2" data-category="youth">
+          <div class="course-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/festival_sankirtan.jpg');">
+            <span class="course-badge">Youth & Kids</span>
+          </div>
+          <div class="course-info">
+            <div class="course-meta">
+              <span>⏱ Ongoing</span>
+              <span>🎓 Value Education</span>
+              <span>🏛 Temple Campus</span>
+            </div>
+            <h3>Gopal's Vedic Sunday School</h3>
+            <p class="course-desc">Inspiring moral stories, shloka recitation, Vedic history, mantra chanting, and creative art/crafts tailored for kids aged 5 to 13.</p>
+            <div class="course-cta">
+              <span class="course-price">Free</span>
+              <a href="#enrollForm" class="btn btn-primary btn-shine enroll-btn" onclick="selectCourse('Gopal Sunday School')">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="course-card reveal" data-category="beginners">
+          <div class="course-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/srila_prabhupada.jpg');">
+            <span class="course-badge">Beginners</span>
+          </div>
+          <div class="course-info">
+            <div class="course-meta">
+              <span>⏱ 6 Sessions</span>
+              <span>🎓 Workshop</span>
+              <span>💻 Interactive</span>
+            </div>
+            <h3>Discover Yourself (DYS)</h3>
+            <p class="course-desc">A highly popular logical seminar course addressing the scientific foundations of spiritual life, exploring solutions to modern stress and anxiety.</p>
+            <div class="course-cta">
+              <span class="course-price">Free</span>
+              <a href="#enrollForm" class="btn btn-primary btn-shine enroll-btn" onclick="selectCourse('Discover Yourself')">Register</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enrollment Form Container -->
+      <div class="enroll-form-card reveal" id="enrollForm">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+          <span class="label">Seat Reservation</span>
+          <h3 style="font-size: 1.8rem; margin-top: 0.5rem;">Course Enrollment Form</h3>
+          <p>Please fill out your details and select your course to enroll.</p>
+        </div>
+        <form onsubmit="handleEnrollment(event)">
+          <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-weight:600; font-size:0.85rem;">Full Name *</label>
+              <input type="text" id="enrollName" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white);" placeholder="Your Name">
+            </div>
+            <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-weight:600; font-size:0.85rem;">Phone Number (WhatsApp) *</label>
+              <input type="tel" id="enrollPhone" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white);" placeholder="Mobile number">
+            </div>
+          </div>
+          <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom: 1.5rem;">
+            <label style="font-weight:600; font-size:0.85rem;">Email Address *</label>
+            <input type="email" id="enrollEmail" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white);" placeholder="email@example.com">
+          </div>
+          <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom: 2rem;">
+            <label style="font-weight:600; font-size:0.85rem;">Select Course *</label>
+            <select id="courseSelect" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white); font-family:inherit;">
+              <option value="">-- Choose a course --</option>
+              <option value="Gita Life">Gita Life: Introductory Course (Online Zoom)</option>
+              <option value="Bhakti Sastri">Bhakti Sastri Course (Degree Program)</option>
+              <option value="Gopal Sunday School">Gopal's Vedic Sunday School (Kids)</option>
+              <option value="Discover Yourself">Discover Yourself: Stress Seminar</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-shine" style="width: 100%; padding: 1rem;">Confirm My Enrollment</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPIRITUAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR (ELEGANT SVG OUTLINES) -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function filterCourses(category) {
+      const cards = document.querySelectorAll('.course-card');
+      const tabs = document.querySelectorAll('.filter-tab');
+      
+      tabs.forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+          card.classList.add('visible');
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function selectCourse(courseName) {
+      const select = document.getElementById('courseSelect');
+      select.value = courseName;
+    }
+
+    function handleEnrollment(event) {
+      event.preventDefault();
+      const name = document.getElementById('enrollName').value;
+      const course = document.getElementById('courseSelect').value;
+      alert(`Hare Krishna ${name}! Thank you for registering for the "${course}" program. We will contact you via WhatsApp shortly with class timings and link.`);
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>

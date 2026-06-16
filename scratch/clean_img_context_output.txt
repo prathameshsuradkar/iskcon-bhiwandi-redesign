@@ -1,0 +1,288 @@
+﻿=========================================
+Img 0 Context:
+peat(2,1fr);}
+  .sched-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-top" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <img src="data:base64..." alt="ISKCON Bhiwandi Logo" class="nav-logo-img">
+      <div class="nav-brand">
+        <span class="b1">ISKCON Bhiwandi</span>
+        <span class="b2">Sri Sri Radha Madhava</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href=
+
+=========================================
+Img 1 Context:
+section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:var(--cream);">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img-wrap reveal">
+        <img src="data:base64..." alt="Sri Sri Radha Madhava — ISKCON Bhiwandi">
+        <div class="intro-img-overlay">
+          <h3>Sri Sri Radha Madhava</h3>
+          <p>The presiding deities of ISKCON Bhiwandi</p>
+        </div>
+        <div class="intro-badge">Est. ISKCON 
+
+=========================================
+Img 2 Context:
+gba(255,255,255,.5);">Immerse yourself in the three pillars of devotional life at ISKCON Bhiwandi.</p>
+    </div>
+    <div class="imm-grid">
+      <a href="#schedule" class="imm-card reveal">
+        <img src="data:base64..." alt="Daily Darshan — Sri Sri Radha Madhava">
+        <div class="imm-overlay"></div>
+        <div class="imm-label"><div class="imm-cat">Every Day</div><div class="imm-title">Daily<br>Darshan</div></div>
+      </a>
+      <a href="#events" class
+
+=========================================
+Img 3 Context:
+v>
+        <div class="imm-label"><div class="imm-cat">Every Day</div><div class="imm-title">Daily<br>Darshan</div></div>
+      </a>
+      <a href="#events" class="imm-card reveal reveal-d1">
+        <img src="data:base64..." alt="Harinaam Sankirtan & Festivals">
+        <div class="imm-overlay"></div>
+        <div class="imm-label"><div class="imm-cat">Weekly</div><div class="imm-title">Harinaam<br>Sankirtan ↗</div></div>
+      </a>
+      <a href="#events" c
+
+=========================================
+Img 4 Context:
+       <div class="imm-label"><div class="imm-cat">Weekly</div><div class="imm-title">Harinaam<br>Sankirtan ↗</div></div>
+      </a>
+      <a href="#events" class="imm-card reveal reveal-d2">
+        <img src="data:base64..." alt="Vaishnav Festivals & Raj Bhog">
+        <div class="imm-overlay"></div>
+        <div class="imm-label"><div class="imm-cat">Throughout the Year</div><div class="imm-title">Vaishnav<br>Festivals</div></div>
+      </a>
+    </div>
+  <
+
+=========================================
+Img 5 Context:
+
+    </div>
+  </div>
+</section>
+
+<!-- ONLINE PUJA -->
+<section class="section online-puja" id="puja">
+  <div class="container">
+    <div class="puja-grid">
+      <div class="puja-img reveal">
+        <img src="data:base64..." alt="Online Live Zoom Puja — Sri Sri Radha Madhava">
+        <div class="live-badge"><div class="live-dot"></div>Live Daily · 12:30 PM</div>
+      </div>
+      <div class="puja-content reveal reveal-d2">
+        <span class="label">Blessing from Radha 
+
+=========================================
+Img 6 Context:
+  <div class="impact-stat"><div class="impact-num">100%</div><div class="impact-lbl">Sattvic Prasadam</div></div>
+        </div>
+      </div>
+      <div class="annadaan-img reveal reveal-d2">
+        <img src="data:base64..." alt="Annadaan — Food for Life by ISKCON Bhiwandi">
+        <div class="annadaan-caption"><p>"Let's replace hunger with Food for Life — Annadaan"</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLOKA INTERLUDE -->
+<div class="sloka-sec">
+ 
+
+=========================================
+Img 7 Context:
+div>
+  </div>
+</div>
+
+<!-- FOUNDER / SRILA PRABHUPADA -->
+<section class="section founder-sec">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-img reveal">
+        <img src="data:base64..." alt="Srila Prabhupada — Founder Acharya ISKCON">
+      </div>
+      <div class="reveal reveal-d2">
+        <span class="label" style="display:block;margin-bottom:.85rem;">Our Founder Acharya</span>
+        <h2>His Divine Grace<br>A.C. Bhaktivedanta
+
+=========================================
+Img 8 Context:
+veal" style="margin-bottom:2.5rem;">
+      <span class="label">Latest from Instagram</span>
+      <h2>@iskconbhiwandi</h2>
+    </div>
+    <div class="insta-grid reveal">
+      <div class="insta-item"><img src="data:base64..." alt="Sri Sri Radha Madhava Darshan"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA
+
+=========================================
+Img 9 Context:
+H31rvmXjcKGRD9wHetC/NAtPKP4a186U9l/OunQ84zXqXtdSL7V6unT//2Q==" alt="Sri Sri Radha Madhava Darshan"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:base64..." alt="Festival at ISKCON Bhiwandi"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA
+
+=========================================
+Img 10 Context:
+Qf3q5aT0jbWO15sTzDkMwwF+Q8q9XqhVmlM6bI4tiiDAjJ+XFer1eqwNCpzFf/Z" alt="Festival at ISKCON Bhiwandi"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:base64..." alt="Raj Bhog Offering"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA
+
+=========================================
+Img 11 Context:
+tPGAK+wDUbRO3GBYlhLIGAn8qMR4qkADFWUDbrUgVp7mpAxIJzOm0FIwa+r0LGa+qZE//2Q==" alt="Raj Bhog Offering"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:base64..." alt="Annadaan Seva"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA
+
+=========================================
+Img 12 Context:
+4xmjNFArRkobg3U274eD4iECGpchfQXqNAYkMCb7HoT67Y9gjTzStRJqkc+EdWPkMewwjmJkz/9k=" alt="Annadaan Seva"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+      <div class="insta-item"><img src="data:base64..." alt="Temple Deity"><div class="insta-overlay"><div class="insta-icon">♥</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <a href="https://www.instagram.com/iskconbhi
+
+=========================================
+Img 13 Context:
+be</span>
+      <h2>Watch &amp; Grow Spiritually</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <div class="video-thumb"><img src="data:base64..." alt="Bhagavatam Class"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>Srimad Bhagavatam Special Class by HH Ananta Krishna Das Goswami</h4><div class="video-meta">171 vie
+
+=========================================
+Img 14 Context:
+cial Class by HH Ananta Krishna Das Goswami</h4><div class="video-meta">171 views · 1 day ago</div></div>
+      </div>
+      <div class="video-card reveal reveal-d1">
+        <div class="video-thumb"><img src="data:base64..." alt="Shringar Darshan"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>First Day of Purushottam Maas | Divine Shringar Darshan of Sri Sri...</h4><div class="video-meta">79
+
+=========================================
+Img 15 Context:
+aas | Divine Shringar Darshan of Sri Sri...</h4><div class="video-meta">791 views · 1 day ago</div></div>
+      </div>
+      <div class="video-card reveal reveal-d2">
+        <div class="video-thumb"><img src="data:base64..." alt="Festival Darshan"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>Kheer Chor Gopinath | The Lord Who Stole Kheer for His Devotee</h4><div class="video-meta">9.7K view
+
+=========================================
+Img 16 Context:
+| The Lord Who Stole Kheer for His Devotee</h4><div class="video-meta">9.7K views · 1 day ago</div></div>
+      </div>
+      <div class="video-card reveal reveal-d3">
+        <div class="video-thumb"><img src="data:base64..." alt="Raj Bhog Darshan"><div class="play-btn"><div class="play-icon"></div></div></div>
+        <div class="video-info"><h4>How Mala Maas Became Purushottam Maas | Lord Krishna's Blessing</h4><div class="video-meta">3.1K vie
+
+=========================================
+Img 17 Context:
+<h2>Vedic Wisdom &amp;<br>Spiritual Insights</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="blog-grid">
+      <a href="#" class="blog-card reveal">
+        <div class="blog-thumb"><img src="data:base64..." alt="Purushottam Maas"><div class="blog-badge"><div class="day">13</div><div class="mon">May</div></div></div>
+        <div class="blog-body">
+          <span class="blog-tag">Festivals</span>
+          <h3>Purushottam Adhi
+
+=========================================
+Img 18 Context:
+he supreme nature of the Lord.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-d1">
+        <div class="blog-thumb"><img src="data:base64..." alt="Krishna Source"><div class="blog-badge"><div class="day">13</div><div class="mon">May</div></div></div>
+        <div class="blog-body">
+          <span class="blog-tag">Philosophy</span>
+          <h3>Purushottam Adh
+
+=========================================
+Img 19 Context:
+l existence and consciousness.</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+      <a href="#" class="blog-card reveal reveal-d2">
+        <div class="blog-thumb"><img src="data:base64..." alt="Journey of Soul"><div class="blog-badge"><div class="day">13</div><div class="mon">May</div></div></div>
+        <div class="blog-body">
+          <span class="blog-tag">Spirituality</span>
+          <h3>Purushottam A
+
+=========================================
+Img 20 Context:
+hiwandi has completely transformed my life. The energy here is unlike anywhere else. The deities are breathtaking and the devotees are so welcoming.</div>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/100?img=1" alt="Priya Sharma">
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Bhiwandi, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <
+
+=========================================
+Img 21 Context:
+ feast and the kirtan here are simply divine. Five years of visiting and every time I leave, my heart feels completely at peace and filled with joy.</div>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/100?img=3" alt="Rajesh Mehta">
+          <div><div class="testi-name">Rajesh Mehta</div><div class="testi-loc">Thane, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div
+
+=========================================
+Img 22 Context:
+my parents' anniversary and the priests conducted it with such devotion. The 80G certificate was instant. Truly world-class seva at ISKCON Bhiwandi.</div>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/100?img=5" alt="Anjali Desai">
+          <div><div class="testi-name">Anjali Desai</div><div class="testi-loc">Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div cl
+
+=========================================
+Img 23 Context:
+n>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="data:base64..." alt="ISKCON Bhiwandi Logo" class="footer-logo-img">
+          <span class="footer-brand-sub">Sri Sri Radha Madhava · Bhiwandi</span>
+          <p class="footer-desc">The abode of Sri Sri Radha Madhava in Bhiwandi — a sanctuary of peace, devotion, and 
+

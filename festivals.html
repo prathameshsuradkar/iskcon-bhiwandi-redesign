@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaishnav Festivals Calendar — ISKCON Bhiwandi</title>
+  <meta name="description" content="View the upcoming Hare Krishna festivals and Vaishnav calendar at ISKCON Bhiwandi. Join us for Janmashtami and Rath Yatra.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html" class="active">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html" class="active">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER HEADER -->
+  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.9)), url('images/festival_sankirtan.jpg'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="label" style="color:var(--gold)">Temple Calendar</span>
+      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Vaishnav Festivals & <em>Events</em></h1>
+      <div class="sacred-divider"><span>📅</span></div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN WIDGET -->
+  <section class="section bg-warm" style="padding: 4rem 0;">
+    <div class="container">
+      <div class="activity-countdown-box reveal" style="max-width: 720px; margin: 0 auto; text-align: center;">
+        <h3>Sri Krishna Janmashtami Countdown</h3>
+        <span class="label-text" style="margin-bottom: 1.5rem;">Join us for the most auspicious appearance day of the Lord</span>
+        
+        <div class="countdown-timer-wrap" style="max-width: 500px; margin: 0 auto;">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cDays">00</span>
+            <span class="countdown-lbl">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cHours">00</span>
+            <span class="countdown-lbl">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cMinutes">00</span>
+            <span class="countdown-lbl">Mins</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cSeconds">00</span>
+            <span class="countdown-lbl">Secs</span>
+          </div>
+        </div>
+      </div>
+    </div>  <!-- INTRO SECTION -->
+  <section class="section bg-warm" style="padding: 5rem 0 3rem; text-align: center;">
+    <div class="container" style="max-width: 800px; margin: 0 auto;">
+      <span class="label" style="color:var(--crimson); text-transform: uppercase; letter-spacing: 0.15em;">Come, Celebrate the Lord</span>
+      <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--ink); margin-top: 1rem; letter-spacing: 0.05em;">Vaishnav Festivals & Events</h2>
+      <p style="font-size: 1.05rem; line-height: 1.85; color: var(--ink-mid); margin-top: 1.5rem; font-weight: 300;">
+        Every breath in Krishna Consciousness is celebratory and yet there are a few occasions that further elevate the unceasing joy of Bhakti, of servitude and love. Srila Prabhupada described festivals as “the mothers of devotion”—days when the nectar of Bhakti is available to one and all and at Sri Sri Radha Madhava Temple festivals are celebrated with splendour, fervour and piety in equal measure. Come join in the festivities. Hare Krishna !
+      </p>
+      <div class="sacred-divider" style="margin-top: 2rem;"><span>🪔</span></div>
+    </div>
+  </section>
+
+  <!-- LIST OF FESTIVALS WITH SEARCH & MONTH FILTER -->
+  <section class="section" style="background-color: var(--light-bg); padding-top: 2rem;">
+    <div class="container">
+      
+      <!-- Filter and Search Bar -->
+      <div class="festivals-filter-bar reveal">
+        <input type="text" id="festivalSearch" class="filter-search-input" placeholder="Search festivals (e.g. Janmashtami, Rathayatra)...">
+        <select id="monthFilter" class="filter-select">
+          <option value="all">All Months</option>
+          <option value="jan">January</option>
+          <option value="feb">February</option>
+          <option value="mar">March</option>
+          <option value="apr">April</option>
+          <option value="may">May</option>
+          <option value="jun">June</option>
+          <option value="jul">July</option>
+          <option value="aug">August</option>
+          <option value="sep">September</option>
+          <option value="oct">October</option>
+          <option value="nov">November</option>
+          <option value="dec">December</option>
+        </select>
+      </div>
+
+      <div class="festivals-grid-modern reveal" id="festivalsContainer">
+        
+        <!-- Festival 1: Snana Yatra -->
+        <div class="festival-modern-card" data-month="jun" data-title="snana yatra">
+          <div class="festival-card-img-wrap">
+            <img src="images/Snana Yatra.jpg" alt="Snana Yatra">
+            <a href="donation-form.html?cause=offer-a-puja" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Snana Yatra</h3>
+              <span class="festival-card-date">Monday, 29 June 2026</span>
+              <p>Snana yatra is a pastime of Lord Jagannath - Lord of the Universe. On this day, Jagannath, His brother, Balarama, and sister, Subhadra, shower Their mercy by allowing Themselves to be bathed by all following the original tradition of worship at Jagannath Puri, India. Everyone enthusiastically assembles at the Temple in the morning to bathe Them in the midst of kirtan. The pastimes are such that after the bathing, They become sick and need to rest and take medicines for two weeks until They recover and are well enough to come out for Rathayatra.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 2: Rathayatra -->
+        <div class="festival-modern-card" data-month="jul" data-title="rathayatra">
+          <div class="festival-card-img-wrap">
+            <img src="images/1762312619277.jpg" alt="Rathayatra">
+            <a href="donation-form.html?cause=sponsor-sankirtan" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Rathayatra</h3>
+              <span class="festival-card-date">Thursday, 16 July 2026</span>
+              <p>Every summer, the Lord of the Universe, Jagannath, His brother, Balarama, and sister, Subhadra, are brought out of the Temple to the streets to bless everyone with Their loving large-eyed glances. This festival dates back thousands of years originating in Puri, India, where it still takes place and is attended by millions of devotees annually. The smiling Lord Jagannath and His siblings ride on huge beautifully decorated wooden chariots, pulled by the hands of Their devotees in a grand procession in the streets of most major cities in the world. Here in the India, there are more than 13 Rathayatra festivals across the nation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 3: Jhulan Yatra -->
+        <div class="festival-modern-card" data-month="aug" data-title="jhulan yatra">
+          <div class="festival-card-img-wrap">
+            <img src="images/1762312582207.jpg" alt="Jhulan Yatra">
+            <a href="donation-form.html?cause=deity-worship" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Jhulan Yatra</h3>
+              <span class="festival-card-date">Sunday, 23 August - Friday, 28 August 2026</span>
+              <p>This festival honours a pastime of Lord Krishna and Srimati Radharani's eternal love. This sweet pastime is of Them swinging on a beautifully decorated swing during the rainy season in Vrindavana. The festival, which takes place over several days, is celebrated by devotees having the opportunity to personally swing Radha-Krishna Deities along with Their glorification through a beautiful song. Swinging Timings: 7.00am & 7.00pm</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 4: Balaram Jayanti -->
+        <div class="festival-modern-card" data-month="aug" data-title="balaram jayanti">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Balaram Jayanti.jpg" alt="Balaram Jayanti">
+            <a href="donation-form.html?cause=offer-a-puja" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Balaram Jayanti</h3>
+              <span class="festival-card-date">Friday, 28 August 2026</span>
+              <p>Lord Balaram is the first expansion of Lord Krishna appearing as His elder brother eight days before Krishna's appearance in this world. While Krishna's complexion is like a dark bluish cloud, Balaram's complexion is like a white autumn cloud. He assisted Lord Krishna in His earthly pastimes of protecting the devotees and ridding the world of the misguided. Whilst Krishna is known for carrying a flute whose beautiful sound enchants His devotees, Balaram holds a plough in His hand that represents His strength.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 5: Janmashtami -->
+        <div class="festival-modern-card" data-month="sep" data-title="janmashtami">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Janmashtami.jpg" alt="Janmashtami">
+            <a href="donation-form.html?cause=deity-worship" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Janmashtami</h3>
+              <span class="festival-card-date">Friday, 4 September 2026</span>
+              <p>The birth of Lord Krishna is one of the biggest celebrations of the year, celebrated all over the world. Krishna appeared on earth over 5,000 years ago in Vrindavan, India. Krishna means "the all-attractive one". He is the cause of all causes, the Supreme personality of the entire creation, both material and spiritual, He is the God of all gods, and the Lord within everything and separate from everything at the same time. This is the day devotees celebrate His beautiful pastimes, His presence in their lives, taking time to remember their eternal loving relationship with Him and His presence within all of our hearts.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 6: Srila Prabhupada's Appearance Day -->
+        <div class="festival-modern-card" data-month="sep" data-title="srila prabhupada appearance day">
+          <div class="festival-card-img-wrap">
+            <img src="images/Srila Prabhupada's Appearance Day.jpg" alt="Srila Prabhupada's Appearance Day" style="object-position: top;">
+            <a href="donation-form.html?cause=sponsor-book-distribution" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Srila Prabhupada's Appearance Day</h3>
+              <span class="festival-card-date">Saturday, 5 September 2026</span>
+              <p>This is a very special day for all ISKCON devotees as they joyfully glorify Srila Prabhupada, the Founder-Acharya of ISKCON, on the anniversary of his appearance in this world. Devotees honour him by reading aloud heartfelt appreciations and homages of his profound influence in their lives and pray for blessings from him.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 7: Radhashtami -->
+        <div class="festival-modern-card" data-month="sep" data-title="radhashtami">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Radhashtami.jpg" alt="Radhashtami">
+            <a href="donation-form.html?cause=deity-worship" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Radhashtami</h3>
+              <span class="festival-card-date">Saturday, 19 September 2026</span>
+              <p>Srimati Radharani's glorious appearance on this planet occurred on this day around 5,000 years ago. She is the divine female energy of Lord Krishna, His loving potency, which He is all attracted by. Srimati Radharani is the queen of Lord Krishna's heart and the source of all devotional energy. Devotees pray to Her to obtain the dust of Her lotus feet and pure devotion towards Krishna.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 8: Sharad Purnima -->
+        <div class="festival-modern-card" data-month="oct" data-title="sharad purnima">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Sharad Purnima.png" alt="Sharad Purnima">
+            <a href="donation-form.html?cause=deity-worship" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Sharad Purnima</h3>
+              <span class="festival-card-date">Monday, 26 October 2026</span>
+              <p>Sharad Purnima refers to the full moon of the autumn season. On this day, devotees celebrate Lord Krishna performing a beautiful dance called "rasa lila" with His dear-most devotees, the gopis - the cowherd damsels of Vrindavan. Devotees come to the Temple to take a breathtaking night darshan of the Deities who adorn beautiful outfits, glittering ornaments and fresh flower garlands. An ambience of the starlit, full moon night of Vrindavana, filled with fragrant flower bushes and tender green creepers is created. The enchanting atmosphere surcharged with melodious kirtans is a beautiful experience!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 9: Kartik The Holiest Month -->
+        <div class="festival-modern-card" data-month="oct" data-title="kartik the holiest month">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Kartik The Holiest Month.jpg" alt="Kartik">
+            <a href="donation-form.html?cause=offer-a-puja" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Kartik The Holiest Month</h3>
+              <span class="festival-card-date">Tuesday, 27 October - Tuesday, 24 November 2026</span>
+              <p>Kartik, also known as the month of Damodara, is a month for deepening one's love for Krishna. It is considered by devotees of Krishna to be the holiest month of the year. During this month, devotees make extra vows, perform extra spiritual activities, and generally worship Krishna in His form as a young boy, Damodara, who was once bound at the waist by His mother, Yashoda, as a punishment for His mischievous childhood pastimes. Every morning (at 7:00am) and evening (at 7:00pm) at the Temple, everyone has an opportunity to show their heartfelt love and devotion to the Lord by offering ghee lamps and singing before Him.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 10: Govardhan Puja -->
+        <div class="festival-modern-card" data-month="nov" data-title="govardhan puja">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Govardhan Puja.jpg" alt="Govardhan Puja">
+            <a href="donation-form.html?cause=food-for-life" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Govardhan Puja</h3>
+              <span class="festival-card-date">Tuesday, 10 November 2026</span>
+              <p>This festival celebrates the pastime of Lord Krishna lifting Govardhan Hill on His little finger for seven days to protect the residents of Vrindavana from torrential rains sent by the demigod, Indra. To celebrate this festival, devotees build a replica of Govardhan Hill made with various opulent foods, worship Lord Krishna as the lifter of Govardhan Hill, worship the hill as His incarnation, and worship the cows and bulls who are dear to Him. After the worship of the hill, the food items that make up the hill are distributed to everyone to relish.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 11: ISKCON Bhiwandi's Anniversary -->
+        <div class="festival-modern-card" data-month="nov" data-title="iskcon bhiwandi anniversary deity installation">
+          <div class="festival-card-img-wrap">
+            <img src="images/1780806048671.jpg" alt="ISKCON Bhiwandi Anniversary">
+            <a href="donation-form.html?cause=temple-construction" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>ISKCON Bhiwandi's Anniversary</h3>
+              <span class="festival-card-date">Tuesday, 24 November 2026</span>
+              <p>The magnificent Sri Sri Radha-Madhava Temple serves as a centre of Krishna Consciousness in the heart of Bhiwandi, an industrial town on the outskirts of Thane. This day celebrates the installation anniversary of Their Lordships, featuring grand abhishekas, temple decoration, and huge feasts distributed to the entire city.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 12: Gita Jayanti -->
+        <div class="festival-modern-card" data-month="dec" data-title="gita jayanti bhagavad gita">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Gita Jayanti.png" alt="Gita Jayanti">
+            <a href="donation-form.html?cause=sponsor-book-distribution" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Gita Jayanti</h3>
+              <span class="festival-card-date">Sunday, 20 December 2026</span>
+              <p>The Bhagavad Gita is a sacred text across all Hindu traditions and is considered a summary of all ancient Vedic philosophical texts. The Gita was spoken by Lord Krishna Himself to His best friend Arjuna just before the start of the Kurukshetra war. Gita Jayanti celebrates the day this conversation took place. Devotees gather to recite all 700 verses together, promoting the spread of Gita values globally.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 13: Nityananda Trayodasi -->
+        <div class="festival-modern-card" data-month="jan" data-title="nityananda trayodasi">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Nityananda Trayodasi.jpg" alt="Nityananda Trayodasi">
+            <a href="donation-form.html?cause=offer-a-puja" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Nityananda Trayodasi</h3>
+              <span class="festival-card-date">Saturday, 31 January 2026</span>
+              <p>Lord Nityanand's birth in this world is called Nityanand Trayodasi and takes place in spring. Lord Nityanand always accompanies the Lord in all of His incarnations: as Lord Balaram - the beloved brother of Lord Krishna, and as Lakshmana - the younger brother of Lord Ram. Lord Nityanand is known for His compassion on even the most fallen of living entities and is known as the original spiritual guide for all seeking souls.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 14: Gaura Purnima -->
+        <div class="festival-modern-card" data-month="mar" data-title="gaura purnima chaitanya">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Gaura Purnima.jpg" alt="Gaura Purnima">
+            <a href="donation-form.html?cause=food-for-life" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Gaura Purnima</h3>
+              <span class="festival-card-date">Tuesday, 3 March 2026</span>
+              <p>Lord Chaitanya, also known as Gauranga - the golden coloured incarnation of Lord Krishna - appeared in West Bengal, India, around 500 years ago. Gaura Purnima is the festival of His appearance, taking place in spring. The Lord appeared in His previous incarnations as Lord Krishna, Lord Rama, and Lord Nrsimhadeva. Lord Chaitanya transformed the hearts of everyone He met through singing of the Hare Krishna Maha Mantra and re-establishing the Bhakti-yoga tradition that ISKCON continues through its lineage today.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 15: Ram Navami -->
+        <div class="festival-modern-card" data-month="mar" data-title="ram navami lord rama">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Ram Navami.jpg" alt="Ram Navami">
+            <a href="donation-form.html?cause=offer-a-puja" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Ram Navami</h3>
+              <span class="festival-card-date">Friday, 27 March 2026</span>
+              <p>Lord Rama appeared on this planet millions of years ago in Ayodhya, India, and His appearance is celebrated on this day. Lord Rama's tragic life - the losing of His kingdom, His wife Sita's kidnapping, and the inevitable war against Her kidnapper Ravana who was King of Lanka - is depicted in the ancient epic scripture called the "Ramayana" - a famous literature read across all Hindu traditions. Lord Rama is known for His adherence to dharma (religiosity) through all situations He faced and is celebrated as the ideal devotee, king, and husband.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 16: Akshaya Tritiya (Chandan Yatra) -->
+        <div class="festival-modern-card" data-month="apr" data-title="akshaya tritiya chandan yatra">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Akshaya Tritiya (Chandan Yatra).jpg" alt="Akshaya Tritiya">
+            <a href="donation-form.html?cause=deity-worship" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Akshaya Tritiya (Chandan Yatra)</h3>
+              <span class="festival-card-date">Monday, 20 April 2026</span>
+              <p>Akshaya Tritiya is one of the most auspicious day in our vedic calendar. This festival occurs on the third day (Tritiya) of the bright fortnight (Shukla Paksha) in the month of Vaishakha every year. It is the perfect day for all auspicious activities in which we don't need to follow any mahurat. The word 'Akshaya' in Sanskrit means inexhaustible, that which is unlimited or everlasting. At the temple, it marks the start of the Chandan Yatra, where the Deities are covered in cool, fragrant sandalwood paste.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festival 17: Narsimha Chaturdasi -->
+        <div class="festival-modern-card" data-month="apr" data-title="narsimha chaturdasi nrsimhadeva">
+          <div class="festival-card-img-wrap">
+            <img src="images/Festivals/Narsimha Chaturdasi.jpg" alt="Narsimha Chaturdasi">
+            <a href="donation-form.html?cause=offer-a-puja" class="sponsor-festival-overlay-btn">Sponsor the festival</a>
+          </div>
+          <div class="festival-card-body">
+            <div>
+              <h3>Narsimha Chaturdasi</h3>
+              <span class="festival-card-date">Thursday, 30 April 2026</span>
+              <p>This festival is one of remembrance of the Lord as the protector of His devotees and the remover of all obstacles and difficulties on the path of devotion to the Lord. Lord Nrsimhadeva, an incarnation of Lord Krishna, is known for His appearance in the world in order to save His devotee, a young child Prahlada. Lord Nrsimhadeva is prayed to daily at all ISKCON temples. This prayer is observed as a protection mantra.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RSVP FORM FULL WIDTH -->
+  <section class="section bg-warm">
+    <div class="container" style="max-width: 680px; margin: 0 auto;">
+      
+      <div class="contact-form-box reveal" style="box-shadow: var(--shadow-lg); border: 2px solid var(--gold);">
+        <h3 style="text-align:center;">Festival Participation RSVP</h3>
+        <p class="desc" style="margin-bottom: 2rem; text-align:center;">Register yourself and your family to participate in the upcoming festival feast, or sign up as a festival volunteer.</p>
+        
+        <form action="festivals.html" method="POST">
+          <div class="form-row">
+            <label for="rsvpName">Devotee Name</label>
+            <input type="text" name="name" id="rsvpName" placeholder="Full Name" required>
+          </div>
+          <div class="form-row">
+            <label for="rsvpSelect">Select Festival</label>
+            <select name="festival" id="rsvpSelect" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(197, 168, 128, 0.3);">
+              <option value="Snana Yatra">Snana Yatra (29 June 2026)</option>
+              <option value="Rathayatra">Rathayatra (16 July 2026)</option>
+              <option value="Jhulan Yatra">Jhulan Yatra (23-28 August 2026)</option>
+              <option value="Balaram Jayanti">Balaram Jayanti (28 August 2026)</option>
+              <option value="Janmashtami">Janmashtami (4 September 2026)</option>
+              <option value="Srila Prabhupada's Appearance Day">Srila Prabhupada's Appearance Day (5 September 2026)</option>
+              <option value="Radhashtami">Radhashtami (19 September 2026)</option>
+              <option value="Sharad Purnima">Sharad Purnima (26 October 2026)</option>
+              <option value="Kartik Month">Kartik The Holiest Month (27 Oct - 24 Nov 2026)</option>
+              <option value="Govardhan Puja">Govardhan Puja (10 November 2026)</option>
+              <option value="ISKCON Bhiwandi Anniversary">ISKCON Bhiwandi's Anniversary (24 November 2026)</option>
+              <option value="Gita Jayanti">Gita Jayanti (20 December 2026)</option>
+              <option value="Nityananda Trayodasi">Nityananda Trayodasi (31 January 2026)</option>
+              <option value="Gaura Purnima">Gaura Purnima (3 March 2026)</option>
+              <option value="Ram Navami">Ram Navami (27 March 2026)</option>
+              <option value="Akshaya Tritiya">Akshaya Tritiya / Chandan Yatra (20 April 2026)</option>
+              <option value="Narsimha Chaturdasi">Narsimha Chaturdasi (30 April 2026)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="rsvpGuests">Number of Guests</label>
+            <input type="number" name="guests" id="rsvpGuests" value="1" min="1" max="10">
+          </div>
+          <div class="form-row">
+            <label for="rsvpType">Participation Category</label>
+            <select name="type" id="rsvpType" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(197, 168, 128, 0.3);">
+              <option>Visitor / Feasting Feast Only</option>
+              <option>Sankirtan Choral Volunteer</option>
+              <option>Kitchen Seva Volunteer</option>
+              <option>Flower Decor Volunteer</option>
+            </select>
+          </div>
+          <button type="submit" class="donate-submit-btn" style="width: 100%; padding: 1rem; font-weight: 700;">Submit RSVP 🙏</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Client-Side Search and Filter Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('festivalSearch');
+      const monthFilter = document.getElementById('monthFilter');
+      const cards = document.querySelectorAll('.festival-modern-card');
+
+      const filterFestivals = () => {
+        const query = searchInput.value.toLowerCase().trim();
+        const selectedMonth = monthFilter.value;
+
+        cards.forEach(card => {
+          const title = card.getAttribute('data-title') || '';
+          const month = card.getAttribute('data-month') || '';
+          
+          const matchesSearch = title.includes(query);
+          const matchesMonth = selectedMonth === 'all' || month === selectedMonth;
+
+          if (matchesSearch && matchesMonth) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      };
+
+      if (searchInput) searchInput.addEventListener('input', filterFestivals);
+      if (monthFilter) monthFilter.addEventListener('change', filterFestivals);
+    });
+  </script>
+
+  <!-- SPIRITUAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR (ELEGANT SVG OUTLINES) -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item active">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

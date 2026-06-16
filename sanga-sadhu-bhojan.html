@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanga Sadhu Bhojan Seva — ISKCON Bhiwandi</title>
+  <meta name="description" content="Feed the Vaishnavas & Sadhus of ISKCON Bhiwandi and get the blessings of Lord Krishna for your family. Support Sadhu Bhojan online under 80G.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    /* Replica of the Live Website colors and donation table style from the first screenshot */
+    .sadhu-page-bg {
+      background-color: #FFF5DA; /* Warm cream background from the live website */
+      padding: 4rem 0;
+    }
+
+    .intro-title-text {
+      text-align: center;
+      max-width: 900px;
+      margin: 1rem auto 2rem;
+      padding: 0 1rem;
+    }
+    .intro-title-text h2 {
+      font-size: 1.25rem;
+      color: #273F43; /* Deep slate teal matching the live website */
+      font-weight: 700;
+      font-family: 'Outfit', sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Live Site Yellow/Orange Slogan Banner */
+    .live-slogan-wrap {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+    .live-slogan-banner {
+      background: linear-gradient(180deg, #F7CB69 0%, #F3B01B 100%);
+      border: 3px solid #D39117;
+      border-radius: 4px;
+      padding: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #88161e;
+      box-shadow: var(--shadow-sm);
+    }
+    .live-slogan-text h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: 'Cinzel', serif;
+      margin: 0 0 0.25rem;
+      color: #88161e;
+    }
+    .live-slogan-text p {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      color: #88161e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .live-slogan-images {
+      display: flex;
+      gap: 10px;
+    }
+    .live-slogan-img-box {
+      width: 110px;
+      height: 75px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 2px solid #FFFFFF;
+    }
+    .live-slogan-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @media (max-width: 768px) {
+      .live-slogan-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.25rem;
+      }
+      .live-slogan-images {
+        justify-content: center;
+      }
+    }
+
+    /* Main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    @media (max-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Live Site Table Replica */
+    .table-container {
+      border: 1px solid #CFCCBF; /* Warm gold/grey border from live site */
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .live-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #FFFFFF;
+    }
+    .live-table td {
+      padding: 0.85rem 1.2rem;
+      border: 1px solid #CFCCBF; /* Warm gold/grey border from live site */
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+    .live-desc-cell {
+      background-color: #FFFFFF;
+      color: #4E382D;
+      font-weight: 600;
+      width: 50%;
+    }
+    .live-price-cell {
+      background-color: #EFEFEF; /* Light grey amount box */
+      color: #1A100A;
+      font-weight: 700;
+      text-align: center;
+      width: 25%;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      border-left: 1px solid #CFCCBF !important;
+      border-right: 1px solid #CFCCBF !important;
+    }
+    .live-btn-cell {
+      background-color: #FFFFFF;
+      text-align: center;
+      width: 25%;
+      padding: 0.4rem !important;
+    }
+    .live-donate-btn {
+      background: linear-gradient(180deg, #F7CB69 0%, #F3B01B 100%); /* Same to same button colors */
+      color: #FFFFFF !important;
+      border: 1px solid #D39117;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 4px rgba(211, 145, 23, 0.2);
+      transition: all 0.2s;
+    }
+    .live-donate-btn:hover {
+      background: linear-gradient(180deg, #F3B01B 0%, #D39117 100%);
+      border-color: #B2760C;
+      box-shadow: 0 2px 6px rgba(211, 145, 23, 0.4);
+    }
+    .custom-table-input {
+      padding: 0.45rem 0.6rem;
+      border: 1px solid #CFCCBF;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 100%;
+      max-width: 130px;
+      box-sizing: border-box;
+      outline: none;
+      text-align: center;
+      background-color: #FFFFFF;
+    }
+
+    /* Right Column: Media Stack */
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .main-media-card {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #CCCCCC;
+      box-shadow: var(--shadow-sm);
+    }
+    .main-media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .secondary-media-card {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid #CCCCCC;
+      box-shadow: var(--shadow-sm);
+    }
+    .secondary-media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+    .thumb-box-item {
+      aspect-ratio: 4/3;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-sm);
+    }
+    .thumb-box-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-box-item.active, .thumb-box-item:hover {
+      border-color: #FFAA00;
+    }
+
+    /* 80G Certificate Box */
+    .tax-cert-box {
+      max-width: 1100px;
+      margin: 3.5rem auto;
+      padding: 0 1rem;
+    }
+    .tax-cert-inner {
+      background-color: #FDF9F0;
+      border: 2px solid #D4AF37;
+      border-radius: 4px;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .ornament-div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      color: #D4AF37;
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+    }
+    .ornament-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37 50%, transparent);
+      flex: 1;
+    }
+    .tax-cert-inner h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #9F1D21;
+      letter-spacing: 0.03em;
+      line-height: 1.6;
+    }
+    .tax-cert-inner p {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4E382D;
+      margin-top: 0.5rem;
+    }
+
+    /* 3 Column Payment Methods */
+    .payment-columns-wrap {
+      max-width: 1100px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
+    }
+    .pay-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 992px) {
+      .pay-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .pay-col-card {
+      background-color: #EFEFEF; /* Gray block background */
+      border: 1px solid #DDDDDD;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pay-col-card h4 {
+      background-color: #8C0D12; /* Red-brown header bar */
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      margin: 0;
+      padding: 0.85rem 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      text-align: left;
+    }
+    .pay-col-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Bank Copy Grid */
+    .bank-copy-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .bank-copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1px solid #DDDDDD;
+      padding: 0.65rem 1rem;
+      border-radius: 2px;
+    }
+    .bank-row-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .bank-row-value {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .bank-row-val {
+      font-weight: 700;
+      color: #1A100A;
+      font-size: 0.85rem;
+    }
+    .copy-icon-btn {
+      background: #EFEFEF;
+      border: 1px solid #CCCCCC;
+      color: #4E382D;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-icon-btn:hover {
+      background: #8C0D12;
+      color: #FFFFFF;
+      border-color: #8C0D12;
+    }
+    .copy-icon-btn.copied {
+      background: #2e7d32;
+      border-color: #2e7d32;
+      color: #FFFFFF;
+    }
+
+    /* QR Code Card Wrapper */
+    .qr-card-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+    }
+    .qr-box-img {
+      width: 130px;
+      height: 130px;
+      background: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      border-radius: 2px;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .qr-box-img::before {
+      content: "";
+      width: 80%;
+      height: 80%;
+      background-image: radial-gradient(circle, #1A100A 10%, transparent 11%);
+      background-size: 7px 7px;
+      opacity: 0.7;
+    }
+    .qr-box-img::after {
+      content: "SCAN";
+      position: absolute;
+      background: #8C0D12;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.55rem;
+      padding: 0.15rem 0.35rem;
+      border-radius: 2px;
+    }
+    .pay-btn-link {
+      background-color: #007bff;
+      color: #FFFFFF !important;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .pay-btn-link:hover {
+      background-color: #0056b3;
+    }
+
+    /* Gentle Request Banner */
+    .gentle-request-wrap {
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1rem;
+    }
+    .gentle-request-box {
+      background-color: #EFEFEF; /* Light gray box */
+      border: 1px solid #DDDDDD;
+      border-radius: 4px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .gentle-request-box p {
+      font-size: 0.88rem;
+      color: #1A100A;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .gentle-request-box a {
+      font-weight: 700;
+      color: #8C0D12;
+      text-decoration: underline;
+    }
+
+    /* Bottom Large Buttons & CSR */
+    .bottom-gates-wrap {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 1rem;
+      text-align: center;
+    }
+    .hdfc-gate-btn {
+      background: linear-gradient(180deg, #FFC107 0%, #FF9800 100%);
+      color: #FFFFFF !important;
+      border: 1px solid #E68A00;
+      padding: 1rem 2.5rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: var(--shadow-sm);
+    }
+    .hdfc-gate-btn:hover {
+      background: linear-gradient(180deg, #FF9800 0%, #E65100 100%);
+    }
+    .csr-banner-strip {
+      background-color: #E09F84; /* Siena orange footer bar */
+      color: #FFFFFF;
+      border-radius: 4px;
+      padding: 0.85rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-family: 'Outfit', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html" class="active">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html" class="active">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN SECTION -->
+  <section class="sadhu-page-bg">
+    
+    <!-- Teal Introductory Text banner matching first screenshot -->
+    <div class="intro-title-text">
+      <h2>Feed the Vaishnavas & Sadhus of ISKCON Bhiwandi and get the blessings of Lord Krishna for your family.</h2>
+    </div>
+
+    <!-- Live Site Yellow/Orange Slogan Banner -->
+    <div class="live-slogan-wrap">
+      <div class="live-slogan-banner">
+        <div class="live-slogan-text">
+          <h3>Perform SADHU BHOJ</h3>
+          <p>and get the mercy of Lord Krishna</p>
+        </div>
+        <div class="live-slogan-images">
+          <div class="live-slogan-img-box">
+            <img src="images/donate-categories/sanga-sadhu-bhojan.jpg" alt="Thali plate">
+          </div>
+          <div class="live-slogan-img-box">
+            <img src="images/annadaan_distribution.jpg" alt="Sadhus honors prasadam">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main grid content containing table and images stack -->
+    <div class="main-grid">
+      
+      <!-- Left Column: Table of support values matching live site style -->
+      <div class="table-container">
+        <table class="live-table">
+          <tbody>
+            <tr>
+              <td class="live-desc-cell">I would like to support 1</td>
+              <td class="live-price-cell">₹1,800</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=1800" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 2</td>
+              <td class="live-price-cell">₹2,500</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=2500" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 3</td>
+              <td class="live-price-cell">₹2,800</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=2800" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 4</td>
+              <td class="live-price-cell">₹3,200</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=3200" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 5</td>
+              <td class="live-price-cell">₹3,600</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=3600" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 6</td>
+              <td class="live-price-cell">₹4,200</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=4200" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 7</td>
+              <td class="live-price-cell">₹4,800</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=4800" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 8</td>
+              <td class="live-price-cell">₹5,200</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=5200" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 9</td>
+              <td class="live-price-cell">₹10,000</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=10000" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 10</td>
+              <td class="live-price-cell">₹15,000</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=15000" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 11</td>
+              <td class="live-price-cell">₹20,000</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=20000" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">I would like to support 12</td>
+              <td class="live-price-cell">₹25,000</td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=25000" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="live-desc-cell">Donate any amount</td>
+              <td class="live-price-cell">
+                <input type="number" id="customRowAmount" class="custom-table-input" placeholder="Amount (₹)" min="100">
+              </td>
+              <td class="live-btn-cell">
+                <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=100" id="customRowBtn" class="live-donate-btn">🔔 Donate</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Column: Media Stack -->
+      <div class="media-stack">
+        <div class="main-media-card">
+          <img src="images/donate-categories/sanga-sadhu-bhojan.jpg" alt="Sadhu Prasadam Plate" id="featuredImg">
+        </div>
+        <div class="secondary-media-card">
+          <img src="images/annadaan_distribution.jpg" alt="Sadhus eating together">
+        </div>
+        <div class="thumb-grid-3">
+          <div class="thumb-box-item active" data-src="images/donate-categories/sanga-sadhu-bhojan.jpg">
+            <img src="images/donate-categories/sanga-sadhu-bhojan.jpg" alt="Thali Plate">
+          </div>
+          <div class="thumb-box-item" data-src="images/annadaan_distribution.jpg">
+            <img src="images/annadaan_distribution.jpg" alt="Sadhus honors prasadam">
+          </div>
+          <div class="thumb-box-item" data-src="images/annadaan.jpg.jpg">
+            <img src="images/annadaan.jpg.jpg" alt="Altar Prasad offering">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 80G Certificate Box with Ornamental divider lines -->
+    <div class="tax-cert-box">
+      <div class="tax-cert-inner">
+        <div class="ornament-div">
+          <div class="ornament-line"></div>
+          <span>🪔</span>
+          <div class="ornament-line"></div>
+        </div>
+        <h3>AVAIL 80G BENEFITS ON THE DONATIONS MADE TO ISKCON BHIWANDI (PREACHING CENTER - ISKCON JUHU) AS PER THE INCOME TAX ACT 1961 AND RULES MADE THERE UNDER.</h3>
+        <p>*Tax Exemption order ref no. AAAT10017PF20219</p>
+        <div class="ornament-div">
+          <div class="ornament-line"></div>
+          <span>🪔</span>
+          <div class="ornament-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Column Payment details layout matching Live screenshot style -->
+    <div class="payment-columns-wrap">
+      <div class="pay-grid-3">
+        
+        <!-- Col 1: Direct Bank -->
+        <div class="pay-col-card">
+          <h4>Donation Through Bank (NEFT/RTGS)</h4>
+          <div class="pay-col-body">
+            <div class="bank-copy-grid">
+              <div class="bank-copy-row">
+                <span class="bank-row-label">Bank Name</span>
+                <div class="bank-row-value">
+                  <span class="bank-row-val" id="b-name">ICICI Bank</span>
+                  <button class="copy-icon-btn" onclick="copyValue('b-name', this)">Copy</button>
+                </div>
+              </div>
+              <div class="bank-copy-row">
+                <span class="bank-row-label">Account Name</span>
+                <div class="bank-row-value">
+                  <span class="bank-row-val" id="b-acc-name">ISKCON</span>
+                  <button class="copy-icon-btn" onclick="copyValue('b-acc-name', this)">Copy</button>
+                </div>
+              </div>
+              <div class="bank-copy-row">
+                <span class="bank-row-label">Account Number</span>
+                <div class="bank-row-value">
+                  <span class="bank-row-val" id="b-acc-no">103501000788</span>
+                  <button class="copy-icon-btn" onclick="copyValue('b-acc-no', this)">Copy</button>
+                </div>
+              </div>
+              <div class="bank-copy-row">
+                <span class="bank-row-label">IFSC Code</span>
+                <div class="bank-row-value">
+                  <span class="bank-row-val" id="b-ifsc">ICIC0001035</span>
+                  <button class="copy-icon-btn" onclick="copyValue('b-ifsc', this)">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Paytm -->
+        <div class="pay-col-card">
+          <h4>Donate using Paytm</h4>
+          <div class="pay-col-body">
+            <div class="qr-card-content">
+              <div class="qr-box-img"></div>
+              <p style="font-size:0.75rem; color:var(--muted); margin-bottom:1rem;">Scan via Paytm App directly</p>
+              <a href="https://paytm.me/Oaw-Txs" target="_blank" class="pay-btn-link">Donate Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 3: UPI -->
+        <div class="pay-col-card">
+          <h4>Donate through UPI</h4>
+          <div class="pay-col-body">
+            <div class="qr-card-content">
+              <div class="qr-box-img"></div>
+              <p style="font-size:0.75rem; color:var(--muted); margin-bottom:1rem;">Scan using GPay, PhonePe, UPI Apps</p>
+              <div class="bank-copy-row" style="width: 100%;">
+                <span class="bank-row-val" id="b-upi-id" style="font-size:0.75rem;">iskconbhiwandi@icici</span>
+                <button class="copy-icon-btn" onclick="copyValue('b-upi-id', this)">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Gentle Request Note -->
+    <div class="gentle-request-wrap">
+      <div class="gentle-request-box">
+        <p>Gentle Request: While doing Paytm/UPI App Payments or Bank (NEFT/RTGS) please send us a screenshot along with complete address and PAN details on our Whatsapp number - <a href="https://wa.me/919175263778" target="_blank">+91 91752 63778</a> or to our email ID - <a href="mailto:Support@iskconbhiwandi.org">Support@iskconbhiwandi.org</a>. You may also call on this number for other queries.</p>
+      </div>
+    </div>
+
+    <!-- Bottom large gateways button matching Live screenshot -->
+    <div class="bottom-gates-wrap">
+      <a href="donation-form.html" class="hdfc-gate-btn">Click here to Donate through HDFC Net-Banking or other Payment Gateways</a>
+      <div class="csr-banner-strip">For CSR related query, please contact : Nitai Jivan Das (+91-9022875101)</div>
+    </div>
+
+  </section>
+
+  <!-- SPIRITUAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR (ELEGANT SVG OUTLINES) -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item active">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Copy clipboard logic
+    function copyValue(elementId, btnElement) {
+      const val = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(val).then(() => {
+        const origText = btnElement.textContent;
+        btnElement.textContent = "Copied!";
+        btnElement.classList.add('copied');
+        
+        setTimeout(() => {
+          btnElement.textContent = origText;
+          btnElement.classList.remove('copied');
+        }, 1500);
+      }).catch(err => {
+        console.error('Copy failed: ', err);
+      });
+    }
+
+    // Media Switcher logic
+    const mainFeaturedImg = document.getElementById('featuredImg');
+    const thumbBoxes = document.querySelectorAll('.thumb-box-item');
+
+    thumbBoxes.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        thumbBoxes.forEach(t => t.classList.remove('active'));
+        thumb.classList.add('active');
+        mainFeaturedImg.src = thumb.getAttribute('data-src');
+      });
+    });
+
+    // Custom Row Amount logic
+    const customInput = document.getElementById('customRowAmount');
+    const customBtn = document.getElementById('customRowBtn');
+
+    customInput.addEventListener('input', () => {
+      const val = customInput.value;
+      if (val && val >= 100) {
+        customBtn.setAttribute('href', `donation-form.html?cause=sanga-sadhu-bhojan&amount=${val}`);
+      } else {
+        customBtn.setAttribute('href', `donation-form.html?cause=sanga-sadhu-bhojan&amount=100`);
+      }
+    });
+  </script>
+</body>
+</html>

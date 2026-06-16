@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaudiya Vaishnavism Philosophy — ISKCON Bhiwandi</title>
+  <meta name="description" content="Discover the history and core teachings of Gaudiya Vaishnavism, Sri Caitanya Mahaprabhu, and the disciplic line of Bhakti yoga.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    .parampara-timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 4rem auto 0;
+      padding-left: 3rem;
+    }
+    .parampara-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--saffron), var(--gold), transparent);
+    }
+    .parampara-node {
+      position: relative;
+      margin-bottom: 3.5rem;
+    }
+    .parampara-node::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--saffron);
+      box-shadow: 0 0 10px rgba(255, 117, 24, 0.4);
+      z-index: 5;
+    }
+    .parampara-node h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .parampara-node span.date {
+      font-size: 0.75rem;
+      color: var(--saffron-deep);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .parampara-node p {
+      font-size: 0.92rem;
+      color: var(--ink-mid);
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .philosophy-card {
+      background: var(--white);
+      border: 1px solid var(--light-border);
+      border-radius: var(--r-md);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .philosophy-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--crimson);
+      margin-bottom: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html" class="active">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER HEADER -->
+  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.9)), url('images/18.webp'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="label" style="color:var(--gold)">Bhakti Theology</span>
+      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Gaudiya <em>Vaishnavism</em></h1>
+      <div class="sacred-divider"><span>🪔</span></div>
+    </div>
+  </section>
+
+
+
+  <!-- GOSWAMIS SECTION -->
+  <section class="section" style="background-color: var(--light-bg); border-bottom: 1px solid var(--light-border);">
+    <div class="container">
+      <div class="vaishnav-section-title reveal">
+        <span class="label">Disciplic Legacy</span>
+        <h2 style="font-size: 2.2rem; color: var(--crimson-deep); font-weight: 600;">Gaudiya Vaishnav Goswamis</h2>
+        <div class="sacred-divider"><span>🌸</span></div>
+        <p style="max-width: 900px; margin: 0 auto; color: var(--ink-mid); line-height: 1.75;">
+          Gaudiya Vaishnavism is a sect of Hinduism based on the Vedas and especially drawing its theological basis from the Bhagavad Gita and the Srimad Bhagavatam. The movement was inspired by Lord Chaitanya Mahaprabhu and the defining element of this sampradaya is that Krishna is the Supreme Lord and in turn the focus on Bhakti, or devotion, to Krishna. Bhakti that is greater than Mukti (liberation), Bhakti that is sweet, almost mellifluous and all-encompassing.
+        </p>
+      </div>
+
+      <!-- Goswamis Banner Group Image -->
+      <div class="vaishnav-banner-wrapper reveal">
+        <img src="images/gaudiya-vaishnavism/goswamis.jpg" alt="The Six Goswamis of Vrindavan">
+      </div>
+
+      <!-- Goswamis Cards Grid -->
+      <div class="vaishnav-grid">
+        
+        <!-- Card 1: Rupa Goswami -->
+        <div class="vaishnav-card reveal">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Rupa_Goswami.webp" alt="Sri Rupa Goswami">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Sri Rupa Goswami</h4>
+            <p>Sri Rupa Goswami wrote practical yet profound transcendental books. He established Sri-Sri Radha-Govindaji, the beloved Deities of the entire Gaudiya sampradaya. Through extensive Vedic research Sri Rupa Goswami proved that Sri Chaitanya's teachings present the highest philosophy and the perfection of religion.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Sri Raghunatha Bhatta Goswami -->
+        <div class="vaishnav-card reveal reveal-d1">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Prabhupada-Srila-Raghunath-Bhata-Goswami.webp" alt="Sri Raghunatha Goswami">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Sri Raghunatha Goswami</h4>
+            <p>By the order of Sri Chaitanya Mahaprabhu Raghunatha Bhatta Goswami remained a lifelong brahmachari. His service was constant chanting of Hare Krishna and reading Srimad Bhagavatam. In Jagannatha Puri, Raghunatha satisfied Lord Gauranga by his exceptional cooking and kirtana performances, which won him the title, kirtana acharya.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Sri Sanatana Goswami -->
+        <div class="vaishnav-card reveal reveal-d2">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Srila-Santana-Goswami.webp" alt="Sri Sanatana Goswami">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Sri Sanatana Goswami</h4>
+            <p>Sri Sanatana Goswami appeared in 1488, five years before Sri Rupa Goswami, in a Sarasvata brahmana family in Bengal. Sanatana and his two brothers, Rupa and Anupama, were always absorbed in bhava bhakti from early childhood. Remembering Vrindavana, they named the forests in which they played after Vraja's twelve forests.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Sri Raghunatha Dasa Goswami -->
+        <div class="vaishnav-card reveal">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Raghunatha-Dasa-Goswami.webp" alt="Sri Raghunatha Dasa Goswami">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Sri Raghunatha Dasa Goswami</h4>
+            <p>Raghunath Das (1495-1586) was the first of the six Goswamis to meet Chaitanya Mahaprabhu. Raghunath Das was instructed in his boyhood by Balaram Acharya, a great scholar and an advanced Devotee of the Lord. He introduced Raghunath Das to Haridas Thakur, the great Namacharya Devotee of Chaitanya Mahaprabhu, who imparted a deep devotional spirit to Raghunath Das.</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Sri Jiva Goswami -->
+        <div class="vaishnav-card reveal reveal-d1">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Srila-Jiva-Goswami.webp" alt="Sri Jiva Goswami">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Sri Jiva Goswami</h4>
+            <p>Sri Jiva Goswami was the youngest but most prolific writer among the Goswamis. He wrote an astounding half million Sanskrit verses (about 25 books). His books prove that Sri Chaitanya's philosophy gives the essence of Vedic wisdom and the perfection of religion. Gopala Champu, Sat Sandarbhas, and Hari Nama-vyakarana are three of his most famous works. The Sandarbhas firmly establish the transcendental truths of Srimad Bhagavatam.</p>
+          </div>
+        </div>
+
+        <!-- Card 6: Sri Gopal Bhatta Goswami -->
+        <div class="vaishnav-card reveal reveal-d2">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Gopala-Bhatta-Goswami.webp" alt="Sri Gopal Bhatta Goswami">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Sri Gopal Bhatta Goswami</h4>
+            <p>Sri Gopal Bhatt Goswami, one of the six Goswamis of Vrindavan, was born in 1503 on the 13th day of the dark moon in the month of Pausha. Srila Gopal Bhatt Goswami lived for 75 years and left this world to enter into the eternal pastimes of the Lord in 1578. Sri Gopal Bhatt Goswami was the son of Vyenkatta Bhatt, a brahmana resident of Sri Rangam in South India, who was initiated in the Sri Sampradaya tradition, in the disciplic succession of Sri Ramanujacharya.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHARYAS SECTION -->
+  <section class="section" style="background-color: var(--light-bg);">
+    <div class="container">
+      <div class="vaishnav-section-title reveal">
+        <span class="label">Guardians of Devotion</span>
+        <h2 style="font-size: 2.2rem; color: var(--crimson-deep); font-weight: 600;">Gaudiya Vaishnav Acharyas</h2>
+        <div class="sacred-divider"><span>🪔</span></div>
+        <p style="max-width: 900px; margin: 0 auto; color: var(--ink-mid); line-height: 1.75;">
+          The Acharyas appear to this material world on the instructions of the Supreme Lord in order to attract the conditioned soul. Achar means — Behavior, Practices, Lifestyle, and Acharya means — One who teaches through his behavior, his practice, his lifestyle. An Acharya practices what he preaches and preaches what he practices; there is no difference between either. Acharya means one who knows the scriptural injunctions and follows them practically in life, and teaches them to his disciples, although he acts as a servant of the Lord nonetheless, he must always be considered as the authorized representative of the Lord.
+        </p>
+      </div>
+
+      <!-- Acharyas Banner Group Image -->
+      <div class="vaishnav-banner-wrapper reveal">
+        <img src="images/gaudiya-vaishnavism/acharyas.jpg" alt="Gaudiya Vaishnav Acharyas chanting and dancing">
+      </div>
+
+      <!-- Acharyas Cards Grid -->
+      <div class="vaishnav-grid">
+
+        <!-- Card 1: A.C. Bhaktivedanta Swami -->
+        <div class="vaishnav-card reveal">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Image00001.webp" alt="A.C. Bhaktivedanta Swami Prabhupada">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>A.C. Bhaktivedanta Swami</h4>
+            <p>His Divine Grace A.C. Bhaktivedanta Swami Prabhupada (1896-1977), the founder-acharya of the International Society for Krishna Consciousness (ISKCON), was the foremost proponent and teacher of Krishna consciousness—devotional service to the Supreme Person, Krishna—of the late twentieth century. Srila Prabhupada also constantly traveled the world, initiating thousands of disciples and managing a global spiritual movement which continues to grow today.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Srila Bhaktisiddhanta Sarasvati Thakur -->
+        <div class="vaishnav-card reveal reveal-d1">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Image00003.webp" alt="Srila Bhaktisiddhanta Sarasvati Thakur">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Srila Bhaktisiddhanta Sarasvati Thakur</h4>
+            <p>Srila Bhaktisiddhanta Sarasvati Thakur is one of the most prominent acharyas of the Brahma Madhva Gaudiya Vaishnav Sampradaya. He appeared on 6th February 1874 in Jagannath Puri as the 3rd son of Srila Sacidananda Bhakti Vinoda Thakur (Gaudiya Acharya) and Smt. Bhagavati Devi. He is also the spiritual master of ISKCON founder acharya A.C. Bhaktivedanta Swami Prabhupada. Srila Bhaktisiddhanta Sarasvati Thakur in his early years of life was known as Bimala Prasad Dutt.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Srila Gaura Kishora Dasa Babaji Maharaj -->
+        <div class="vaishnav-card reveal reveal-d2">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Image00002.webp" alt="Srila Gaura Kishora Dasa Babaji Maharaj">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Srila Gaura Kishora Dasa Babaji Maharaj</h4>
+            <p>Srila Gaura Kishora Dasa Babaji Maharaj was one of the most prominent Acharyas of the Brahma Madhva Gaudiya Sampradaya. He appeared in this world in the year 1838 on 17th November in a well-to-do family in the village of Bagjana at the banks of Padma river in the district of Faridpur, a part of modern-day Bangladesh. Vamsi das was the name given to him. He is also the Diksha Guru of Srila Bhaktisiddhanta Sarasvati Thakur.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Srila Bhaktivinoda Thakur -->
+        <div class="vaishnav-card reveal">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Image00004.webp" alt="Srila Bhaktivinoda Thakur">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Srila Bhaktivinoda Thakur</h4>
+            <p>Srila Bhaktivinoda Thakur is a prominent Acharya in the Brahma Madhva Gaudiya Sampradaya. He was born on 2nd September 1838 in Biranagara (Ulagrama) in the Nadia district of Bengal as the 7th son of Raja Krishnananda Datta, a great devotee of Lord Nityananda. Also known as the 7th Goswami, Bhaktivinoda Thakura discovered and excavated the birthplace of Lord Chaitanya. Along with his devoted wife, Bhagavati Devi, he raised ten children, including the illustrious Bhaktisiddhanta Sarasvati Thakura, who would become a great spiritual leader in his own time.</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Srila Jagannatha Dasa Babaji Maharaj -->
+        <div class="vaishnav-card reveal reveal-d1">
+          <div class="vaishnav-card-img">
+            <img src="images/gaudiya-vaishnavism/Image00005.webp" alt="Srila Jagannatha Dasa Babaji Maharaj">
+          </div>
+          <div class="vaishnav-card-body">
+            <h4>Srila Jagannatha Dasa Babaji Maharaj</h4>
+            <p>Srila Jagannatha Dasa Babaji Maharaj was a prominent Acharya in the Brahma Gaudiya Vaishnava Sampradaya. He appeared in the year 1750 A.D in a remote village of Tangail, now in Bangladesh. He lived approximately 144 years. He took Babaji initiation from Madhusudana Dasa Babaji Maharaj. He did bhajana for many years at Surya Kunda in Vrindavana. His practice was generally to live 6-months in Vraja dham and 6-months in Sri Nabadwip Dham.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SPIRITUAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR (ELEGANT SVG OUTLINES) -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISKCON Bhiwandi — Abode of Sri Sri Radha Madhava</title>
+<meta name="description" content="Welcome to the abode of Sri Sri Radha Madhava at ISKCON Bhiwandi. Daily darshan, festivals, devotional programs, and seva opportunities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8993A;--gold-light:#E8C67A;--gold-pale:#FBF4E4;
+  --saffron:#E87722;--saffron-deep:#B85A10;
+  --crimson:#9F1D21;--crimson-deep:#6B1015;
+  --cream:#FAF7F2;--cream-warm:#F5EFE4;
+  --earth:#2C1810;--earth-mid:#5A3525;--ink:#1A1208;
+  --muted:#8A7B6D;--white:#FFFFFF;
+  --border:rgba(200,153,58,0.2);--nav-h:76px;--r:8px;--r-lg:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+
+/* TYPOGRAPHY */
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15;}
+h1{font-size:clamp(2.6rem,6vw,5.2rem);}
+h2{font-size:clamp(1.9rem,4vw,3.2rem);}
+h3{font-size:clamp(1.3rem,2.5vw,1.9rem);}
+p{font-size:1rem;color:var(--earth-mid);line-height:1.8;}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+
+/* LAYOUT */
+.container{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.section{padding:6rem 0;}
+.section-sm{padding:3.5rem 0;}
+
+/* ── NAV ── */
+.nav-top{position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);transition:background .35s,box-shadow .35s;}
+.nav-top.scrolled{background:rgba(250,247,242,.97);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1280px;margin:0 auto;padding:0 2rem;}
+.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;}
+.nav-logo-mark{width:46px;height:46px;border-radius:50%;background:var(--crimson);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--white);display:block;transition:color .3s;}
+.sub{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.nav-top.scrolled .brand{color:var(--ink);}
+.nav-top.scrolled .sub{color:var(--muted);}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none;}
+.nav-links a{display:block;padding:.5rem .85rem;font-size:.82rem;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.8);text-decoration:none;border-radius:6px;transition:color .2s,background .2s;}
+.nav-top.scrolled .nav-links a{color:var(--earth-mid);}
+.nav-links a:hover{color:var(--gold)!important;}
+.has-drop{position:relative;}
+.has-drop:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0);}
+.dropdown{position:absolute;top:calc(100% + 6px);left:0;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:.5rem;min-width:220px;list-style:none;box-shadow:0 20px 50px rgba(42,24,16,.14);opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .22s ease;}
+.dropdown a{display:block;padding:.5rem 1rem;font-size:.82rem;color:var(--earth-mid)!important;border-radius:6px;transition:all .15s;}
+.dropdown a:hover{background:var(--gold-pale);color:var(--crimson)!important;}
+.nav-cta{background:var(--crimson)!important;color:var(--white)!important;border-radius:50px!important;padding:.55rem 1.4rem!important;font-weight:600!important;letter-spacing:.06em;transition:background .2s,transform .15s!important;}
+.nav-cta:hover{background:var(--saffron-deep)!important;transform:translateY(-1px)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none;}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white);border-radius:2px;transition:all .3s;}
+.nav-top.scrolled .hamburger span{background:var(--ink);}
+
+/* ── HERO SLIDER ── */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--ink);}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:flex;align-items:center;}
+.slide.active{opacity:1;z-index:2;}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease;}
+.slide.active .slide-bg{transform:scale(1.06);}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(26,18,8,.88) 0%,rgba(26,18,8,.55) 50%,rgba(26,18,8,.2) 100%);}
+.slide-content{position:relative;z-index:3;max-width:1280px;margin:0 auto;padding:0 2rem;padding-top:var(--nav-h);}
+.slide-eyebrow{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;opacity:0;transform:translateY(20px);transition:all .8s .3s;}
+.slide.active .slide-eyebrow{opacity:1;transform:translateY(0);}
+.slide-eyebrow-line{width:36px;height:1px;background:var(--gold);}
+.slide-eyebrow span{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.slide-content h1{color:var(--white);font-weight:300;margin-bottom:1.2rem;max-width:700px;opacity:0;transform:translateY(25px);transition:all .8s .45s;}
+.slide.active .slide-content h1{opacity:1;transform:translateY(0);}
+.slide-content h1 em{font-style:italic;color:var(--gold-light);}
+.slide-desc{font-size:1.05rem;color:rgba(255,255,255,.65);max-width:500px;margin-bottom:2.2rem;opacity:0;transform:translateY(20px);transition:all .8s .6s;line-height:1.8;}
+.slide.active .slide-desc{opacity:1;transform:translateY(0);}
+.slide-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;transform:translateY(15px);transition:all .8s .75s;}
+.slide.active .slide-actions{opacity:1;transform:translateY(0);}
+
+/* slider nav */
+.hero-dots{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;gap:.6rem;z-index:10;}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;transition:all .3s;padding:0;}
+.hero-dot.active{background:var(--gold);width:28px;border-radius:50px;}
+.hero-arrows{position:absolute;bottom:1.8rem;right:2rem;display:flex;gap:.5rem;z-index:10;}
+.hero-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(200,153,58,.35);background:rgba(0,0,0,.2);backdrop-filter:blur(8px);cursor:pointer;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);font-size:1rem;transition:all .2s;}
+.hero-arrow:hover{border-color:var(--gold);color:var(--gold);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:2rem;display:flex;align-items:center;gap:.75rem;z-index:10;color:rgba(255,255,255,.4);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;}
+.scroll-line{width:1px;height:45px;background:linear-gradient(to bottom,rgba(200,153,58,.7),transparent);}
+
+/* ── TICKER ── */
+.ticker{background:var(--crimson);padding:.7rem 0;overflow:hidden;}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:tick 35s linear infinite;}
+.ticker-item{display:flex;align-items:center;gap:.7rem;padding:0 2rem;flex-shrink:0;}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--gold-light);flex-shrink:0;}
+.ticker-time{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.65);}
+.ticker-name{font-size:.8rem;font-weight:500;color:var(--white);}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-track:hover{animation-play-state:paused;}
+
+/* ── BUTTONS ── */
+.btn-primary{background:var(--crimson);color:var(--white);padding:.85rem 1.9rem;border-radius:50px;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s;border:none;cursor:pointer;font-family:'Jost',sans-serif;}
+.btn-primary:hover{background:var(--saffron);transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,119,34,.35);}
+.btn-outline{background:transparent;color:var(--white);padding:.85rem 1.9rem;border-radius:50px;font-size:.85rem;font-weight:500;letter-spacing:.06em;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.35);transition:all .25s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,153,58,.08);}
+.btn-gold{background:var(--gold);color:var(--earth);padding:.85rem 1.9rem;border-radius:50px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .25s;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+
+/* ── SECTION HEADER ── */
+.section-header{text-align:center;max-width:680px;margin:0 auto 4rem;}
+.section-header .label{margin-bottom:.9rem;display:block;}
+.section-header h2{margin-bottom:1.1rem;color:var(--ink);}
+.section-header p{font-size:1.02rem;}
+.gold-divider{width:55px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.4rem auto;}
+
+/* ── QUICK ACCESS CARDS ── */
+.quick-access{background:var(--cream-warm);}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.quick-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem 1.5rem;text-align:center;text-decoration:none;transition:all .3s;position:relative;overflow:hidden;}
+.quick-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--crimson),var(--gold));transform:scaleX(0);transition:transform .3s;transform-origin:left;}
+.quick-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(42,24,16,.12);border-color:var(--gold);}
+.quick-card:hover::after{transform:scaleX(1);}
+.quick-icon{width:58px;height:58px;border-radius:50%;background:var(--gold-pale);margin:0 auto 1.1rem;display:flex;align-items:center;justify-content:center;}
+.quick-icon img{width:32px;height:32px;object-fit:contain;}
+.quick-card h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ink);margin-bottom:.4rem;}
+.quick-card p{font-size:.8rem;color:var(--muted);line-height:1.5;}
+
+/* ── ABOUT / INTRO ── */
+.intro{background:var(--cream);}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.intro-img-wrap{position:relative;border-radius:var(--r-lg);overflow:hidden;}
+.intro-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/4;}
+.intro-img-overlay{position:absolute;bottom:0;left:0;right:0;padding:2rem;background:linear-gradient(to top,rgba(26,18,8,.9),transparent);}
+.intro-img-overlay h3{font-size:1.5rem;color:var(--white);margin-bottom:.25rem;font-weight:400;}
+.intro-img-overlay p{font-size:.8rem;color:rgba(255,255,255,.6);}
+.intro-badge{position:absolute;top:1.5rem;right:1.5rem;background:var(--gold);color:var(--earth);padding:.45rem 1rem;border-radius:50px;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;}
+.intro-content .label{display:block;margin-bottom:.9rem;}
+.intro-content h2{margin-bottom:1.4rem;}
+.intro-content p{margin-bottom:1.25rem;}
+.intro-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;}
+.stat{text-align:center;padding:1.5rem 1rem;background:var(--gold-pale);border-radius:var(--r);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:500;color:var(--crimson);line-height:1;margin-bottom:.25rem;}
+.stat-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+
+/* ── IMMERSIONS / DARSHAN ── */
+.immersions{background:var(--ink);}
+.immersions .section-header h2{color:var(--white);}
+.immersions .section-header p{color:rgba(255,255,255,.55);}
+.imm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.imm-card{border-radius:var(--r-lg);overflow:hidden;position:relative;cursor:pointer;text-decoration:none;transition:transform .4s;}
+.imm-card:hover{transform:scale(1.02);}
+.imm-card img{width:100%;height:380px;object-fit:cover;display:block;transition:transform .6s;}
+.imm-card:hover img{transform:scale(1.06);}
+.imm-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,18,8,.88) 0%,rgba(26,18,8,.2) 55%,transparent 100%);}
+.imm-label{position:absolute;bottom:0;left:0;right:0;padding:2rem;}
+.imm-cat{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
+.imm-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--white);font-weight:400;line-height:1.2;}
+
+/* ── DARSHAN SCHEDULE ── */
+.darshan-sched{background:var(--cream-warm);}
+.sched-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.sched-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem 1.5rem;text-align:center;transition:all .3s;}
+.sched-card:hover{border-color:var(--gold);box-shadow:0 10px 30px rgba(42,24,16,.08);transform:translateY(-4px);}
+.sched-card.featured{background:var(--crimson);border-color:var(--crimson);}
+.sched-time{font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--gold);margin-bottom:.6rem;}
+.sched-card.featured .sched-time{color:rgba(255,255,255,.7);}
+.sched-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--ink);margin-bottom:.3rem;}
+.sched-card.featured .sched-name{color:var(--white);}
+.sched-desc{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.sched-card.featured .sched-desc{color:rgba(255,255,255,.6);}
+
+/* ── ONLINE PUJA ── */
+.online-puja{background:var(--cream);}
+.puja-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.puja-img{border-radius:var(--r-lg);overflow:hidden;position:relative;}
+.puja-img img{width:100%;height:480px;object-fit:cover;display:block;}
+.puja-live-badge{position:absolute;top:1.5rem;left:1.5rem;background:var(--crimson);color:var(--white);padding:.4rem 1rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-light);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.puja-content .label{display:block;margin-bottom:.9rem;}
+.puja-content h2{margin-bottom:1.2rem;}
+.puja-content p{margin-bottom:1.5rem;}
+.zoom-info{background:var(--gold-pale);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.25rem;}
+.zoom-icon{width:48px;height:48px;border-radius:50%;background:var(--crimson);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.3rem;}
+.zoom-text h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--ink);margin-bottom:.2rem;}
+.zoom-text p{font-size:.82rem;color:var(--muted);}
+
+/* ── EVENTS ── */
+.events{background:var(--cream-warm);}
+.events-layout{display:grid;grid-template-columns:1fr 360px;gap:3.5rem;align-items:start;}
+.events-list{display:flex;flex-direction:column;gap:1.25rem;}
+.event-card{display:grid;grid-template-columns:68px 1fr auto;gap:1.25rem;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem;text-decoration:none;transition:all .3s;}
+.event-card:hover{border-color:var(--gold);box-shadow:0 10px 30px rgba(42,24,16,.07);transform:translateX(5px);}
+.event-date{text-align:center;padding:.65rem;background:var(--gold-pale);border-radius:var(--r);border-top:3px solid var(--crimson);}
+.event-date-day{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--crimson);line-height:1;}
+.event-date-month{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.15rem;}
+.event-info h4{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ink);margin-bottom:.3rem;}
+.event-info p{font-size:.8rem;color:var(--muted);}
+.event-tag{padding:.28rem .75rem;border-radius:50px;background:var(--gold-pale);color:var(--gold);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(200,153,58,.3);white-space:nowrap;}
+.events-sidebar{background:linear-gradient(135deg,var(--crimson-deep),var(--crimson));border-radius:var(--r-lg);padding:2.25rem;color:var(--white);position:sticky;top:calc(var(--nav-h) + 1.5rem);}
+.events-sidebar .label{color:rgba(255,255,255,.55);display:block;margin-bottom:.75rem;}
+.events-sidebar h3{font-size:1.7rem;color:var(--white);font-weight:400;margin-bottom:.75rem;}
+.events-sidebar p{color:rgba(255,255,255,.6);font-size:.86rem;margin-bottom:1.75rem;}
+.temple-hours{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid rgba(255,255,255,.12);}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.hours-row span:first-child{font-size:.78rem;color:rgba(255,255,255,.55);}
+.hours-row span:last-child{font-size:.78rem;font-weight:600;color:var(--gold-light);}
+
+/* ── ANNADAAN / FOOD FOR LIFE ── */
+.annadaan{background:var(--ink);position:relative;overflow:hidden;}
+.annadaan-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.18;}
+.annadaan-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,18,8,.97) 0%,rgba(159,29,33,.7) 100%);}
+.annadaan-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.annadaan-text .label{color:var(--gold);display:block;margin-bottom:1rem;}
+.annadaan-text h2{color:var(--white);margin-bottom:1rem;}
+.annadaan-text h2 em{font-style:italic;color:var(--gold-light);}
+.annadaan-text p{color:rgba(255,255,255,.65);margin-bottom:1.5rem;}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.impact-stat{background:rgba(255,255,255,.06);border:1px solid rgba(200,153,58,.15);border-radius:var(--r);padding:1.25rem;text-align:center;}
+.impact-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-light);line-height:1;}
+.impact-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.25rem;}
+.annadaan-img{border-radius:var(--r-lg);overflow:hidden;position:relative;}
+.annadaan-img img{width:100%;height:480px;object-fit:cover;display:block;}
+.annadaan-img-caption{position:absolute;bottom:0;left:0;right:0;padding:1.75rem;background:linear-gradient(to top,rgba(26,18,8,.9),transparent);}
+.annadaan-img-caption p{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.8);}
+
+/* ── DONATION ── */
+.donation{background:var(--gold-pale);}
+.donation-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center;}
+.donation-content .label{display:block;margin-bottom:.9rem;}
+.donation-content h2{margin-bottom:1.25rem;}
+.donation-causes{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem;}
+.cause{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;background:var(--white);border-radius:var(--r);border:1px solid var(--border);transition:all .25s;cursor:pointer;text-decoration:none;}
+.cause:hover{border-color:var(--crimson);transform:translateX(4px);}
+.cause-icon{font-size:1.4rem;width:42px;flex-shrink:0;text-align:center;}
+.cause-info h4{font-family:'Cormorant Garamond',serif;font-size:1.08rem;color:var(--ink);margin-bottom:.15rem;}
+.cause-info p{font-size:.76rem;color:var(--muted);line-height:1.4;}
+.cause-amount{margin-left:auto;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--crimson);font-weight:600;flex-shrink:0;}
+.donate-box{background:var(--white);border-radius:var(--r-lg);padding:2.25rem;border:1px solid var(--border);box-shadow:0 20px 60px rgba(42,24,16,.08);}
+.donate-box h3{font-size:1.55rem;color:var(--ink);margin-bottom:.4rem;}
+.donate-box>p{font-size:.82rem;color:var(--muted);margin-bottom:1.75rem;}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-bottom:1.4rem;}
+.amount-btn{padding:.7rem;border:1px solid var(--border);border-radius:var(--r);background:transparent;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--earth-mid);transition:all .2s;font-family:'Jost',sans-serif;}
+.amount-btn:hover,.amount-btn.active{background:var(--crimson);color:var(--white);border-color:var(--crimson);}
+.form-row{margin-bottom:.9rem;}
+.form-row label{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;font-weight:500;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:.92rem;color:var(--ink);background:var(--cream);transition:border .2s;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{outline:none;border-color:var(--gold);}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.donate-submit{width:100%;padding:.95rem;background:var(--crimson);color:var(--white);border:none;border-radius:50px;font-family:'Jost',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s;margin-top:.5rem;}
+.donate-submit:hover{background:var(--saffron);transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,119,34,.3);}
+.trust-badges{display:flex;gap:1rem;margin-top:1.1rem;flex-wrap:wrap;}
+.trust-badge{display:flex;align-items:center;gap:.3rem;font-size:.68rem;color:var(--muted);}
+.trust-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+/* ── INSTAGRAM / SOCIAL FEED ── */
+.social-feed{background:var(--cream-warm);}
+.insta-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;}
+.insta-item{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:1;cursor:pointer;}
+.insta-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.insta-item:hover img{transform:scale(1.08);}
+.insta-overlay{position:absolute;inset:0;background:rgba(26,18,8,0);transition:background .3s;display:flex;align-items:center;justify-content:center;}
+.insta-item:hover .insta-overlay{background:rgba(159,29,33,.55);}
+.insta-icon{color:var(--white);font-size:1.5rem;opacity:0;transition:opacity .3s;}
+.insta-item:hover .insta-icon{opacity:1;}
+
+/* ── YOUTUBE / VIDEO ── */
+.videos{background:var(--cream);}
+.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;}
+.video-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;text-decoration:none;transition:all .3s;cursor:pointer;}
+.video-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(42,24,16,.1);border-color:var(--gold);}
+.video-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;}
+.video-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.video-card:hover .video-thumb img{transform:scale(1.05);}
+.play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(26,18,8,.3);}
+.play-icon{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;transition:transform .2s;}
+.video-card:hover .play-icon{transform:scale(1.1);}
+.play-icon::after{content:'';border-left:16px solid var(--crimson);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px;}
+.video-info{padding:1.1rem;}
+.video-info h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--ink);margin-bottom:.35rem;line-height:1.3;}
+.video-meta{font-size:.73rem;color:var(--muted);}
+
+/* ── BLOG ── */
+.blog{background:var(--cream-warm);}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.blog-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;text-decoration:none;transition:all .3s;}
+.blog-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(42,24,16,.1);border-color:var(--gold);}
+.blog-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;}
+.blog-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;}
+.blog-card:hover .blog-thumb img{transform:scale(1.05);}
+.blog-date-badge{position:absolute;top:.9rem;left:.9rem;background:var(--crimson);color:var(--white);padding:.3rem .6rem;border-radius:var(--r);text-align:center;line-height:1.2;}
+.blog-date-badge .day{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;}
+.blog-date-badge .month{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;}
+.blog-content{padding:1.4rem;}
+.blog-tag{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);font-weight:700;background:rgba(159,29,33,.08);padding:.2rem .6rem;border-radius:50px;display:inline-block;margin-bottom:.6rem;}
+.blog-card h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--ink);margin-bottom:.6rem;line-height:1.35;}
+.blog-card p{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.blog-read{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--crimson);display:inline-block;margin-top:.75rem;}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:linear-gradient(135deg,var(--earth) 0%,var(--crimson-deep) 50%,var(--earth) 100%);padding:6rem 0;text-align:center;position:relative;overflow:hidden;}
+.cta-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(200,153,58,.1);}
+.cta-circle:nth-child(1){width:800px;height:800px;}
+.cta-circle:nth-child(2){width:500px;height:500px;border-color:rgba(200,153,58,.16);}
+.cta-content{position:relative;z-index:2;}
+.cta-content .label{color:var(--gold);display:block;margin-bottom:1.1rem;}
+.cta-content h2{color:var(--white);max-width:650px;margin:0 auto 1.25rem;font-weight:300;}
+.cta-content h2 em{font-style:italic;color:var(--gold-light);}
+.cta-content p{color:rgba(255,255,255,.6);max-width:480px;margin:0 auto 2.25rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--cream);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:2rem;}
+.testi-stars{color:var(--gold);font-size:.8rem;letter-spacing:.1em;margin-bottom:.9rem;}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--earth-mid);line-height:1.75;margin-bottom:1.4rem;}
+.testi-quote::before{content:'"';color:var(--gold);font-size:1.9rem;line-height:0;vertical-align:-.35rem;margin-right:.15rem;}
+.testi-author{display:flex;align-items:center;gap:.75rem;}
+.testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+.testi-name{font-size:.88rem;font-weight:600;color:var(--ink);}
+.testi-loc{font-size:.73rem;color:var(--muted);}
+
+/* ── CONTACT ── */
+.contact{background:var(--cream-warm);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;}
+.contact-info .label{display:block;margin-bottom:.9rem;}
+.contact-details{display:flex;flex-direction:column;gap:1.2rem;margin-top:1.5rem;}
+.contact-item{display:flex;align-items:flex-start;gap:1rem;}
+.contact-icon-wrap{width:40px;height:40px;border-radius:50%;background:var(--gold-pale);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.contact-item h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--ink);margin-bottom:.2rem;}
+.contact-item p{font-size:.82rem;color:var(--muted);line-height:1.55;}
+.map-preview{border-radius:var(--r-lg);overflow:hidden;margin-top:1.75rem;border:1px solid var(--border);}
+.map-preview img{width:100%;display:block;}
+.social-row{display:flex;gap:.7rem;margin-top:1.5rem;}
+.social-pill{display:flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;background:var(--white);border:1px solid var(--border);border-radius:50px;font-size:.75rem;font-weight:600;text-decoration:none;color:var(--earth-mid);transition:all .2s;}
+.social-pill:hover{border-color:var(--crimson);color:var(--crimson);}
+
+/* ── FOOTER ── */
+.footer{background:var(--ink);}
+.footer-main{padding:5rem 0 3rem;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3.5rem;}
+.footer-brand{}
+.footer-logo-wrap{display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;}
+.footer-logo-mark{width:44px;height:44px;border-radius:50%;background:var(--crimson);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--white);display:block;}
+.footer-brand-sub{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.footer-desc{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.85;margin-bottom:1.4rem;}
+.footer-social{display:flex;gap:.65rem;}
+.social-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(200,153,58,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.45);text-decoration:none;font-size:.85rem;transition:all .2s;}
+.social-btn:hover{background:rgba(200,153,58,.15);border-color:var(--gold);color:var(--gold);}
+.footer-col h5{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--white);margin-bottom:1.2rem;font-weight:500;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.footer-links a{color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;transition:color .2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(200,153,58,.1);padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:.76rem;color:rgba(255,255,255,.4);}
+.footer-bottom a{color:var(--gold);text-decoration:none;}
+.maha-mantra{font-family:'Cormorant Garamond',serif;font-size:.9rem;color:rgba(255,255,255,.25);letter-spacing:.08em;}
+
+/* ── MOBILE MENU ── */
+.mobile-menu{position:fixed;inset:0;z-index:300;background:var(--ink);display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform .4s cubic-bezier(.76,0,.24,1);overflow-y:auto;}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem;}
+.mobile-close{width:40px;height:40px;border-radius:50%;border:1px solid rgba(200,153,58,.2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.1rem;}
+.mob-links{list-style:none;display:flex;flex-direction:column;}
+.mob-links a{display:block;padding:.9rem 0;font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:400;color:rgba(255,255,255,.7);text-decoration:none;border-bottom:1px solid rgba(200,153,58,.08);transition:color .2s;}
+.mob-links a:hover{color:var(--gold);}
+.mob-actions{margin-top:2rem;display:flex;flex-direction:column;gap:.9rem;}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;}.reveal-d2{transition-delay:.2s;}.reveal-d3{transition-delay:.3s;}.reveal-d4{transition-delay:.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .intro-grid,.puja-grid,.annadaan-content,.donation-grid,.contact-grid{grid-template-columns:1fr;gap:3rem;}
+  .puja-img img,.annadaan-img img{height:340px;}
+  .quick-grid{grid-template-columns:repeat(4,1fr);}
+  .imm-grid{grid-template-columns:1fr 1fr;}
+  .sched-grid{grid-template-columns:repeat(2,1fr);}
+  .events-layout{grid-template-columns:1fr;}.events-sidebar{position:static;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .video-grid{grid-template-columns:repeat(2,1fr);}
+  .insta-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media(max-width:768px){
+  :root{--nav-h:66px;}
+  .section{padding:4rem 0;}.section-sm{padding:3rem 0;}
+  .container{padding:0 1.25rem;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .quick-grid{grid-template-columns:repeat(2,1fr);}
+  .imm-grid{grid-template-columns:1fr;}
+  .imm-card img{height:280px;}
+  .sched-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .blog-grid{grid-template-columns:1fr;}
+  .video-grid{grid-template-columns:1fr 1fr;}
+  .insta-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr;gap:2rem;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .intro-stats{grid-template-columns:repeat(3,1fr);}
+  .impact-grid{grid-template-columns:1fr 1fr;}
+  .event-card{grid-template-columns:60px 1fr;}.event-tag{display:none;}
+  h1{font-size:2.4rem;}h2{font-size:1.9rem;}
+}
+@media(max-width:480px){
+  .quick-grid{grid-template-columns:1fr 1fr;}
+  .amount-grid{grid-template-columns:repeat(3,1fr);}
+  .form-2col{grid-template-columns:1fr;}
+  .sched-grid{grid-template-columns:1fr;}
+  .video-grid{grid-template-columns:1fr;}
+  .insta-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-header">
+    <div class="nav-logo">
+      <div class="nav-logo-mark" style="background:var(--crimson);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M11 1C11 1 6 6 6 11.5C6 14.537 8.239 17 11 17C13.761 17 16 14.537 16 11.5C16 6 11 1Z" fill="#E8C67A"/><line x1="11" y1="17" x2="11" y2="23" stroke="#E8C67A" stroke-width="1.5" stroke-linecap="round"/><line x1="7.5" y1="21" x2="14.5" y2="21" stroke="#E8C67A" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="11" r="2.5" fill="#9F1D21"/></svg>
+      </div>
+      <div>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#fff;display:block;">ISKCON Bhiwandi</span>
+        <span style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);">Sri Sri Radha Madhava</span>
+      </div>
+    </div>
+    <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  </div>
+  <ul class="mob-links">
+    <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+    <li><a href="#about" onclick="toggleMenu()">About Temple</a></li>
+    <li><a href="#darshan" onclick="toggleMenu()">Daily Darshan</a></li>
+    <li><a href="#events" onclick="toggleMenu()">Events & Festivals</a></li>
+    <li><a href="#puja" onclick="toggleMenu()">Online Puja</a></li>
+    <li><a href="#annadaan" onclick="toggleMenu()">Annadaan</a></li>
+    <li><a href="#donate" onclick="toggleMenu()">Donate</a></li>
+    <li><a href="#connect" onclick="toggleMenu()">Connect</a></li>
+  </ul>
+  <div class="mob-actions">
+    <a href="#donate" class="btn-primary" onclick="toggleMenu()" style="text-align:center">🙏 Donate Now</a>
+    <a href="#puja" class="btn-outline" onclick="toggleMenu()" style="text-align:center;color:#fff">Book a Puja</a>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav-top" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" style="text-decoration:none;">
+      <div class="nav-logo-mark">
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M11 1C11 1 6 6 6 11.5C6 14.537 8.239 17 11 17C13.761 17 16 14.537 16 11.5C16 6 11 1Z" fill="#E8C67A"/><line x1="11" y1="17" x2="11" y2="23" stroke="#E8C67A" stroke-width="1.5" stroke-linecap="round"/><line x1="7.5" y1="21" x2="14.5" y2="21" stroke="#E8C67A" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="11" r="2.5" fill="#9F1D21"/></svg>
+      </div>
+      <div>
+        <span class="brand">ISKCON Bhiwandi</span>
+        <span class="sub">Sri Sri Radha Madhava</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li class="has-drop"><a href="#about">About ▾</a>
+        <ul class="dropdown">
+          <li><a href="#about">ISKCON Mission</a></li>
+          <li><a href="#about">Srila Prabhupada</a></li>
+          <li><a href="#about">Sri Sri Radha Madhava</a></li>
+          <li><a href="#about">Gaudiya Vaishnavism</a></li>
+        </ul>
+      </li>
+      <li><a href="#darshan">Daily Darshan</a></li>
+      <li class="has-drop"><a href="#events">Events ▾</a>
+        <ul class="dropdown">
+          <li><a href="#events">Upcoming Festivals</a></li>
+          <li><a href="#events">Harinaam Sankirtan</a></li>
+          <li><a href="#videos">Lecture Videos</a></li>
+        </ul>
+      </li>
+      <li class="has-drop"><a href="#puja">Services ▾</a>
+        <ul class="dropdown">
+          <li><a href="#puja">Book a Puja Online</a></li>
+          <li><a href="#puja">Courses</a></li>
+          <li><a href="#puja">Kirtan at Home</a></li>
+          <li><a href="#annadaan">Annadaan</a></li>
+        </ul>
+      </li>
+      <li class="has-drop"><a href="#donate">Support ▾</a>
+        <ul class="dropdown">
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#connect">Volunteer</a></li>
+        </ul>
+      </li>
+      <li><a href="#connect">Connect</a></li>
+      <li><a href="#donate" class="nav-cta">Donate</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══ HERO SLIDER ═══ -->
+<section class="hero" id="home">
+  <!-- SLIDE 1: Radha Madhava Darshan -->
+  <div class="slide active" id="slide0">
+    <div class="slide-bg" style="background-image:url('images/Radha.jpg')"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-eyebrow"><div class="slide-eyebrow-line"></div><span>Hare Krishna · Bhiwandi</span></div>
+      <h1>Abode of<br><em>Sri Sri Radha<br>Madhava</em></h1>
+      <p class="slide-desc">Where the most-benevolent Lord has come to receive your love and to fill your lives with His eternal grace.</p>
+      <div class="slide-actions">
+        <a href="#about" class="btn-primary">Explore the Temple</a>
+        <a href="#darshan" class="btn-outline">View Daily Darshan</a>
+      </div>
+    </div>
+  </div>
+  <!-- SLIDE 2: Annadaan -->
+  <div class="slide" id="slide1">
+    <div class="slide-bg" style="background-image:url('images/annadaan.jpg.jpg')"></div>
+    <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(159,29,33,.9) 0%,rgba(26,18,8,.55) 55%,rgba(26,18,8,.2) 100%)"></div>
+    <div class="slide-content">
+      <div class="slide-eyebrow"><div class="slide-eyebrow-line"></div><span>Food For Life</span></div>
+      <h1>Support Daily<br><em>Annadaan</em></h1>
+      <p class="slide-desc">Let's replace hunger with Food for Life — sacred prasadam distribution serving thousands of souls every day.</p>
+      <div class="slide-actions">
+        <a href="#annadaan" class="btn-gold">Sponsor a Meal</a>
+        <a href="#annadaan" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+  </div>
+  <!-- SLIDE 3: Kirtan / Festival -->
+  <div class="slide" id="slide2">
+    <div class="slide-bg" style="background-image:url('/images/Diety\ installation-520.jpg')"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-eyebrow"><div class="slide-eyebrow-line"></div><span>Vaishnav Festivals</span></div>
+      <h1>Celebrate with<br><em>Divine Joy</em></h1>
+      <p class="slide-desc">Join us for Janmashtami, Radhashtami, Rath Yatra, and hundreds of sacred festivals — a community dissolved in bliss.</p>
+      <div class="slide-actions">
+        <a href="#events" class="btn-primary">Upcoming Festivals</a>
+        <a href="#events" class="btn-outline">View Calendar</a>
+      </div>
+    </div>
+  </div>
+  <!-- SLIDE 4: Online Puja -->
+  <div class="slide" id="slide3">
+    <div class="slide-bg" style="background-image:url('/images/Jay.jpg')"></div>
+    <div class="slide-overlay" style="background:linear-gradient(105deg,rgba(26,18,8,.9) 0%,rgba(26,18,8,.55) 55%,rgba(200,153,58,.1) 100%)"></div>
+    <div class="slide-content">
+      <div class="slide-eyebrow"><div class="slide-eyebrow-line"></div><span>Online Service</span></div>
+      <h1>Blessings<br><em>from Radha<br>Madhava</em></h1>
+      <p class="slide-desc">Book a special puja, join the Live Zoom Puja at 12:30 PM daily, and receive the Lord's blessings from wherever you are.</p>
+      <div class="slide-actions">
+        <a href="#puja" class="btn-primary">Book a Puja</a>
+        <a href="#puja" class="btn-outline">Join Zoom Puja</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+    <button class="hero-dot" onclick="goSlide(3)"></button>
+  </div>
+  <div class="hero-arrows">
+    <button class="hero-arrow" onclick="prevSlide()">&#8592;</button>
+    <button class="hero-arrow" onclick="nextSlide()">&#8594;</button>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">4:30 AM</span><span class="ticker-name">Mangal Arati</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">7:15 AM</span><span class="ticker-name">Sringara Darshan</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">8:00 AM</span><span class="ticker-name">Guru Puja</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">8:30 AM</span><span class="ticker-name">Srimad Bhagavatam Class</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">12:30 PM</span><span class="ticker-name">Raj Bhog Arati · Live Zoom Puja</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">4:30 PM</span><span class="ticker-name">Utthapana Arati</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">6:45 PM</span><span class="ticker-name">Sandhya Arati</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">8:30 PM</span><span class="ticker-name">Shayana Arati</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">4:30 AM</span><span class="ticker-name">Mangal Arati</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">7:15 AM</span><span class="ticker-name">Sringara Darshan</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">8:00 AM</span><span class="ticker-name">Guru Puja</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">8:30 AM</span><span class="ticker-name">Srimad Bhagavatam Class</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">12:30 PM</span><span class="ticker-name">Raj Bhog Arati · Live Zoom Puja</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">4:30 PM</span><span class="ticker-name">Utthapana Arati</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">6:45 PM</span><span class="ticker-name">Sandhya Arati</span></div>
+    <div class="ticker-item"><div class="ticker-dot"></div><span class="ticker-time">8:30 PM</span><span class="ticker-name">Shayana Arati</span></div>
+  </div>
+</div>
+
+<!-- QUICK ACCESS -->
+<section class="section-sm quick-access">
+  <div class="container">
+    <div class="quick-grid">
+      <a href="#puja" class="quick-card reveal">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/prayer.png" alt="Puja" onerror="this.parentNode.innerHTML='🛕'"></div>
+        <h4>Book a Puja</h4><p>Online archana & special worship</p>
+      </a>
+      <a href="#darshan" class="quick-card reveal reveal-d1">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/lotus.png" alt="Darshan" onerror="this.parentNode.innerHTML='🌸'"></div>
+        <h4>Daily Darshan</h4><p>View the Lord's beautiful form</p>
+      </a>
+      <a href="#events" class="quick-card reveal reveal-d2">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/diya.png" alt="Festival" onerror="this.parentNode.innerHTML='🪔'"></div>
+        <h4>Festivals</h4><p>Upcoming celebrations & events</p>
+      </a>
+      <a href="#donate" class="quick-card reveal reveal-d3">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/hand-holding-heart.png" alt="Donate" onerror="this.parentNode.innerHTML='🙏'"></div>
+        <h4>Donate Seva</h4><p>Support the Lord's service</p>
+      </a>
+      <a href="#puja" class="quick-card reveal">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/book.png" alt="Course" onerror="this.parentNode.innerHTML='📚'"></div>
+        <h4>Courses</h4><p>Bhakti Yoga & Gita studies</p>
+      </a>
+      <a href="#annadaan" class="quick-card reveal reveal-d1">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/food.png" alt="Prasad" onerror="this.parentNode.innerHTML='🍛'"></div>
+        <h4>Food for Life</h4><p>Annadaan prasadam seva</p>
+      </a>
+      <a href="#puja" class="quick-card reveal reveal-d2">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/music.png" alt="Kirtan" onerror="this.parentNode.innerHTML='🎵'"></div>
+        <h4>Kirtan at Home</h4><p>Host a devotional session</p>
+      </a>
+      <a href="#connect" class="quick-card reveal reveal-d3">
+        <div class="quick-icon"><img src="https://img.icons8.com/ios/64/9F1D21/community.png" alt="Connect" onerror="this.parentNode.innerHTML='🌐'"></div>
+        <h4>Connect</h4><p>Join our devotional community</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / INTRO -->
+<section class="section intro" id="about">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-img-wrap reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Radha_Krishna.jpg/800px-Radha_Krishna.jpg" 
+             alt="Sri Sri Radha Madhava"
+             onerror="this.src='https://images.unsplash.com/photo-1569161031678-f49d3b90a879?w=600&auto=format&fit=crop&q=80'">
+        <div class="intro-img-overlay">
+          <h3>Sri Sri Radha Madhava</h3>
+          <p>The presiding deities of ISKCON Bhiwandi</p>
+        </div>
+        <div class="intro-badge">ISKCON Bhiwandi</div>
+      </div>
+      <div class="intro-content reveal reveal-d2">
+        <span class="label">Our Sacred Abode</span>
+        <h2>A Place Where<br>Divinity Descends</h2>
+        <div class="gold-divider" style="margin:1.4rem 0;"></div>
+        <p>The ISKCON temple in Bhiwandi is the sacred home of Sri Sri Radha Madhava — a vibrant spiritual community following the teachings of His Divine Grace A.C. Bhaktivedanta Swami Prabhupada.</p>
+        <p>We are part of the International Society for Krishna Consciousness, a global spiritual movement dedicated to spreading the ancient wisdom of Bhakti Yoga and Vedic culture to every town and village.</p>
+        <p>Our temple offers daily programs, festivals, prasadam distribution, educational courses, and a welcoming community for all seekers.</p>
+        <a href="#darshan" class="btn-primary" style="margin-top:.5rem;">Explore Darshan Schedule</a>
+        <div class="intro-stats">
+          <div class="stat"><div class="stat-num">8</div><div class="stat-label">Daily Aratis</div></div>
+          <div class="stat"><div class="stat-num">365</div><div class="stat-label">Days Open</div></div>
+          <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Divine Grace</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING IMMERSIONS -->
+<section class="section immersions" id="darshan">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Upcoming Immersions</span>
+      <h2>Daily Darshan &<br>Sacred Programs</h2>
+      <div class="gold-divider"></div>
+      <p>Immerse yourself in three pillars of devotional life at ISKCON Bhiwandi.</p>
+    </div>
+    <div class="imm-grid">
+      <a href="#darshan" class="imm-card reveal">
+        <img src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=800&auto=format&fit=crop&q=80"
+             alt="Daily Darshan"
+             onerror="this.src='https://images.unsplash.com/photo-1621359816882-7c7cce28d6ec?w=800&auto=format&fit=crop&q=80'">
+        <div class="imm-overlay"></div>
+        <div class="imm-label">
+          <div class="imm-cat">Every Day</div>
+          <div class="imm-title">Daily<br>Darshan</div>
+        </div>
+      </a>
+      <a href="#events" class="imm-card reveal reveal-d1">
+        <img src="https://images.unsplash.com/photo-1583268426351-53cd67fefed3?w=800&auto=format&fit=crop&q=80"
+             alt="Harinaam Sankirtan"
+             onerror="this.src='https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&auto=format&fit=crop&q=80'">
+        <div class="imm-overlay"></div>
+        <div class="imm-label">
+          <div class="imm-cat">Weekly</div>
+          <div class="imm-title">Harinaam<br>Sankirtan ↗</div>
+        </div>
+      </a>
+      <a href="#events" class="imm-card reveal reveal-d2">
+        <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=800&auto=format&fit=crop&q=80"
+             alt="Vaishnav Festivals"
+             onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop&q=80'">
+        <div class="imm-overlay"></div>
+        <div class="imm-label">
+          <div class="imm-cat">Throughout the Year</div>
+          <div class="imm-title">Vaishnav<br>Festivals</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DARSHAN SCHEDULE -->
+<section class="section-sm darshan-sched">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:2.5rem;">
+      <span class="label">Temple Schedule</span>
+      <h2>Daily Arati Timings</h2>
+    </div>
+    <div class="sched-grid">
+      <div class="sched-card featured reveal">
+        <div class="sched-time">4:30 AM</div>
+        <div class="sched-name">Mangal Arati</div>
+        <div class="sched-desc">The most auspicious darshan — begin your day with the Lord's blessings</div>
+      </div>
+      <div class="sched-card reveal reveal-d1">
+        <div class="sched-time">7:15 AM</div>
+        <div class="sched-name">Sringara Darshan</div>
+        <div class="sched-desc">Lord adorned in beautiful morning attire</div>
+      </div>
+      <div class="sched-card reveal reveal-d2">
+        <div class="sched-time">8:00 AM</div>
+        <div class="sched-name">Guru Puja</div>
+        <div class="sched-desc">Worship of Srila Prabhupada's deity</div>
+      </div>
+      <div class="sched-card reveal reveal-d3">
+        <div class="sched-time">8:30 AM</div>
+        <div class="sched-name">Bhagavatam Class</div>
+        <div class="sched-desc">Srimad Bhagavatam discourse daily</div>
+      </div>
+      <div class="sched-card reveal">
+        <div class="sched-time">12:30 PM</div>
+        <div class="sched-name">Raj Bhog Arati</div>
+        <div class="sched-desc">Royal midday feast offering</div>
+      </div>
+      <div class="sched-card reveal reveal-d1">
+        <div class="sched-time">4:30 PM</div>
+        <div class="sched-name">Utthapana Arati</div>
+        <div class="sched-desc">Lord awakens from afternoon rest</div>
+      </div>
+      <div class="sched-card reveal reveal-d2">
+        <div class="sched-time">6:45 PM</div>
+        <div class="sched-name">Sandhya Arati</div>
+        <div class="sched-desc">Evening devotional program</div>
+      </div>
+      <div class="sched-card reveal reveal-d3">
+        <div class="sched-time">8:30 PM</div>
+        <div class="sched-name">Shayana Arati</div>
+        <div class="sched-desc">Final arati as Lord retires for the night</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONLINE PUJA / ZOOM -->
+<section class="section online-puja" id="puja">
+  <div class="container">
+    <div class="puja-grid">
+      <div class="puja-img reveal">
+        <img src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=900&auto=format&fit=crop&q=80"
+             alt="Online Live Zoom Puja"
+             onerror="this.src='https://images.unsplash.com/photo-1621359816882-7c7cce28d6ec?w=900&auto=format&fit=crop&q=80'">
+        <div class="puja-live-badge"><div class="live-dot"></div>Live Daily • 12:30 PM</div>
+      </div>
+      <div class="puja-content reveal reveal-d2">
+        <span class="label">Blessing from Radha Madhava</span>
+        <h2>Online Live<br>Zoom Puja</h2>
+        <div class="gold-divider" style="margin:1.3rem 0;"></div>
+        <p>Join us via the Zoom link for a Special Puja. Offer prayers at the lotus feet of Sri Sri Radha Madhava for the special blessings upon you and your family.</p>
+        <p>With gratitude — ISKCON Bhiwandi</p>
+        <div class="zoom-info">
+          <div class="zoom-icon">📹</div>
+          <div class="zoom-text">
+            <h4>Online Puja — Everyday 12:30 PM</h4>
+            <p>Join the Raj Bhog Arati live via Zoom. Free for all devotees worldwide.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="#puja" class="btn-primary">Join Live Zoom Puja</a>
+          <a href="#puja" class="btn-outline" style="color:var(--crimson);border-color:var(--border);">Book a Special Puja</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section events" id="events">
+  <div class="container">
+    <div class="events-layout">
+      <div>
+        <div class="section-header" style="text-align:left;margin-bottom:2.5rem;" class="reveal">
+          <span class="label">Sacred Calendar</span>
+          <h2>Upcoming Festivals<br>& Events</h2>
+          <div class="gold-divider" style="margin:1.3rem 0;"></div>
+        </div>
+        <div class="events-list">
+          <a href="#events" class="event-card reveal">
+            <div class="event-date"><div class="event-date-day">22</div><div class="event-date-month">Jun</div></div>
+            <div class="event-info"><h4>Jagannath Puri Rath Yatra</h4><p>🕐 6:00 AM onwards &nbsp;·&nbsp; 📍 Temple Premises</p></div>
+            <div class="event-tag">Festival</div>
+          </a>
+          <a href="#events" class="event-card reveal reveal-d1">
+            <div class="event-date"><div class="event-date-day">08</div><div class="event-date-month">Jul</div></div>
+            <div class="event-info"><h4>Guru Purnima Celebrations</h4><p>🕐 5:00 AM onwards &nbsp;·&nbsp; 📍 Temple Hall</p></div>
+            <div class="event-tag">Special</div>
+          </a>
+          <a href="#events" class="event-card reveal reveal-d2">
+            <div class="event-date"><div class="event-date-day">16</div><div class="event-date-month">Aug</div></div>
+            <div class="event-info"><h4>Janmashtami — Lord Krishna's Appearance Day</h4><p>🕐 All Day Celebration &nbsp;·&nbsp; 📍 ISKCON Bhiwandi</p></div>
+            <div class="event-tag">Grand</div>
+          </a>
+          <a href="#events" class="event-card reveal reveal-d3">
+            <div class="event-date"><div class="event-date-day">17</div><div class="event-date-month">Aug</div></div>
+            <div class="event-info"><h4>Srila Prabhupada's Vyasa Puja</h4><p>🕐 8:00 AM onwards &nbsp;·&nbsp; 📍 Temple Auditorium</p></div>
+            <div class="event-tag">Special</div>
+          </a>
+          <a href="#events" class="event-card reveal">
+            <div class="event-date"><div class="event-date-day">07</div><div class="event-date-month">Sep</div></div>
+            <div class="event-info"><h4>Radhashtami — Srimati Radharani's Appearance Day</h4><p>🕐 All Day &nbsp;·&nbsp; 📍 Temple Premises</p></div>
+            <div class="event-tag">Festival</div>
+          </a>
+        </div>
+        <div style="margin-top:1.75rem;"><a href="#events" class="btn-primary">View Full Calendar</a></div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="events-sidebar">
+          <span class="label">Every Week</span>
+          <h3>Harinaam Sankirtan</h3>
+          <p>Join our weekly procession of the Holy Names through the streets of Bhiwandi. Experience the ecstasy of congregational chanting.</p>
+          <a href="#events" class="btn-gold">Join Sankirtan</a>
+          <div class="temple-hours">
+            <div class="label" style="color:rgba(255,255,255,.45);margin-bottom:.75rem;display:block;">Temple Hours</div>
+            <div class="hours-row"><span>Morning</span><span>4:30 AM – 1:00 PM</span></div>
+            <div class="hours-row"><span>Evening</span><span>4:30 PM – 9:00 PM</span></div>
+            <div class="hours-row"><span>Open</span><span>365 days / year</span></div>
+          </div>
+          <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);">
+            <div class="label" style="color:rgba(255,255,255,.45);margin-bottom:.6rem;display:block;">Sunday Feast</div>
+            <p style="font-size:.84rem;color:rgba(255,255,255,.55);">Every Sunday — free prasadam for all visitors. Kirtan, class & a grand feast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNADAAN / FOOD FOR LIFE -->
+<section class="section annadaan" id="annadaan">
+  <div class="annadaan-bg" style="background-image:url('https://images.unsplash.com/photo-1593113630400-ea4288922abd?w=1600&auto=format&fit=crop&q=80')"></div>
+  <div class="annadaan-overlay"></div>
+  <div class="container">
+    <div class="annadaan-content">
+      <div class="annadaan-text reveal">
+        <span class="label">Food For Life</span>
+        <h2>Support Daily<br><em>Annadaan</em></h2>
+        <div class="gold-divider" style="margin:1.3rem 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);width:55px;height:2px;"></div>
+        <p>Let's replace hunger with Food for Life — ISKCON Bhiwandi's sacred prasadam distribution mission, nourishing bodies and souls every single day.</p>
+        <p>When you sponsor a meal, you are not just feeding a child — you are offering sanctified food blessed by Lord Krishna Himself.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.75rem;">
+          <a href="#donate" class="btn-gold">Sponsor a Meal</a>
+          <a href="#annadaan" class="btn-outline">Learn About Annadaan</a>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-stat"><div class="impact-num">500+</div><div class="impact-label">Meals Daily</div></div>
+          <div class="impact-stat"><div class="impact-num">12+</div><div class="impact-label">Years of Service</div></div>
+          <div class="impact-stat"><div class="impact-num">₹51</div><div class="impact-label">Feeds One Child</div></div>
+          <div class="impact-stat"><div class="impact-num">100%</div><div class="impact-label">Sattvic Prasadam</div></div>
+        </div>
+      </div>
+      <div class="annadaan-img reveal reveal-d2">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&auto=format&fit=crop&q=80"
+             alt="Children receiving prasadam - Annadaan Food for Life"
+             onerror="this.src='https://images.unsplash.com/photo-1593113630400-ea4288922abd?w=900&auto=format&fit=crop&q=80'">
+        <div class="annadaan-img-caption">
+          <p>"Let's replace hunger with Food for Life — Annadaan"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION -->
+<section class="section donation" id="donate">
+  <div class="container">
+    <div class="donation-grid">
+      <div class="donation-content reveal">
+        <span class="label">Become an Instrument</span>
+        <h2>Turn Your Wealth<br>into Divine Merit</h2>
+        <div class="gold-divider" style="margin:1.3rem 0;"></div>
+        <p>Every donation is an act of devotion — an offering at the lotus feet of Sri Sri Radha Madhava. The Lord reciprocates with His eternal blessings.</p>
+        <p>Your contribution supports daily worship, prasadam distribution, educational programs, and the spiritual upliftment of thousands of souls.</p>
+        <div class="donation-causes">
+          <a href="#donate" class="cause">
+            <div class="cause-icon">🌸</div>
+            <div class="cause-info"><h4>Deity Seva & Worship</h4><p>Sponsor flowers, clothes & abhishek</p></div>
+            <div class="cause-amount">₹501+</div>
+          </a>
+          <a href="#donate" class="cause">
+            <div class="cause-icon">🍛</div>
+            <div class="cause-info"><h4>Annadaan — Food for Life</h4><p>Feed devotees & the needy with prasadam</p></div>
+            <div class="cause-amount">₹1,100+</div>
+          </a>
+          <a href="#donate" class="cause">
+            <div class="cause-icon">📚</div>
+            <div class="cause-info"><h4>Vedic Education</h4><p>Support courses, books & outreach</p></div>
+            <div class="cause-amount">₹2,501+</div>
+          </a>
+          <a href="#donate" class="cause">
+            <div class="cause-icon">🏛️</div>
+            <div class="cause-info"><h4>Temple Development</h4><p>Infrastructure & beautification</p></div>
+            <div class="cause-amount">Custom</div>
+          </a>
+        </div>
+      </div>
+      <div class="donate-box reveal reveal-d2">
+        <h3>Offer Your Seva</h3>
+        <p>All donations eligible for 80G tax deduction.</p>
+        <div class="amount-grid">
+          <button class="amount-btn active" onclick="selAmt(this)">₹501</button>
+          <button class="amount-btn" onclick="selAmt(this)">₹1,100</button>
+          <button class="amount-btn" onclick="selAmt(this)">₹2,501</button>
+          <button class="amount-btn" onclick="selAmt(this)">₹5,100</button>
+          <button class="amount-btn" onclick="selAmt(this)">₹11,000</button>
+          <button class="amount-btn" onclick="selAmt(this)">Custom</button>
+        </div>
+        <div id="customRow" style="display:none" class="form-row"><label>Amount (₹)</label><input type="number" placeholder="Enter amount"/></div>
+        <div class="form-row"><label>Donate For</label>
+          <select><option>Deity Seva & Worship</option><option>Annadaan — Food for Life</option><option>Vedic Education</option><option>Temple Development</option><option>General Seva</option></select>
+        </div>
+        <div class="form-2col">
+          <div class="form-row"><label>Full Name</label><input type="text" placeholder="Your name"/></div>
+          <div class="form-row"><label>Mobile</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="form-row"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="form-row"><label>PAN (for 80G receipt)</label><input type="text" placeholder="ABCDE1234F" style="text-transform:uppercase"/></div>
+        <button class="donate-submit">🙏 Donate Securely Now</button>
+        <div class="trust-badges">
+          <div class="trust-badge"><div class="trust-badge-dot"></div>SSL Secured</div>
+          <div class="trust-badge"><div class="trust-badge-dot"></div>80G Eligible</div>
+          <div class="trust-badge"><div class="trust-badge-dot"></div>Instant Receipt</div>
+          <div class="trust-badge"><div class="trust-badge-dot"></div>FCRA Registered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED -->
+<section class="section-sm social-feed" id="gallery">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:2.5rem;">
+      <span class="label">Latest from Instagram</span>
+      <h2>@iskconbhiwandi</h2>
+    </div>
+    <div class="insta-grid reveal">
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=400&auto=format&fit=crop&q=80" alt="Darshan" onerror="this.src='https://images.unsplash.com/photo-1621359816882-7c7cce28d6ec?w=400&q=80'">
+        <div class="insta-overlay"><div class="insta-icon">♥</div></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1583268426351-53cd67fefed3?w=400&auto=format&fit=crop&q=80" alt="Kirtan" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80'">
+        <div class="insta-overlay"><div class="insta-icon">♥</div></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400&auto=format&fit=crop&q=80" alt="Festival" onerror="this.src='https://images.unsplash.com/photo-1569161031678-f49d3b90a879?w=400&q=80'">
+        <div class="insta-overlay"><div class="insta-icon">♥</div></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1593113630400-ea4288922abd?w=400&auto=format&fit=crop&q=80" alt="Annadaan" onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=400&q=80'">
+        <div class="insta-overlay"><div class="insta-icon">♥</div></div>
+      </div>
+      <div class="insta-item">
+        <img src="https://images.unsplash.com/photo-1621359816882-7c7cce28d6ec?w=400&auto=format&fit=crop&q=80" alt="Temple" onerror="this.src='https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=400&q=80'">
+        <div class="insta-overlay"><div class="insta-icon">♥</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;" class="reveal">
+      <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="btn-primary" style="background:var(--earth-mid);">View All on Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE VIDEOS -->
+<section class="section videos" id="videos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Latest from YouTube</span>
+      <h2>Watch & Grow Spiritually</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="video-grid">
+      <div class="video-card reveal">
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=500&auto=format&fit=crop&q=80" alt="Bhagavatam Class" onerror="this.style.background='linear-gradient(135deg,#2C1810,#5A3525)'">
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <h4>Srimad Bhagavatam Special Class by HH Ananta Krishna Das Goswami</h4>
+          <div class="video-meta">171 views · 1 day ago</div>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-d1">
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=500&auto=format&fit=crop&q=80" alt="Shringar Darshan" onerror="this.style.background='linear-gradient(135deg,#C8993A,#5A3A10)'">
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <h4>First Day of Purushottam Maas | Divine Shringar Darshan of Sri Sr...</h4>
+          <div class="video-meta">791 views · 1 day ago</div>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-d2">
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1583268426351-53cd67fefed3?w=500&auto=format&fit=crop&q=80" alt="Kheer Chor Gopinath" onerror="this.style.background='linear-gradient(135deg,#1A3015,#0A1A08)'">
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <h4>Kheer Chor Gopinath | The Lord Who Stole Kheer for His Devotee</h4>
+          <div class="video-meta">9.7K views · 1 day ago</div>
+        </div>
+      </div>
+      <div class="video-card reveal reveal-d3">
+        <div class="video-thumb">
+          <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&auto=format&fit=crop&q=80" alt="Purushottam Maas" onerror="this.style.background='linear-gradient(135deg,#1A0A20,#3C1050)'">
+          <div class="play-btn"><div class="play-icon"></div></div>
+        </div>
+        <div class="video-info">
+          <h4>How Mala Maas Became Purushottam Maas | Lord Krishna's Blessing</h4>
+          <div class="video-meta">3.1K views · 2 days ago</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="btn-primary">View All on YouTube →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section blog" id="blog">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Latest Blogs</span>
+      <h2>Vedic Wisdom &<br>Spiritual Insights</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="blog-grid">
+      <a href="#blog" class="blog-card reveal">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?w=600&auto=format&fit=crop&q=80"
+               alt="Purushottam Maas"
+               onerror="this.style.background='linear-gradient(135deg,#9F1D21,#2C1810)'">
+          <div class="blog-date-badge"><div class="day">13</div><div class="month">May</div></div>
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Festivals</span>
+          <h3>Purushottam Adhik Maas 2026: Understanding Purushottam</h3>
+          <p>During this sacred Purushottam Maas, we are presenting a special 5-part series on Chapter 15 of Bhagavad Gita, Purushottam Yoga...</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+      <a href="#blog" class="blog-card reveal reveal-d1">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1621359816882-7c7cce28d6ec?w=600&auto=format&fit=crop&q=80"
+               alt="Krishna Source"
+               onerror="this.style.background='linear-gradient(135deg,#C8993A,#5A3A10)'">
+          <div class="blog-date-badge"><div class="day">13</div><div class="month">May</div></div>
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Philosophy</span>
+          <h3>Purushottam Adhik Maas 2026: Krishna, The Source of Everything</h3>
+          <p>In this part, we will understand verses 12-15 of Bhagavad Gita Chapter 15. Krishna&rsquo;s glories as the supreme source...</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+      <a href="#blog" class="blog-card reveal reveal-d2">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&auto=format&fit=crop&q=80"
+               alt="Journey of Soul"
+               onerror="this.style.background='linear-gradient(135deg,#1A3015,#0A1A08)'">
+          <div class="blog-date-badge"><div class="day">13</div><div class="month">May</div></div>
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Spirituality</span>
+          <h3>Purushottam Adhik Maas 2026: The Journey of the Soul</h3>
+          <p>In this part, we will understand verses 7-11. The Soul and Material nature — a profound exploration of consciousness...</p>
+          <span class="blog-read">Read More →</span>
+        </div>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <a href="#blog" class="btn-primary">Read More Blogs</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">Devotee Voices</span>
+      <h2>Words from the Heart</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">Coming to ISKCON Bhiwandi has completely transformed my life. The energy here is unlike anywhere else. The deities are breathtaking and the devotees are so welcoming.</div>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/100?img=1" alt="Priya Sharma">
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Bhiwandi, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">The Sunday feast and the kirtan here are simply divine. Five years of visiting, and every time I leave my heart feels completely at peace and filled with joy.</div>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/100?img=3" alt="Rajesh Mehta">
+          <div><div class="testi-name">Rajesh Mehta</div><div class="testi-loc">Thane, Maharashtra</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <div class="testi-stars">★ ★ ★ ★ ★</div>
+        <div class="testi-quote">I booked a puja online for my parents' anniversary and the priests conducted it with such devotion. The 80G certificate was instant. Truly world-class seva.</div>
+        <div class="testi-author">
+          <img class="testi-avatar" src="https://i.pravatar.cc/100?img=5" alt="Anjali Desai">
+          <div><div class="testi-name">Anjali Desai</div><div class="testi-loc">Mumbai, Maharashtra</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-circle"></div><div class="cta-circle"></div>
+  <div class="container">
+    <div class="cta-content reveal">
+      <span class="label">Open Invitation</span>
+      <h2>Come, Experience the<br><em>Divine Presence</em></h2>
+      <p>Whether you are a lifelong devotee or a first-time visitor, the doors of Sri Sri Radha Madhava temple are always open.</p>
+      <div class="cta-btns">
+        <a href="#connect" class="btn-gold">Visit the Temple</a>
+        <a href="#darshan" class="btn-outline">View Darshan Schedule</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section contact" id="connect">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="label">Find Us</span>
+        <h2>Visit the Temple</h2>
+        <div class="gold-divider" style="margin:1.3rem 0;"></div>
+        <p>Come experience the transcendental atmosphere of Sri Sri Radha Madhava's abode. We welcome all sincere seekers with open hearts.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📍</div>
+            <div>
+              <h4>Temple Address</h4>
+              <p>ISKCON Bhiwandi, Anjur Phata,<br>Bhiwandi-Wada Road, Bhiwandi,<br>Thane District, Maharashtra — 421302</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">🕐</div>
+            <div>
+              <h4>Temple Hours</h4>
+              <p>Morning: 4:30 AM – 1:00 PM<br>Evening: 4:30 PM – 9:00 PM<br>Open 365 days a year</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@iskconbhiwandi.org</p>
+            </div>
+          </div>
+        </div>
+        <div class="social-row">
+          <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="social-pill">📘 Facebook</a>
+          <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="social-pill">📸 Instagram</a>
+          <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="social-pill">▶️ YouTube</a>
+        </div>
+        <div class="map-preview">
+          <img src="https://maps.googleapis.com/maps/api/staticmap?center=Bhiwandi,Maharashtra&zoom=14&size=600x200&style=feature:all|element:labels.text.fill|color:5a3525&key=AIzaSyD-PLACEHOLDER"
+               alt="Map to ISKCON Bhiwandi"
+               onerror="this.src='https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&auto=format&fit=crop&q=80';this.style.height='160px';this.style.objectFit='cover'">
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div style="background:var(--white);border-radius:var(--r-lg);padding:2.25rem;border:1px solid var(--border);">
+          <h3 style="font-size:1.6rem;margin-bottom:1.4rem;">Send a Message</h3>
+          <div class="form-row"><label>Your Name</label><input type="text" placeholder="Full name"/></div>
+          <div class="form-row"><label>Email Address</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="form-row"><label>Subject</label>
+            <select><option>General Enquiry</option><option>Puja Booking</option><option>Volunteering</option><option>Donation Query</option><option>Speak with a Priest</option></select>
+          </div>
+          <div class="form-row"><label>Message</label><textarea style="width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--r);font-family:'Jost',sans-serif;font-size:.92rem;color:var(--ink);background:var(--cream);resize:vertical;min-height:110px;" placeholder="How can we serve you?"></textarea></div>
+          <button class="donate-submit">Send Message 🙏</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <div class="footer-logo-mark"><svg width="20" height="24" viewBox="0 0 22 26" fill="none"><path d="M11 1C11 1 6 6 6 11.5C6 14.537 8.239 17 11 17C13.761 17 16 14.537 16 11.5C16 6 11 1Z" fill="#E8C67A"/><line x1="11" y1="17" x2="11" y2="23" stroke="#E8C67A" stroke-width="1.5" stroke-linecap="round"/><line x1="7.5" y1="21" x2="14.5" y2="21" stroke="#E8C67A" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="11" r="2.5" fill="#9F1D21"/></svg></div>
+            <div><span class="footer-brand-name">ISKCON Bhiwandi</span><span class="footer-brand-sub">Sri Sri Radha Madhava</span></div>
+          </div>
+          <p class="footer-desc">The abode of Sri Sri Radha Madhava in Bhiwandi — a sanctuary of peace, devotion, and divine love. Part of the International Society for Krishna Consciousness.</p>
+          <div class="footer-social">
+            <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="social-btn" aria-label="Facebook">f</a>
+            <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="social-btn" aria-label="Instagram">in</a>
+            <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="social-btn" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+        <div>
+          <h5>About</h5>
+          <ul class="footer-links">
+            <li><a href="#about">ISKCON Mission</a></li>
+            <li><a href="#about">Srila Prabhupada</a></li>
+            <li><a href="#about">Sri Sri Radha Madhava</a></li>
+            <li><a href="#about">Gaudiya Vaishnavism</a></li>
+            <li><a href="#about">Hare Krishna Movement</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <ul class="footer-links">
+            <li><a href="#puja">Book a Puja Online</a></li>
+            <li><a href="#puja">Bhakti Courses</a></li>
+            <li><a href="#puja">Kirtan at Home</a></li>
+            <li><a href="#annadaan">Annadaan</a></li>
+            <li><a href="#videos">Vedic Lectures</a></li>
+            <li><a href="#connect">Speak with Priest</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Support & Connect</h5>
+          <ul class="footer-links">
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="#connect">Volunteer</a></li>
+            <li><a href="#events">Festivals</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#blog">Articles & Blog</a></li>
+            <li><a href="#connect">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Use</a></p>
+      <div class="maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── SLIDER ──
+let cur = 0, total = 4, timer;
+function goSlide(n) {
+  document.querySelectorAll('.slide')[cur].classList.remove('active');
+  document.querySelectorAll('.hero-dot')[cur].classList.remove('active');
+  cur = (n + total) % total;
+  document.querySelectorAll('.slide')[cur].classList.add('active');
+  document.querySelectorAll('.hero-dot')[cur].classList.add('active');
+  resetTimer();
+}
+function nextSlide() { goSlide(cur + 1); }
+function prevSlide() { goSlide(cur - 1); }
+function resetTimer() { clearInterval(timer); timer = setInterval(nextSlide, 6000); }
+timer = setInterval(nextSlide, 6000);
+
+// Pause on hover
+document.querySelector('.hero').addEventListener('mouseenter', () => clearInterval(timer));
+document.querySelector('.hero').addEventListener('mouseleave', resetTimer);
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+
+// ── DONATE AMOUNT ──
+function selAmt(btn) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('customRow').style.display = btn.textContent === 'Custom' ? 'block' : 'none';
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
+      window.scrollTo({ top: target.offsetTop - navH, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>

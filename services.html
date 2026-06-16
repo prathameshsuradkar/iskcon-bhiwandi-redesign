@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple Services — ISKCON Bhiwandi</title>
+  <meta name="description" content="Request home kirtans, book guest house lodging, arrange Vedic marriage samskaras, or schedule spiritual counseling at ISKCON Bhiwandi.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--light-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+    .service-img {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .service-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--crimson);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.4rem 0.8rem;
+      border-radius: 50px;
+      letter-spacing: 0.1em;
+    }
+    .service-info {
+      padding: 2.2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
+    }
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+    }
+    .service-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(197, 168, 128, 0.12);
+      padding-top: 1.2rem;
+    }
+    .service-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .book-service-btn {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.8rem;
+    }
+    .booking-form-card {
+      background: var(--light-surface);
+      border: 1px solid var(--light-border);
+      border-radius: var(--r-lg);
+      padding: 3.5rem;
+      max-width: 700px;
+      margin: 4.5rem auto 0;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html" class="active">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER HEADER -->
+  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.9)), url('images/deity_altar.jpg'); background-size: cover; background-position: center;">
+    <div class="container">
+      <span class="label" style="color:var(--gold)">Spiritual Support</span>
+      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Temple <em>Services</em></h1>
+      <div class="sacred-divider"><span>🪔</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="section" style="background-color: var(--light-bg);">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Satsang & Samskaras</span>
+        <h2>Services for the Community</h2>
+        <div class="sacred-divider"><span>🌸</span></div>
+        <p>Integrate spiritual auspiciousness into your everyday events. Our temple provides specialized Vedic services for individuals, families, and organizations.</p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card reveal">
+          <div class="service-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/festival_sankirtan.jpg');">
+            <span class="service-badge">Auspicious</span>
+          </div>
+          <div class="service-info">
+            <h3>Home Kirtan & Satsang</h3>
+            <p class="service-desc">Invite temple devotees and priests to your home for sweet congregational chanting of the Maha Mantra, Krishna-Katha lecture, and distribution of prasadam.</p>
+            <div class="service-footer">
+              <span class="service-tag">Home Visit Seva</span>
+              <a href="#bookingForm" class="btn btn-primary btn-shine book-service-btn" onclick="selectService('Home Kirtan & Satsang')">Request Booking</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card reveal reveal-d1">
+          <div class="service-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/deity_altar.jpg');">
+            <span class="service-badge">Vedic Rites</span>
+          </div>
+          <div class="service-info">
+            <h3>Vedic Marriage & Vivaha Yajna</h3>
+            <p class="service-desc">Conduct your marriage ceremony with traditional fire sacrifices (Homas), Vedic chants, and blessings of Sri Sri Radha Madhava in our temple hall.</p>
+            <div class="service-footer">
+              <span class="service-tag">Samskara Ceremony</span>
+              <a href="#bookingForm" class="btn btn-primary btn-shine book-service-btn" onclick="selectService('Vedic Marriage & Vivaha')">Request Booking</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card reveal reveal-d2">
+          <div class="service-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/srila_prabhupada.jpg');">
+            <span class="service-badge">Accommodation</span>
+          </div>
+          <div class="service-info">
+            <h3>Pilgrim Guest House Rooms</h3>
+            <p class="service-desc">Clean, peaceful lodging facilities available inside the temple campus for visiting devotees and pilgrims looking for a spiritual retreat.</p>
+            <div class="service-footer">
+              <span class="service-tag">Accommodation Room</span>
+              <a href="#bookingForm" class="btn btn-primary btn-shine book-service-btn" onclick="selectService('Guest House Booking')">Request Booking</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card reveal">
+          <div class="service-img" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('images/raj_bhog_offering.jpg');">
+            <span class="service-badge">Personal Counsel</span>
+          </div>
+          <div class="service-info">
+            <h3>Priest Consultation & Counseling</h3>
+            <p class="service-desc">Meet with senior devotees and resident priests for spiritual counselling, astrological chart guidance, or life direction counseling based on Shastras.</p>
+            <div class="service-footer">
+              <span class="service-tag">One-on-One Session</span>
+              <a href="#bookingForm" class="btn btn-primary btn-shine book-service-btn" onclick="selectService('Spiritual Consultation')">Request Booking</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="booking-form-card reveal" id="bookingForm">
+        <div style="text-align: center; margin-bottom: 2.5rem;">
+          <span class="label">Initiate Service</span>
+          <h3 style="font-size: 1.8rem; margin-top: 0.5rem;">Service Booking Request</h3>
+          <p>Provide your details below, and our temple administrative office will coordinate with you.</p>
+        </div>
+        <form onsubmit="handleServiceBooking(event)">
+          <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-weight:600; font-size:0.85rem;">Full Name *</label>
+              <input type="text" id="bkName" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white);" placeholder="Your Name">
+            </div>
+            <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-weight:600; font-size:0.85rem;">Phone Number (WhatsApp) *</label>
+              <input type="tel" id="bkPhone" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white);" placeholder="Mobile number">
+            </div>
+          </div>
+          <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-weight:600; font-size:0.85rem;">Email Address *</label>
+              <input type="email" id="bkEmail" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white);" placeholder="email@example.com">
+            </div>
+            <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem;">
+              <label style="font-weight:600; font-size:0.85rem;">Preferred Date *</label>
+              <input type="date" id="bkDate" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white); font-family:inherit;">
+            </div>
+          </div>
+          <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom: 1.5rem;">
+            <label style="font-weight:600; font-size:0.85rem;">Select Service Type *</label>
+            <select id="serviceSelect" required style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white); font-family:inherit;">
+              <option value="">-- Choose a service --</option>
+              <option value="Home Kirtan & Satsang">Home Kirtan & Satsang Program</option>
+              <option value="Vedic Marriage & Vivaha">Vedic Marriage Ceremony (Vivaha Yajna)</option>
+              <option value="Guest House Booking">Pilgrim Guest House Room Booking</option>
+              <option value="Spiritual Consultation">Priest Consultation & Counseling</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom: 2rem;">
+            <label style="font-weight:600; font-size:0.85rem;">Additional Notes (Gotra, address, number of guests, etc.)</label>
+            <textarea id="bkNotes" style="padding:0.8rem; border:1px solid var(--light-border); border-radius:6px; background:var(--white); font-family:inherit; min-height:100px;" placeholder="Provide any details here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-shine" style="width: 100%; padding: 1rem;">Submit Booking Request</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPIRITUAL FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR (ELEGANT SVG OUTLINES) -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function selectService(serviceVal) {
+      const select = document.getElementById('serviceSelect');
+      select.value = serviceVal;
+    }
+
+    function handleServiceBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById('bkName').value;
+      const service = document.getElementById('serviceSelect').value;
+      alert(`Hare Krishna ${name}! We have received your booking request for "${service}". The temple administrator will contact you shortly to finalize details.`);
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>

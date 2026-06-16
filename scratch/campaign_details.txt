@@ -1,0 +1,168 @@
+﻿------------------------
+Title: Sanga Sadhu Bhojan
+Slug: sanga-sadhu-bhojan
+Image: 1767427185711.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Vrindavan Yatra Sponsorship
+Slug: vrindavan-yatra-sponsorship
+Image: 1708503669629.jpg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Krishna's Cows
+Slug: krishna's-cows
+Image: 1707910873449.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Deity Worship
+Slug: deity-worship
+Image: donationImg-165832855472777029.jpg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Sponsor Food
+Slug: sponsor-food
+Image: donationImg-165832871816961356.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Offer A Puja
+Slug: offer-a-puja
+Image: 1707911411914.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Sponsor Book Distribution
+Slug: sponsor-book-distribution
+Image: 1707911006859.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Raj Bhoga
+Slug: raj-bhoga
+Image: donationImg-165832870883968682.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Sponsor Sankirtan
+Slug: sponsor-sankirtan
+Image: 1707911419785.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Devotee Kitchen
+Slug: devotee-kitchen
+Image: donationImg-165832866737920196.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Tulsi Worship
+Slug: tulsi-worship
+Image: 1707910959000.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Food for Life
+Slug: food-for-life
+Image: 1707911226617.jpeg
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: A General Donation
+Slug: a-general-donation
+Image: donationImg-165850059599873309.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 11 people of hunger now | ₹ 330
+Slug: free-11-people-of-hunger-now-or-indian-rupee-330
+Image: donationImg-165832868403088435.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 21 people of hunger now |₹ 630
+Slug: free-21-people-of-hunger-now-orindian-rupee-630
+Image: donationImg-165832880083825720.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 51 people of hunger now |₹ 1530
+Slug: free-51-people-of-hunger-now-orindian-rupee-1530
+Image: donationImg-165832869052638894.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 101 people of hunger now |₹ 3030
+Slug: free-101-people-of-hunger-now-orindian-rupee-3030
+Image: donationImg-16583286797016593.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 500 people of hunger now |₹ 15000
+Slug: free-500-people-of-hunger-now-orindian-rupee-15000
+Image: donationImg-165832880453556098.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 1000 people of hunger now |₹ 30000
+Slug: free-1000-people-of-hunger-now-orindian-rupee-30000
+Image: donationImg-16583286758061642.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 5000 people of hunger now | ₹ 1,50,000
+Slug: free-5000-people-of-hunger-now-or-indian-rupee-150000
+Image: donationImg-165892290507528389.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 10,000 people of hunger now |₹ 3,00,000
+Slug: free-10000-people-of-hunger-now-orindian-rupee-300000
+Image: donationImg-16590139461753103.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Free 15,000 people of hunger now |₹ 4,50,000
+Slug: free-15000-people-of-hunger-now-orindian-rupee-450000
+Image: donationImg-165901399022927995.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: General Donation| Amount of Your Choice
+Slug: general-donationor-amount-of-your-choice
+Image: donationImg-165832869986921904.webp
+Description: 
+Brief: 
+Amounts: 
+------------------------
+Title: Fund-raising for Community Kitchen
+Slug: fund-raising-for-community-kitchen
+Image: donationImg-165832869462942136.webp
+Description: 
+Brief: 
+Amounts: 
