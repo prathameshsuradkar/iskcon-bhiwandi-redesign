@@ -265,8 +265,19 @@
 
       <!-- Blogs Grid -->
       <div class="blog-grid">
+        <!-- Blog 0: Snana Yatra 2026 -->
+        <a href="blogs/snana-yatra-2026.html" class="blog-card reveal" style="text-decoration: none; color: inherit;">
+          <div class="blog-img" style="background-image: url('images/Snana Yatra.jpg');"></div>
+          <div class="blog-info">
+            <span class="blog-date">June 23, 2026</span>
+            <h3>Snana Yatra 2026: The Bathing Ceremony of Lord Jagannath</h3>
+            <p class="blog-excerpt">Explore the significance, history, and spiritual physics behind Lord Jagannath's divine appearance and bathing festival.</p>
+            <span class="blog-readmore">Read Article ➔</span>
+          </div>
+        </a>
+
         <!-- Blog 1 -->
-        <div class="blog-card reveal" onclick="openBlogModal('The Art of Chanting: 5 Tips for Focus', 'May 24, 2026', 'Deepening Japa meditation requires systematic training of the mind. First, chant during Brahma Muhurta (early morning before sunrise) when distractions are minimal. Second, hear each syllable clearly: HARE, KRISHNA... Second, sit in a comfortable, upright posture. Avoid sleeping states. Chanting in front of the Presiding Deities or Tulsi Maharani adds tremendous devotional power to your sessions. Connect your mind to the sound vibration.')">
+        <a href="blogs/the-art-of-chanting.html" class="blog-card reveal" style="text-decoration: none; color: inherit;">
           <div class="blog-img" style="background-image: url('images/festival_sankirtan.jpg');"></div>
           <div class="blog-info">
             <span class="blog-date">May 24, 2026</span>
@@ -274,10 +285,10 @@
             <p class="blog-excerpt">Deepen your daily Japa meditation and learn practical ways to quiet the restless mind and build a spiritual connection.</p>
             <span class="blog-readmore">Read Article ➔</span>
           </div>
-        </div>
+        </a>
 
         <!-- Blog 2 -->
-        <div class="blog-card reveal reveal-d1" onclick="openBlogModal('Understanding Karma and Free Will', 'May 10, 2026', 'Karma is not fatalism; it is the universal law of action and reaction. The Bhagavad Gita explains that every action produces a seed that will bear fruit in due course. But Krishna also introduces Akarma—actions performed in devotion that leave no reaction. By dedicating our works to the Supreme, we break free from the karmic cycle. This is the path of true liberation and peace.')">
+        <a href="blogs/understanding-karma.html" class="blog-card reveal reveal-d1" style="text-decoration: none; color: inherit;">
           <div class="blog-img" style="background-image: url('images/srila_prabhupada.jpg');"></div>
           <div class="blog-info">
             <span class="blog-date">May 10, 2026</span>
@@ -285,10 +296,10 @@
             <p class="blog-excerpt">Explore the deep physics of spiritual reactions, karma, destiny, and how devotional service transcends all material laws.</p>
             <span class="blog-readmore">Read Article ➔</span>
           </div>
-        </div>
+        </a>
 
         <!-- Blog 3 -->
-        <div class="blog-card reveal reveal-d2" onclick="openBlogModal('The Meaning and Power of Prasadam', 'Apr 28, 2026', 'Prasadam literally means \'mercy.\' When vegetarian food is prepared with love and offered to Sri Krishna, it becomes spiritualized. Eating prasadam is not just satisfying hunger; it is a spiritual practice that purifies the senses and elevates consciousness. This is why ISKCON Annadaan kitchen operates with high standards of cleanliness, providing spiritual nutrition.')">
+        <a href="blogs/meaning-and-power-of-prasadam.html" class="blog-card reveal reveal-d2" style="text-decoration: none; color: inherit;">
           <div class="blog-img" style="background-image: url('images/raj_bhog_offering.jpg');"></div>
           <div class="blog-info">
             <span class="blog-date">Apr 28, 2026</span>
@@ -296,25 +307,11 @@
             <p class="blog-excerpt">Why sanctified food offered to Sri Sri Radha Madhava possesses the power to purify the heart and heal the consciousness.</p>
             <span class="blog-readmore">Read Article ➔</span>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- BLOG READER MODAL -->
-  <div class="blog-modal" id="blogModal">
-    <div class="blog-modal-content">
-      <button class="blog-modal-close" onclick="closeBlogModal()">✕</button>
-      <div class="blog-modal-header">
-        <span class="blog-date" id="modalBlogDate">Date</span>
-        <h2 id="modalBlogTitle">Article Title</h2>
-        <div class="sacred-divider" style="margin: 1rem 0; justify-content: flex-start;"><span>🪔</span></div>
-      </div>
-      <div class="blog-modal-body" id="modalBlogBody">
-        <!-- Content will load dynamically -->
-      </div>
-    </div>
-  </div>
 
   <!-- SPIRITUAL FOOTER -->
   <footer class="footer">
@@ -414,24 +411,7 @@
 
   <script src="script.js"></script>
   <script>
-    function openBlogModal(title, date, content) {
-      const modal = document.getElementById('blogModal');
-      document.getElementById('modalBlogTitle').textContent = title;
-      document.getElementById('modalBlogDate').textContent = date;
-      
-      // Split content by paragraphs and render
-      const body = document.getElementById('modalBlogBody');
-      body.innerHTML = content.split('. ').map(p => `<p>${p}.</p>`).join('');
-      
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeBlogModal() {
-      const modal = document.getElementById('blogModal');
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
+    // Blog modal functionality removed. Sub-pages are now loaded directly.
   </script>
 </body>
 </html>

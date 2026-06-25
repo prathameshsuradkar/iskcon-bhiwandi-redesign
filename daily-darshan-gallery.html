@@ -106,6 +106,29 @@
       color: var(--saffron-deep);
     }
     
+    /* Festivals Special Wide Card & Flex Grid */
+    .gallery-item.wide-card {
+      width: 466px;
+      max-width: 100%;
+      transition: all 0.3s;
+      display: none;
+    }
+    .gallery-item.wide-card .gallery-item-img {
+      aspect-ratio: 16/9;
+    }
+    .gallery-grid.special-active {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      .gallery-item.wide-card {
+        width: 100%;
+      }
+    }
+
+    
     /* Lightbox Modal */
     .lightbox-modal {
       position: fixed;
@@ -409,15 +432,83 @@
       <div class="filter-wrap reveal">
         <button class="filter-btn active" data-filter="all">All Darshans</button>
         <button class="filter-btn" data-filter="altar">Altar Today</button>
-        <button class="filter-btn" data-filter="mangal">Mangal Dress</button>
+        <button class="filter-btn" data-filter="festivals">Festivals Darshan</button>
+        <button class="filter-btn" data-filter="festivals-special">Festivals Special</button>
         <button class="filter-btn" data-filter="rajbhog">Raj Bhog Shringar</button>
-        <button class="filter-btn" data-filter="festivals">Festivals Special</button>
         <button class="filter-btn" data-filter="installation">Deity Installation</button>
       </div>
 
       <!-- Grid -->
       <div class="gallery-grid reveal reveal-d1">
-        
+
+        <!-- Festivals Special Card 1: Sri Krishna Janmashtami 2025 -->
+        <div class="gallery-item wide-card" data-category="festivals-special">
+          <a href="janmashtami-2025-gallery.html" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="gallery-item-img">
+              <img src="images/Sri Krishna Janmashtami/Janmashtami.jpg" alt="Sri Krishna Janmashtami 2025" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="gallery-item-meta">
+              <h4>Sri Krishna Janmashtami 2025</h4>
+              <p>Relive the divine Janmashtami celebrations, Abhishek, Maha-Aarti and gorgeous shringar of Sri Sri Radha Madhava.</p>
+              <div class="gallery-item-actions">
+                <span class="action-download" style="color: var(--crimson); font-weight: 700; text-transform: uppercase; font-size: 0.75rem;">View Special Gallery ➔</span>
+                <span style="font-size:0.75rem; color:var(--gold-glow); font-weight: bold;">Special Coverage</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Festivals Special Card 2: Jagannath Rath Yatra 2025 -->
+        <div class="gallery-item wide-card" data-category="festivals-special">
+          <a href="rath-yatra-2025-gallery.html" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="gallery-item-img">
+              <img src="images/Jagannath.png" alt="Jagannath Rath Yatra 2025" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="gallery-item-meta">
+              <h4>Jagannath Rath Yatra 2025</h4>
+              <p>Relive the magnificent Rath Yatra procession, grand chariot pull, street Kirtan, and Chappan Bhog offering to Lord Jagannath.</p>
+              <div class="gallery-item-actions">
+                <span class="action-download" style="color: var(--crimson); font-weight: 700; text-transform: uppercase; font-size: 0.75rem;">View Special Gallery ➔</span>
+                <span style="font-size:0.75rem; color:var(--gold-glow); font-weight: bold;">Special Coverage</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Festivals Special Card 3: Gaura Purnima 2026 -->
+        <div class="gallery-item wide-card" data-category="festivals-special">
+          <a href="gaura-purnima-2026-gallery.html" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="gallery-item-img">
+              <img src="images/Festivals/Gaura Purnima.jpg" alt="Gaura Purnima 2026" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="gallery-item-meta">
+              <h4>Gaura Purnima 2026</h4>
+              <p>Relive the auspicious appearance celebrations of Sri Chaitanya Mahaprabhu, with Maha-Abhishek, colorful flower holi, and ecstatic Hari-Naam Sankirtan.</p>
+              <div class="gallery-item-actions">
+                <span class="action-download" style="color: var(--crimson); font-weight: 700; text-transform: uppercase; font-size: 0.75rem;">View Special Gallery ➔</span>
+                <span style="font-size:0.75rem; color:var(--gold-glow); font-weight: bold;">Special Coverage</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Festivals Special Card 4: Narsimha Chaturdasi 2026 -->
+        <div class="gallery-item wide-card" data-category="festivals-special">
+          <a href="narsimha-chaturdasi-2026-gallery.html" style="text-decoration: none; color: inherit; display: block; height: 100%;">
+            <div class="gallery-item-img">
+              <img src="images/Narsimha Chaturdasi.jpg" alt="Narsimha Chaturdasi 2026" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="gallery-item-meta">
+              <h4>Narsimha Chaturdasi 2026</h4>
+              <p>Relive the powerful appearance day celebrations of Lord Narsimhadev, with grand Abhishek, special offering of flowers, and dramatic narrations.</p>
+              <div class="gallery-item-actions">
+                <span class="action-download" style="color: var(--crimson); font-weight: 700; text-transform: uppercase; font-size: 0.75rem;">View Special Gallery ➔</span>
+                <span style="font-size:0.75rem; color:var(--gold-glow); font-weight: bold;">Special Coverage</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
         <!-- Item 0: Sri Krishna Janmashtami Slider -->
         <div class="gallery-item gallery-slider-item" data-slider-id="janmashtami" data-category="festivals">
           <div class="gallery-item-img">
@@ -988,10 +1079,16 @@
         btn.classList.add('active');
 
         const filter = btn.getAttribute('data-filter');
+        const grid = document.querySelector('.gallery-grid');
+        if (filter === 'festivals-special') {
+          grid.classList.add('special-active');
+        } else {
+          grid.classList.remove('special-active');
+        }
 
         galleryItems.forEach(item => {
           const category = item.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
+          if ((filter === 'all' && category !== 'festivals-special') || category === filter) {
             item.style.display = 'block';
           } else {
             item.style.display = 'none';
@@ -1072,7 +1169,7 @@
     function buildLightboxItems() {
       lightboxItems = [];
       const visibleGalleryItems = Array.from(document.querySelectorAll('.gallery-item')).filter(item => {
-        return window.getComputedStyle(item).display !== 'none';
+        return window.getComputedStyle(item).display !== 'none' && !item.classList.contains('wide-card');
       });
 
       visibleGalleryItems.forEach(item => {
@@ -1119,6 +1216,9 @@
     // Bind event listeners to open the lightbox
     galleryItems.forEach(item => {
       item.addEventListener('click', (e) => {
+        if (item.classList.contains('wide-card')) {
+          return;
+        }
         if (e.target.classList.contains('action-download') || e.target.classList.contains('slider-btn') || e.target.classList.contains('slider-dot')) {
           return;
         }

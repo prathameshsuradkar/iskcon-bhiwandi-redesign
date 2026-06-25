@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaura Purnima 2026 — ISKCON Bhiwandi</title>
+  <meta name="description" content="Relive the glorious appearance day celebrations of Lord Chaitanya Mahaprabhu (Gaura Purnima) at ISKCON Bhiwandi.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    /* Gallery Grid Styling */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      background: var(--white);
+      border: var(--light-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold);
+    }
+    .gallery-item-img {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: var(--dark-bg);
+    }
+    .gallery-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .gallery-item:hover .gallery-item-img img {
+      transform: scale(1.05);
+    }
+    .gallery-item-meta {
+      padding: 1.25rem;
+      border-top: 1px solid var(--light-border);
+    }
+    .gallery-item-meta h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .gallery-item-meta p {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .gallery-item-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--light-border);
+    }
+    .action-download {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--crimson);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .action-download:hover {
+      color: var(--saffron-deep);
+    }
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 7, 5, 0.98);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox-modal.open {
+      display: flex;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      color: var(--white);
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      z-index: 510;
+    }
+    .lightbox-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(26, 16, 10, 0.8);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: all 0.3s;
+      z-index: 510;
+    }
+    .lightbox-nav-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--white);
+    }
+    .lightbox-nav-btn.prev {
+      left: 2rem;
+    }
+    .lightbox-nav-btn.next {
+      right: 2rem;
+    }
+    @media (max-width: 768px) {
+      .lightbox-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+      .lightbox-nav-btn.prev {
+        left: 0.5rem;
+      }
+      .lightbox-nav-btn.next {
+        right: 0.5rem;
+      }
+    }
+    .lightbox-content {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+      overflow: visible !important;
+      position: relative;
+    }
+    .lightbox-img {
+      max-height: 75vh;
+      max-width: 100%;
+      border-radius: var(--r-sm);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 40px rgba(212,175,55,0.25);
+    }
+    .lightbox-caption {
+      margin-top: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0 !important;
+    }
+    .lightbox-caption h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+    .lightbox-caption p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html" class="active">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html" class="active">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html" class="active">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER HEADER -->
+  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: radial-gradient(circle, rgba(251,246,239,0.15) 0%, rgba(17,9,5,0.7) 100%), url('images/Festivals/Gaura Purnima.jpg'); background-size: cover; background-position: center; box-shadow: inset 0 0 100px rgba(212,175,55,0.2); border-bottom: 5px solid var(--gold-glow);">
+    <div class="container">
+      <span class="label" style="color:var(--gold)">Festivals Special Gallery</span>
+      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Gaura <em>Purnima 2026</em></h1>
+      <div class="sacred-divider"><span>🌸</span></div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="section" style="background-color: var(--light-bg); padding-top: 3rem;">
+    <div class="container">
+      
+      <!-- Back Button -->
+      <div style="margin-bottom: 3rem; display: flex; align-items: center;">
+        <a href="daily-darshan-gallery.html" style="border: 1px solid var(--cream-dark); background: var(--white); color: var(--ink-mid); text-decoration: none; padding: 0.65rem 1.4rem; border-radius: 50px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; font-family: 'Outfit', sans-serif; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s;">
+          <span style="font-size: 1.1rem; line-height: 0;">←</span> Back to Gallery
+        </a>
+      </div>
+
+      <!-- Grid -->
+      <div class="gallery-grid">
+        
+        <!-- Photo 1 -->
+        <div class="gallery-item">
+          <div class="gallery-item-img">
+            <img src="images/Festivals/Gaura Purnima.jpg" alt="Sri Chaitanya Mahaprabhu Gauranga">
+          </div>
+          <div class="gallery-item-meta">
+            <h4>Lord Chaitanya Appearance Day Darshan</h4>
+            <p>Sri Chaitanya Mahaprabhu adorned in beautiful golden and floral shringar.</p>
+            <div class="gallery-item-actions">
+              <a href="images/Festivals/Gaura Purnima.jpg" download class="action-download">Download Wallpaper</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="gallery-item">
+          <div class="gallery-item-img">
+            <img src="images/Festivals/Akshaya Tritiya (Chandan Yatra).jpg" alt="Chandan Yatra decoration">
+          </div>
+          <div class="gallery-item-meta">
+            <h4>Chandan Shringar Darshan</h4>
+            <p>Their Lordships smeared completely with sandalwood paste to provide relief from heat.</p>
+            <div class="gallery-item-actions">
+              <a href="images/Festivals/Akshaya Tritiya (Chandan Yatra).jpg" download class="action-download">Download Wallpaper</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="gallery-item">
+          <div class="gallery-item-img">
+            <img src="images/festival_sankirtan.jpg" alt="Sankirtan festival joy">
+          </div>
+          <div class="gallery-item-meta">
+            <h4>Grand congregational Sankirtan</h4>
+            <p>Devotees chanting and dancing in joy during the Gaura Purnima festival.</p>
+            <div class="gallery-item-actions">
+              <a href="images/festival_sankirtan.jpg" download class="action-download">Download Wallpaper</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="gallery-item">
+          <div class="gallery-item-img">
+            <img src="images/raj_bhog_offering.jpg" alt="Gaura Purnima Feast Bhog">
+          </div>
+          <div class="gallery-item-meta">
+            <h4>Abundant Prasad Bhog Offering</h4>
+            <p>Special foodstuffs and delicacies prepared and offered on Gaura Purnima.</p>
+            <div class="gallery-item-actions">
+              <a href="images/raj_bhog_offering.jpg" download class="action-download">Download Wallpaper</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightboxModal">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <button class="lightbox-nav-btn prev" id="lightboxPrev" aria-label="Previous">◂</button>
+    <button class="lightbox-nav-btn next" id="lightboxNext" aria-label="Next">▸</button>
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-wrap">
+            <a href="index.html" class="footer-logo">
+              <div class="footer-logo-mark">
+                <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+              </div>
+              <div class="nav-brand">
+                <span class="footer-brand-name">ISKCON Bhiwandi</span>
+                <span class="footer-brand-sub">Sri Sri Radha Madhava</span>
+              </div>
+            </a>
+            <p class="footer-desc">The sanctuary of Sri Sri Radha Madhava in Bhiwandi. Connecting lives with Krishna consciousness under the guidance of Srila Prabhupada.</p>
+            <div class="footer-social-row">
+              <a href="https://facebook.com/iskconbhiwandi" target="_blank" class="footer-social-btn">f</a>
+              <a href="https://www.instagram.com/iskconbhiwandi" target="_blank" class="footer-social-btn">in</a>
+              <a href="https://www.youtube.com/ISKCONBHIWANDI" target="_blank" class="footer-social-btn">▶</a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h5>About ISKCON</h5>
+            <ul class="footer-links">
+              <li><a href="about-us.html#founder">Founder Acharya</a></li>
+              <li><a href="about-us.html#temple">Sri Sri Radha Madhava</a></li>
+              <li><a href="about-us.html#mission">Temple Mission</a></li>
+              <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Temple Services</h5>
+            <ul class="footer-links">
+              <li><a href="book-online-puja.html">Book Online Puja</a></li>
+              <li><a href="annadaan.html">Annadaan Food Service</a></li>
+              <li><a href="courses.html">Bhakti Yoga Courses</a></li>
+              <li><a href="services.html">Temple Services</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="daily-darshan-gallery.html">Altar Darshan</a></li>
+              <li><a href="festivals.html">Festivals Calendar</a></li>
+              <li><a href="blogs.html">Wisdom & Blogs</a></li>
+              <li><a href="donate-categories.html">Offer Seva Now</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission">Privacy Policy</a></p>
+        <div class="footer-maha-mantra">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item active">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Lightbox functionality & navigation
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    let lightboxItems = [];
+    let currentLightboxIdx = 0;
+
+    // Build the list of all images for lightbox navigation
+    function buildLightboxItems() {
+      lightboxItems = [];
+      galleryItems.forEach(item => {
+        const img = item.querySelector('.gallery-item-img img');
+        const h4 = item.querySelector('.gallery-item-meta h4').textContent;
+        const p = item.querySelector('.gallery-item-meta p').textContent;
+        lightboxItems.push({
+          src: img.src,
+          alt: img.alt,
+          title: h4,
+          desc: p
+        });
+      });
+    }
+
+    function showLightboxItem(index) {
+      if (index < 0) index = lightboxItems.length - 1;
+      if (index >= lightboxItems.length) index = 0;
+      currentLightboxIdx = index;
+
+      const item = lightboxItems[currentLightboxIdx];
+      if (item) {
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxTitle.textContent = item.title;
+        lightboxDesc.textContent = item.desc;
+      }
+    }
+
+    // Bind event listeners to open the lightbox
+    galleryItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        if (e.target.classList.contains('action-download')) {
+          return;
+        }
+
+        buildLightboxItems();
+
+        const targetSrc = item.querySelector('.gallery-item-img img').src;
+        const itemIdx = lightboxItems.findIndex(x => x.src === targetSrc);
+        if (itemIdx !== -1) {
+          showLightboxItem(itemIdx);
+        } else {
+          showLightboxItem(0);
+        }
+
+        lightboxModal.classList.add('open');
+      });
+    });
+
+    // Lightbox navigation arrow event listeners
+    if (lightboxPrev && lightboxNext) {
+      lightboxPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showLightboxItem(currentLightboxIdx - 1);
+      });
+      lightboxNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showLightboxItem(currentLightboxIdx + 1);
+      });
+    }
+
+    // Close lightbox
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', () => {
+        lightboxModal.classList.remove('open');
+      });
+    }
+
+    if (lightboxModal) {
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) {
+          lightboxModal.classList.remove('open');
+        }
+      });
+    }
+
+    // Keyboard Arrow Keys Navigation
+    window.addEventListener('keydown', (e) => {
+      if (!lightboxModal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        lightboxModal.classList.remove('open');
+      } else if (e.key === 'ArrowLeft') {
+        showLightboxItem(currentLightboxIdx - 1);
+      } else if (e.key === 'ArrowRight') {
+        showLightboxItem(currentLightboxIdx + 1);
+      }
+    });
+
+    // Mobile Hamburger Menu
+    const openMenuBtn = document.getElementById('openMenuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (openMenuBtn && mobileMenu) {
+      openMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+      });
+    }
+
+    if (closeMenuBtn && mobileMenu) {
+      closeMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>
