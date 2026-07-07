@@ -600,6 +600,113 @@
     .delay-2 { transition-delay: 0.2s; }
     .delay-3 { transition-delay: 0.3s; }
     .delay-4 { transition-delay: 0.4s; }
+    
+    /* Falling Petals Animation */
+    @keyframes falling-petals {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg) scale(0.6);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(350px) translateX(60px) rotate(540deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+    .collage-large .falling-petal {
+      position: absolute;
+      top: -20px;
+      pointer-events: none;
+      font-size: 1.2rem;
+      animation: falling-petals 7s linear infinite;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.06));
+    }
+    
+    /* 3D layering for falling petals: some in front of deities (z-index: 3), some behind (z-index: 1.5) */
+    .collage-large .falling-petal.petal-front {
+      z-index: 3;
+    }
+    .collage-large .falling-petal.petal-back {
+      z-index: 1.5;
+    }
+    
+    /* Image Lightbox/Modal Style */
+    .schedule-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(17, 9, 5, 0.9);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .schedule-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    .schedule-modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: var(--r-md);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.8);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+      object-fit: contain;
+    }
+    .schedule-modal.active .schedule-modal-content {
+      transform: scale(1);
+    }
+    .schedule-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: 300;
+      transition: 0.3s;
+      cursor: pointer;
+      z-index: 10001;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    .schedule-modal-close:hover {
+      color: var(--gold);
+      background: rgba(255,255,255,0.2);
+    }
+    .clickable-poster {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .clickable-poster:hover {
+      transform: scale(1.02);
+    }
+    .zoomable-img {
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .zoomable-img:hover {
+      transform: scale(1.025);
+    }
   </style>
 </head>
 <body>
@@ -697,21 +804,10 @@
   </nav>
 
   <!-- BANNER HEADER -->
-  <section class="section dark-section" style="padding: 10rem 0 6rem; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.95)), url('../images/Snana Yatra.jpg'); background-size: cover; background-position: center; border-bottom: 5px solid var(--gold-glow);">
-    <div class="blog-container">
-      
-      <!-- Breadcrumb -->
-      <div class="breadcrumb-wrap reveal">
-        <a href="../index.html">Home</a><span>&gt;</span>
-        <a href="../blogs.html">Blogs</a><span>&gt;</span>
-        <a href="../festivals.html">Festivals</a><span>&gt;</span>
-        <span>Snana Yatra 2026</span>
-      </div>
+  <section class="section dark-section" style="padding: 6rem 0 5rem; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.95)), url('../images/Snana Yatra.jpg'); background-size: cover; background-position: center; position: relative;">
+    <div class="blog-container" style="position: relative; z-index: 2;">
 
       <div class="banner-title-area reveal reveal-d1">
-        <div class="banner-feather-wrap" style="margin-bottom: 1.5rem; opacity: 0.9;">
-          <img src="../images/peacock_feather.png" alt="Peacock Feather" style="width: 65px; height: auto; display: block;">
-        </div>
         <h1 style="color:var(--white); font-family: 'Cinzel', serif; font-size: 3.2rem; font-weight: 300; margin-bottom: 0.5rem; line-height: 1.2;">Snana Yatra 2026: <br><em style="color:var(--gold-light); font-style:normal;">The Divine Bathing Ceremony of Lord Jagannath</em></h1>
         <div class="banner-meta">
           <div class="banner-meta-item"><span class="icon">📅</span> 23 June 2026</div>
@@ -721,37 +817,81 @@
       </div>
 
     </div>
+    
+    <!-- Curved/Wavy Divider SVG Line matching mockup -->
+    <div style="position: absolute; bottom: -12px; left: 0; width: 100%; overflow: hidden; line-height: 0; z-index: 1;">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="position: relative; display: block; width: calc(100% + 1.3px); height: 50px;">
+        <!-- White base fill to blend banner bottom into light-bg -->
+        <path d="M0,0 C300,90 900,90 1200,0 L1200,120 L0,120 Z" style="fill: var(--light-bg);"></path>
+        <!-- Golden Curved Line separator overlay -->
+        <path d="M0,0 C300,90 900,90 1200,0" style="fill: none; stroke: var(--gold); stroke-width: 15px;"></path>
+      </svg>
+    </div>
   </section>
 
   <!-- INTRO & COLLAGE SECTION -->
-  <section class="section" style="background-color: var(--light-bg); padding: 5rem 0 3rem;">
+  <section class="section" style="background-color: var(--light-bg); padding: 2rem 0 2rem;">
     <div class="blog-container">
-      <div class="intro-section-grid">
+      
+      <!-- Breadcrumb (Relocated below banner) -->
+      <div class="breadcrumb-wrap reveal" style="padding: 0 0 1.5rem 0; font-size: 0.82rem; font-family: 'Outfit', sans-serif; color: var(--muted); text-align: left;">
+        <a href="../index.html" style="color: var(--crimson); text-decoration: none; font-weight: 500;">Home</a><span style="color: var(--muted); margin: 0 0.5rem;">&gt;</span>
+        <a href="../blogs.html" style="color: var(--crimson); text-decoration: none; font-weight: 500;">Blogs</a><span style="color: var(--muted); margin: 0 0.5rem;">&gt;</span>
+        <a href="../festivals.html" style="color: var(--crimson); text-decoration: none; font-weight: 500;">Festivals</a><span style="color: var(--muted); margin: 0 0.5rem;">&gt;</span>
+        <span style="color: var(--ink);">Snana Yatra 2026</span>
+      </div>
+
+      <div class="intro-section-grid" style="margin-top: 0.5rem;">
         
         <!-- Left: Text -->
         <div class="intro-text-block scroll-reveal">
-          <h2 style="font-family: 'Cinzel', serif;">A Sacred Beginning to<br>Rath Yatra Celebrations</h2>
-          <p>Snana Yatra is a grand bathing festival of <strong>Lord Jagannath</strong>, celebrated along with His elder brother <strong>Lord Balabhadra</strong> and sister <strong>Subhadra Devi</strong> on the auspicious day of <strong>Jyeshtha Purnima</strong>. This sacred festival marks the commencement of Lord Jagannath's annual Rath Yatra.</p>
-          <div class="sacred-divider" style="justify-content: flex-start; margin-top: 2rem;"><span>🌸</span></div>
+          <!-- Decorative Top Floral Glyph -->
+          <div style="font-size: 1.6rem; color: var(--crimson); opacity: 0.8; margin-bottom: 0.5rem; line-height: 1;">🪷</div>
+          
+          <h2 style="font-family: 'Cinzel', serif; font-size: 2.2rem; color: var(--crimson); margin-bottom: 0.5rem; line-height: 1.25;">A Sacred Beginning to<br>Rath Yatra Celebrations</h2>
+          
+          <!-- Elegant Line Divider with Center Emblem -->
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; opacity: 0.65;">
+            <div style="flex-grow: 1; height: 1px; background: var(--gold);"></div>
+            <div style="font-size: 0.6rem; color: var(--gold);">◆</div>
+            <div style="flex-grow: 1; height: 1px; background: var(--gold);"></div>
+          </div>
+
+          <p style="font-size: 1.02rem; line-height: 1.8; color: var(--ink-mid); margin-bottom: 2rem;">
+            Snana Yatra is a grand bathing festival of <strong style="color: var(--crimson-deep);">Lord Jagannath</strong>, celebrated along with His elder brother <strong style="color: var(--crimson-deep);">Lord Balabhadra</strong> and sister <strong style="color: var(--crimson-deep);">Subhadra Devi</strong> on the auspicious day of <strong style="color: var(--crimson-deep);">Jyeshtha Purnima</strong>. This sacred festival marks the commencement of Lord Jagannath's annual <strong style="color: var(--crimson-deep);">Rath Yatra</strong>.
+          </p>
+
+          <!-- Experience Callout Card -->
+          <div style="display: flex; align-items: center; gap: 1.2rem; background: #FAF3E6; border: 1px solid var(--gold-light); border-radius: var(--r-sm); padding: 1.2rem; box-shadow: var(--shadow-sm);">
+            <div style="font-size: 1.6rem; color: var(--crimson); background: var(--white); width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); flex-shrink: 0;">🪷</div>
+            <p style="font-size: 0.88rem; line-height: 1.5; color: var(--ink-mid); font-weight: 500; margin: 0;">Experience the divine blessings and begin your spiritual journey with the Lord on this most auspicious day.</p>
+          </div>
         </div>
         
         <!-- Right: Collage -->
         <div class="collage-wrapper">
-          <div class="collage-large scroll-reveal reveal-zoom" style="display: flex; align-items: center; justify-content: center; background: var(--cream-light); padding: 1.5rem; position: relative; overflow: visible;">
-            <!-- Left Lotus -->
-            <img src="../images/sticker_lotus.png" alt="Lotus Flower" style="position: absolute; left: 10px; bottom: 10px; width: 85px; height: auto; z-index: 1; transform: rotate(-15deg); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));">
-            <!-- Middle Deities Sticker -->
-            <img src="../images/deities_altar_sticker.png" alt="Deities Lord Jagannath, Baladeva and Subhadra Sticker" style="width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.08)); z-index: 2; position: relative;">
-            <!-- Right Lotus -->
-            <img src="../images/sticker_lotus.png" alt="Lotus Flower" style="position: absolute; right: 10px; bottom: 10px; width: 85px; height: auto; z-index: 1; transform: rotate(15deg) scaleX(-1); filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));">
+          <div class="collage-large scroll-reveal reveal-zoom" style="display: flex; align-items: center; justify-content: center; background: var(--cream-light); padding: 1.5rem; position: relative; overflow: hidden;">
+            <!-- Falling Petals (3D Layered) -->
+            <span class="falling-petal petal-back" style="left: 8%; animation-delay: 0s; animation-duration: 6.8s; font-size: 0.95rem;">🌸</span>
+            <span class="falling-petal petal-front" style="left: 22%; animation-delay: 1.8s; animation-duration: 5.5s; font-size: 1.3rem;">🌸</span>
+            <span class="falling-petal petal-back" style="left: 38%; animation-delay: 3.5s; animation-duration: 7.2s; font-size: 0.85rem;">🌸</span>
+            <span class="falling-petal petal-front" style="left: 52%; animation-delay: 0.6s; animation-duration: 6.1s; font-size: 1.1rem;">🌸</span>
+            <span class="falling-petal petal-back" style="left: 68%; animation-delay: 2.4s; animation-duration: 6.4s; font-size: 1.05rem;">🌸</span>
+            <span class="falling-petal petal-front" style="left: 82%; animation-delay: 4.2s; animation-duration: 5.8s; font-size: 1.25rem;">🌸</span>
+            <!-- Left Lotus with Gold Glow -->
+            <img src="../images/sticker_lotus.png" alt="Lotus Flower" style="position: absolute; left: 10px; bottom: 10px; width: 85px; height: auto; z-index: 1; transform: rotate(-15deg); filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)) drop-shadow(0 4px 8px rgba(0,0,0,0.06));">
+            <!-- Middle Deities Sticker with Divine Gold Glow -->
+            <img src="../images/deities_altar_sticker.png" alt="Deities Lord Jagannath, Baladeva and Subhadra Sticker" style="width: 100%; height: auto; display: block; filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.65)) drop-shadow(0 6px 12px rgba(0,0,0,0.08)); z-index: 2; position: relative;">
+            <!-- Right Lotus with Gold Glow -->
+            <img src="../images/sticker_lotus.png" alt="Lotus Flower" style="position: absolute; right: 10px; bottom: 10px; width: 85px; height: auto; z-index: 1; transform: rotate(15deg) scaleX(-1); filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)) drop-shadow(0 4px 8px rgba(0,0,0,0.06));">
           </div>
-          <div class="collage-small scroll-reveal reveal-left delay-1">
+          <div class="collage-small scroll-reveal reveal-left delay-1" style="box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);">
             <img src="../images/Jagannath Rath Yatra 2025/j7.JPG" alt="Flower shower ceremony">
           </div>
-          <div class="collage-small scroll-reveal reveal-zoom delay-2">
+          <div class="collage-small scroll-reveal reveal-zoom delay-2" style="box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);">
             <img src="../images/Jagannath Rath Yatra 2025/j9.JPG" alt="Deity Shringar at Altar">
           </div>
-          <div class="collage-small scroll-reveal reveal-right delay-3">
+          <div class="collage-small scroll-reveal reveal-right delay-3" style="box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);">
             <img src="../images/Jagannath Rath Yatra 2025/j23.JPG" alt="Midnight Aarti prayers">
           </div>
         </div>
@@ -861,14 +1001,52 @@
               <a href="../festivals.html" class="sidebar-cta-btn">View Festival Schedule ➔</a>
             </div>
           </div>
-          
+
+          <!-- Premium Video Card (Aligned in Right Sidebar next to 'How to Celebrate' section) -->
+          <div class="scroll-reveal" style="display: flex; flex-direction: column; gap: 0.6rem; width: 100%; margin-top: 1.5rem;">
+            <span class="label" style="font-size: 0.72rem; letter-spacing: 0.15em; color: var(--crimson); text-align: center;">Watch Festival Highlights</span>
+            <div style="width: 100%; aspect-ratio: 16/9; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--gold); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), 0 10px 30px rgba(212, 175, 55, 0.35); position: relative;">
+              <video src="../images/video.mp4" poster="../images/deities_snana_vedi.jpg" controls style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+            </div>
+          </div>
+
           <!-- Festival Poster Card -->
-          <div class="sidebar-poster-card scroll-reveal" style="border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--cream-dark); box-shadow: var(--shadow-sm); margin-top: 1rem;">
-            <img src="../images/snana_yatra_poster.jpg" alt="Snana Yatra Maha Abhishek Poster" style="width: 100%; height: auto; display: block;">
+          <div class="sidebar-poster-card scroll-reveal" style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 2rem; width: 100%;">
+            <span class="label" style="font-size: 0.72rem; letter-spacing: 0.15em; color: var(--crimson); text-align: center;">Festival Schedule</span>
+            <div id="openScheduleModal" class="clickable-poster" style="border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--gold); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), 0 10px 30px rgba(212, 175, 55, 0.35); width: 100%;">
+              <img src="../images/snana_yatra_poster.jpg" alt="Snana Yatra Maha Abhishek Poster" style="width: 100%; height: auto; display: block;">
+            </div>
           </div>
 
         </div>
 
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BE A PART OF THE DIVINE CELEBRATION (ACTION FOOTER) -->
+  <section class="action-banner-footer">
+    <div class="blog-container">
+      <div class="action-footer-inner">
+        <div class="action-footer-text">
+          <h3>Be a Part of the Divine Celebration</h3>
+          <p>Offer seva, join the festivities, and receive the blessings of Lord Jagannath.</p>
+        </div>
+        <div class="action-footer-btns">
+          <a href="../connect.html" class="action-footer-btn">
+            Visit Temple
+            <span class="subtext">Plan Your Visit</span>
+          </a>
+          <a href="../donate-categories.html" class="action-footer-btn">
+            Offer Seva
+            <span class="subtext">Contribute</span>
+          </a>
+          <a href="../donation-form.html" class="action-footer-btn">
+            Donate
+            <span class="subtext">Support Us</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -876,6 +1054,7 @@
   <!-- MOMENTS OF DIVINE BLISS (CAROUSEL) -->
   <section class="bliss-carousel-section">
     <div class="container">
+
       <h3 style="font-family: 'Cinzel', serif; font-size: 2.2rem; text-align: center; color: var(--ink); margin-bottom: 0.5rem;" class="scroll-reveal">Moments of Divine Bliss</h3>
       <div class="sacred-divider scroll-reveal"><span>🌸</span></div>
       
@@ -946,33 +1125,6 @@
             <p>Explore the deep science of spiritual karma, free will, and devotion.</p>
           </div>
         </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- BE A PART OF THE DIVINE CELEBRATION (ACTION FOOTER) -->
-  <section class="action-banner-footer">
-    <div class="blog-container">
-      <div class="action-footer-inner">
-        <div class="action-footer-text">
-          <h3>Be a Part of the Divine Celebration</h3>
-          <p>Offer seva, join the festivities, and receive the blessings of Lord Jagannath.</p>
-        </div>
-        <div class="action-footer-btns">
-          <a href="../connect.html" class="action-footer-btn">
-            Visit Temple
-            <span class="subtext">Plan Your Visit</span>
-          </a>
-          <a href="../donate-categories.html" class="action-footer-btn">
-            Offer Seva
-            <span class="subtext">Contribute</span>
-          </a>
-          <a href="../donation-form.html" class="action-footer-btn">
-            Donate
-            <span class="subtext">Support Us</span>
-          </a>
-        </div>
       </div>
     </div>
   </section>
@@ -1151,7 +1303,54 @@
         // Recalculate widths on window resize
         window.addEventListener('resize', updateSlider);
       }
+
+      // 3. Dynamic Lightbox Modal Logic for Zoomable Images
+      const modal = document.getElementById('scheduleModal');
+      const modalImg = document.getElementById('modalImg');
+      const closeModalBtn = document.getElementById('closeScheduleModal');
+      const zoomableElements = document.querySelectorAll('#openScheduleModal img');
+
+      if (modal && modalImg && closeModalBtn) {
+        zoomableElements.forEach(el => {
+          // Set cursor style for all zoomable images
+          el.style.cursor = 'pointer';
+          el.addEventListener('click', () => {
+            modalImg.src = el.src;
+            modalImg.alt = el.alt || 'Festival Image';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Disable page scrolling
+          });
+        });
+
+        const closeModal = () => {
+          modal.classList.remove('active');
+          document.body.style.overflow = ''; // Restore page scrolling
+        };
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+
+        // Close on ESC key press
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+          }
+        });
+      }
     });
   </script>
+
+  <!-- Lightbox Modal for Zooming Images -->
+  <div id="scheduleModal" class="schedule-modal">
+    <span class="schedule-modal-close" id="closeScheduleModal">&times;</span>
+    <div style="display: flex; flex-direction: column; align-items: center; max-width: 90%; max-height: 90vh;">
+      <img class="schedule-modal-content" id="modalImg" src="" alt="Enlarged Image" style="margin: 0; max-height: 75vh;">
+      <h3 style="color: var(--white); font-family: 'Cinzel', serif; font-size: 2rem; margin: 10px 0 0 0; text-align: center; text-shadow: 0 0 15px rgba(212, 175, 55, 0.7); letter-spacing: 0.05em; font-weight: 500;">Festival Schedule</h3>
+    </div>
+  </div>
 </body>
 </html>

@@ -255,77 +255,205 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .ornament-sym{font-family:'Cinzel',serif;font-size:18px;color:var(--gold);opacity:.6}
 
 /* ═══ INVITATION SECTION ═══ */
-.invitation-section{background:var(--cream)}
-.invitation-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:72px;align-items:start;
+.invitation-section {
+  background-color: #FFF9F1;
+  background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.04) 0%, transparent 80%);
+  position: relative;
+  overflow: hidden;
 }
-.invitation-letter{
-  background-image: url('images/invitation_bg.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border-radius:24px;
-  box-shadow:var(--sh-lg);
-  border:1px solid var(--border);
-  overflow:hidden;
-  position:relative;
+.invitation-corner-mandala-left {
+  position: absolute;
+  left: -150px;
+  top: -150px;
+  width: 450px;
+  height: 450px;
+  color: #D4AF37;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 1;
 }
-.invitation-header{
+.invitation-corner-mandala-right {
+  position: absolute;
+  right: -150px;
+  top: -150px;
+  width: 450px;
+  height: 450px;
+  color: #D4AF37;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 1;
+}
+.invitation-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+
+.invitation-letter {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  position: relative;
+  padding: 0;
+  width: 100%;
+  max-width: 850px; /* Comfortable reading width */
+}
+.invitation-sticker {
+  position: absolute;
+  bottom: -35px;
+  right: -30px;
+  width: 170px;
+  height: auto;
+  z-index: 10;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .invitation-sticker {
+    width: 115px;
+    right: -10px;
+    bottom: -20px;
+  }
+}
+.invitation-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 35px;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.3);
+  text-align: center;
+  margin-bottom: 45px;
   background: transparent;
-  padding: 115px 32px 15px;
-  border-bottom: none;
-  border-radius: 0;
-  position:relative;
+  position: relative;
+  z-index: 2;
+}
+.invitation-deities-img {
+  width: 170px;
+  height: auto;
+  flex-shrink: 0;
+}
+.invitation-header-info {
+  width: 100%;
+}
+.invitation-header-title {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  font-weight: normal;
+  color: #8F1D2C;
+  line-height: 1.25;
+  margin: 0 0 8px 0;
   text-align: center;
 }
-.invitation-header-title{
-  font-family:'Cinzel',serif;font-size:19px;font-weight:700;
-  color:#ECC775;letter-spacing:2.5px;margin-bottom:6px;
-  text-transform:uppercase;
+.invitation-header-date {
+  font-family: 'Georgia', serif;
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  color: #1F2F5B;
+  font-weight: normal;
+  margin-top: 8px;
+  text-align: center;
 }
-.invitation-header-sub{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
-  font-size:14px;color:rgba(255,255,255,.85);
+.deities-date-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 80px;
 }
-.invitation-body{padding:55px 36px 48px 36px; position:relative; z-index: 2;}
-.invitation-body .ornament {
-  display: none;
+.deities-group {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 8px;
 }
-.invitation-greeting{
-  font-family:'Cinzel',serif;font-size:13.5px;font-weight:700;
-  color:#7A1215;margin-bottom:18px;letter-spacing:1px;
-  text-transform:uppercase;
-  text-align:center;
+.deity-sticker-small {
+  width: 58px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
 }
-.invitation-text{
-  font-size:14.5px;color:var(--ink-m);line-height:1.9;margin-bottom:16px;
+@media (max-width: 768px) {
+  .deities-date-row {
+    flex-direction: column;
+    gap: 15px;
+    min-height: auto;
+  }
+  .deities-group {
+    position: static;
+    transform: none;
+    justify-content: center;
+  }
 }
-.invitation-text strong{color:#7A1215;font-weight:600}
-.invitation-sig{
-  margin-top:28px;padding-top:20px;
-  border-top:1px solid rgba(197, 168, 128, 0.2);
-  display:flex;
-  align-items:center;
-  gap:16px;
+.invitation-body { padding: 0; position: relative; z-index: 2; }
+.invitation-greeting {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #8F1D2C;
+  margin-bottom: 12px;
+  text-align: left;
 }
-.invitation-sig-name{
-  font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:#7A1215;
+.invitation-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  color: #333333;
+  line-height: 1.85;
+  margin-bottom: 22px;
+  text-align: left;
 }
-.invitation-sig-role{font-size:12px;color:var(--ink-s);margin-top:3px}
-.invitation-sig-org{
-  font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;
-  color:var(--gold);text-transform:uppercase;margin-top:4px;
+.invitation-text strong { color: #8F1D2C; font-weight: 700; }
+.invitation-sig {
+  margin-top: 45px;
+  padding-top: 25px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.invitation-sig-name {
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #8F1D2C;
+}
+.invitation-sig-role {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #555555;
+  margin-top: 2px;
+}
+.invitation-sig-org {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #D4AF37;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1px;
 }
 
 /* Programme card */
-.programme-card{
-  background-image: url('images/programme_bg.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border-radius:24px;
-  box-shadow:var(--sh-md);border:1px solid var(--border);
-  overflow:hidden;position:sticky;top:90px;
-  height: 580px;
+.programme-card {
+  background-color: #FFFDF9;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  border: 1.5px solid rgba(212, 175, 55, 0.25);
+  overflow: hidden;
+  width: 100%;
+  max-width: 850px; /* Comfortable width matching the letter above */
   display: flex;
   flex-direction: column;
 }
@@ -353,9 +481,8 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 .programme-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(255,255,255,.7)}
 .programme-body{
-  padding: 0 28px;
+  padding: 0 28px 30px;
   margin-top: 4px;
-  height: 390px;
   position:relative;
   display: flex;
   flex-direction: column;
@@ -423,6 +550,277 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 .route-item.start .route-dot{background:var(--maroon);width:10px;height:10px}
 .route-item.end .route-dot{background:var(--saffron);width:10px;height:10px}
 
+/* Interactive Festival Programme */
+.prog-widget-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+@media (max-width: 992px) {
+  .prog-widget-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.prog-timeline {
+  position: relative;
+  padding-left: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.prog-timeline::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: #E5C38C;
+}
+.prog-timeline-node {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+.prog-node-time {
+  width: 80px;
+  text-align: right;
+  color: #8F1D2C;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.prog-node-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFF9F1;
+  border: 2px solid #E5C38C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  flex-shrink: 0;
+  font-size: 1rem;
+  box-shadow: 0 0 10px rgba(229,195,140,0.25);
+  transition: all 0.3s;
+}
+.prog-node-card {
+  flex-grow: 1;
+  background: #ffffff;
+  border: 1.5px solid #F0E8D9;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.015);
+  position: relative;
+}
+.prog-node-card.active {
+  border-color: #D4AF37;
+  box-shadow: 0 10px 25px rgba(212,175,55,0.15);
+  background: #FFFDF9;
+}
+.prog-node-card:hover {
+  border-color: #D4AF37;
+  transform: translateY(-2px);
+}
+.prog-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+.prog-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #8F1D2C;
+  line-height: 1.3;
+}
+.prog-card-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: #666666;
+  line-height: 1.35;
+}
+.prog-card-location {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  color: #a27b3d;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.prog-arrow-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #F0E8D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #8F1D2C;
+  font-weight: bold;
+  background: #ffffff;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.prog-node-card.active .prog-arrow-btn {
+  background: #8F1D2C;
+  color: #ffffff;
+  border-color: #8F1D2C;
+}
+
+/* Event Detail Card styles */
+.prog-details-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1.5px solid #F0E8D9;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 100px;
+}
+.prog-details-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.prog-details-content {
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.prog-details-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #D4AF37;
+  letter-spacing: 1.5px;
+  background: #FFF9F1;
+  padding: 3px 10px;
+  border-radius: 50px;
+  margin-bottom: 8px;
+  border: 1.5px solid rgba(212,175,55,0.25);
+}
+.prog-details-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: #8F1D2C;
+  margin-bottom: 8px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.prog-details-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #555555;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  max-width: 440px;
+}
+.prog-status-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  background: #FFF9F1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px dashed rgba(212,175,55,0.3);
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+.prog-status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.prog-status-icon {
+  font-size: 1.1rem;
+  color: #D4AF37;
+}
+.prog-status-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1F2F5B;
+  margin-top: 4px;
+  font-family: 'DM Sans', sans-serif;
+}
+.prog-status-sub {
+  font-size: 0.65rem;
+  color: #777;
+  font-family: 'DM Sans', sans-serif;
+}
+.prog-details-btn {
+  width: 100%;
+  padding: 10px;
+  background: #8F1D2C;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.prog-details-btn:hover {
+  background: #1F2F5B;
+  box-shadow: 0 5px 15px rgba(31,47,91,0.25);
+}
+
+/* Sidebar Slideshow styles */
+.sidebar-slideshow {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border-m);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  width: 100%;
+}
+.sidebar-slide-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 1s ease-in-out;
+}
+.sidebar-slide-img:not(.active) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ═══ 80G / TAX SECTION ═══ */
 .tax-section{
   background:linear-gradient(135deg,var(--maroon-d) 0%,#3A0A0A 50%,var(--maroon-d) 100%);
@@ -456,80 +854,196 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 }
 .tax-desc{font-size:14.5px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:8px}
 
-/* ═══ DONATION METHODS ═══ */
-.donation-section{background:var(--cream-2)}
-.donation-methods-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
-  margin-top:48px;
+/* ═══ TABBED DONATION DASHBOARD ═══ */
+.donate-dashboard-container {
+  max-width: 950px;
+  margin: 40px auto;
+  background: #ffffff;
+  border: 1.5px solid #F0E8D9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(143,29,44,0.03);
 }
-.donation-method-card{
-  background:#fff;border-radius:20px;
-  border:1px solid var(--border);
-  box-shadow:var(--sh-sm);
-  overflow:hidden;transition:all .35s var(--ease);
+
+.dashboard-ribbon {
+  background: #FFFDF9;
+  border-bottom: 1.2px solid #F0E8D9;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #a27b3d;
+  text-align: center;
 }
-.donation-method-card:hover{
-  transform:translateY(-5px);
-  box-shadow:var(--sh-md);border-color:var(--border-m);
+
+.dashboard-content-split {
+  display: flex;
+  min-height: 380px;
 }
-.method-header{
-  padding:20px 24px 0;
-  display:flex;align-items:center;gap:12px;
+@media (max-width: 768px) {
+  .dashboard-content-split {
+    flex-direction: column;
+  }
 }
-.method-icon{
-  width:48px;height:48px;border-radius:12px;
-  background:linear-gradient(135deg,var(--gold-pale),#FFF0C8);
-  border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;font-size:22px;
-  flex-shrink:0;
+
+.dashboard-tabs {
+  width: 260px;
+  background: #FAF8F5;
+  border-right: 1.2px solid #F0E8D9;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
 }
-.method-title{font-family:'Cinzel',serif;font-size:14px;font-weight:700;color:var(--maroon)}
-.method-sub{font-size:12px;color:var(--ink-s);margin-top:2px}
-.method-body{padding:20px 24px 24px}
-.method-row{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:9px 0;
-  border-bottom:1px solid var(--border);font-size:13px;
+@media (max-width: 768px) {
+  .dashboard-tabs {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1.2px solid #F0E8D9;
+    flex-direction: row;
+    overflow-x: auto;
+  }
 }
-.method-row:last-child{border-bottom:none}
-.method-row-label{color:var(--ink-s);font-weight:500}
-.method-row-value{
-  font-family:'Cinzel',serif;font-size:12px;font-weight:700;
-  color:var(--maroon);letter-spacing:.5px;
-  display:flex;align-items:center;gap:6px;
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 18px 20px;
+  text-align: left;
+  font-family: 'Cinzel', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #555555;
+  cursor: pointer;
+  transition: all 0.25s;
+  border-bottom: 1px solid rgba(240, 232, 217, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.copy-btn{
-  width:24px;height:24px;border-radius:6px;
-  background:var(--gold-pale);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;cursor:pointer;transition:all .2s;color:var(--gold);
+@media (max-width: 768px) {
+  .tab-btn {
+    padding: 14px 18px;
+    white-space: nowrap;
+    border-bottom: none;
+    border-right: 1px solid rgba(240, 232, 217, 0.4);
+    flex-grow: 1;
+    justify-content: center;
+  }
 }
-.copy-btn:hover{background:var(--gold);color:#fff}
-.method-qr{
-  display:flex;justify-content:center;padding:8px 0;
+.tab-btn:hover {
+  background: rgba(143,29,44,0.02);
+  color: #8F1D2C;
 }
-.qr-placeholder{
-  width:120px;height:120px;
-  border-radius:12px;
-  background:linear-gradient(135deg,var(--maroon-d),#2A0808);
-  border:2px solid var(--border-m);
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  gap:6px;
+.tab-btn.active {
+  background: #ffffff;
+  color: #8F1D2C;
+  border-left: 4px solid #8F1D2C;
 }
-.qr-grid{
-  display:grid;grid-template-columns:repeat(7,8px);
-  grid-template-rows:repeat(7,8px);gap:1px;
+@media (max-width: 768px) {
+  .tab-btn.active {
+    border-left: none;
+    border-bottom: 3px solid #8F1D2C;
+  }
 }
-.qr-cell{border-radius:1px}
-.qr-dark{background:rgba(255,255,255,.85)}
-.qr-light{background:transparent}
-.qr-label{font-family:'Cinzel',serif;font-size:9px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,.5);text-transform:uppercase}
-.paytm-link{
-  display:block;text-align:center;padding:12px 0;
-  font-family:'Cinzel',serif;font-size:11px;font-weight:700;
-  color:var(--maroon);letter-spacing:1px;
-  word-break:break-all;line-height:1.4;
+
+.dashboard-details-panel {
+  flex-grow: 1;
+  padding: 2.2rem;
+  background: #ffffff;
+}
+@media (max-width: 576px) {
+  .dashboard-details-panel {
+    padding: 1.5rem;
+  }
+}
+
+.details-view {
+  display: none;
+  animation: tabFadeIn 0.35s ease forwards;
+}
+.details-view.active {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.details-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #8F1D2C;
+  margin-bottom: 1.2rem;
+  border-bottom: 1.5px solid #F3B01B;
+  padding-bottom: 6px;
+  text-align: left;
+}
+
+.details-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1.2px solid rgba(240, 232, 217, 0.5);
+}
+.details-row:last-child {
+  border-bottom: none;
+}
+.details-row-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #666666;
+  text-align: left;
+  flex-grow: 1;
+}
+.details-row-value {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #333333;
+  margin-right: 12px;
+}
+
+.btn-copy-mini {
+  background: #FFF9F1;
+  border: 1px solid #E5C38C;
+  color: #a27b3d;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-copy-mini:hover {
+  background: #8F1D2C;
+  color: #ffffff;
+  border-color: #8F1D2C;
+}
+
+.dashboard-footer-note {
+  max-width: 950px;
+  margin: 1.5rem auto 0 auto;
+  text-align: center;
+  background: #FFF9F1;
+  padding: 1.2rem 1.8rem;
+  border-radius: 12px;
+  border: 1.5px dashed #E5C38C;
+}
+.dashboard-footer-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  color: #555555;
+  line-height: 1.6;
+  margin: 0;
 }
 
 /* HDFC Button */
@@ -872,6 +1386,44 @@ footer{
 .node-end .node-pill:hover {
   box-shadow: 0 8px 25px rgba(27, 94, 32, 0.45);
 }
+.route-node.active .node-pill {
+  transform: translateY(-8px) scale(1.08);
+  box-shadow: 0 10px 30px rgba(230, 81, 0, 0.6), 0 0 20px rgba(243, 176, 27, 0.8);
+  border-color: #FFFFFF;
+}
+.route-node.active.node-start .node-pill {
+  box-shadow: 0 10px 30px rgba(183, 28, 28, 0.6), 0 0 20px rgba(243, 176, 27, 0.8);
+}
+.route-node.active.node-end .node-pill {
+  box-shadow: 0 10px 30px rgba(27, 94, 32, 0.6), 0 0 20px rgba(243, 176, 27, 0.8);
+}
+.route-walker-sticker {
+  position: absolute;
+  width: 160px;
+  height: auto;
+  z-index: 10;
+  transition: left 3.4s linear, top 3.4s linear, opacity 0.5s ease;
+  pointer-events: none;
+  display: none;
+  opacity: 0;
+  animation: chariotWobble 0.65s infinite ease-in-out;
+}
+.route-walker-sticker img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.18));
+  transition: transform 0.5s ease-in-out;
+  transform-origin: center;
+}
+.route-walker-sticker.flipped img {
+  transform: scaleX(-1);
+}
+@keyframes chariotWobble {
+  0% { transform: translateY(0) rotate(-0.5deg); }
+  50% { transform: translateY(-1.5px) rotate(0.5deg); }
+  100% { transform: translateY(0) rotate(-0.5deg); }
+}
 .route-arrow {
   flex: 1 1 auto;
   display: flex;
@@ -1087,6 +1639,117 @@ footer{
 .btn-table-donate:hover {
   background: #d49012;
 }
+/* Mockup Accurate Table styling */
+.mockup-table-wrap {
+  border-radius: 16px;
+  overflow-x: auto;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border: 1.5px solid #EAE4D9;
+  -webkit-overflow-scrolling: touch;
+}
+.donation-grid-container {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+@media (max-width: 992px) {
+  .donation-grid-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+.mockup-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* Ensures table headers don't compress on small mobile */
+}
+.mockup-table th {
+  background-color: #8b0c16;
+  color: #ffffff;
+  font-family: 'Outfit', 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 18px 24px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+.mockup-table th:nth-child(2) {
+  text-align: center;
+  width: 220px;
+}
+.mockup-table th:nth-child(3) {
+  text-align: center;
+  width: 160px;
+  border-right: none;
+}
+.mockup-table td {
+  padding: 22px 24px;
+  border-bottom: 1px solid #f2ede4;
+  border-right: 1px solid #f2ede4;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  color: #2c3a4e;
+  vertical-align: middle;
+  transition: background-color 0.2s;
+}
+.mockup-table td:last-child {
+  border-right: none;
+}
+.mockup-table tr:last-child td {
+  border-bottom: none;
+}
+.mockup-table tr:hover td {
+  background-color: #faf9f6;
+}
+.mockup-table tr.active td {
+  background-color: #fdf8eb;
+}
+.mockup-table td.seva-name-col {
+  font-weight: 500;
+  color: #2c3a4e;
+  text-align: center;
+}
+.mockup-table td.suggested-amt-col {
+  text-align: center;
+  font-weight: 700;
+  color: #2c3a4e;
+  font-size: 1.12rem;
+}
+.mockup-table td.btn-col-action {
+  text-align: center;
+  padding: 12px 20px;
+}
+
+/* Premium Gold Button matching mockup */
+.mockup-donate-btn {
+  background-color: #e59824;
+  color: #ffffff;
+  font-family: 'Outfit', 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.mockup-donate-btn:hover {
+  background-color: #cd8217;
+}
+.mockup-donate-btn:active {
+  transform: scale(0.97);
+}
 </style>
 </head>
 <body>
@@ -1294,254 +1957,392 @@ footer{
   </div>
 </div>
 
-<!-- ═══ DONATION FORM ═══ -->
-<section class="donate-form-section section-pad" id="donate-form">
-  <div class="container">
-    <div class="donate-form-grid">
-
-      <!-- Left: Why Donate -->
-      <div class="donate-why">
-        <p class="eyebrow reveal">Offer Annadaan Seva</p>
-        <h2 class="section-title reveal">Sponsor Prasadam<br>on Ratha Yatra Day</h2>
-
-        <div class="quote-box reveal">
-          "Anyone who takes darshan of the Lords' Ratha Yatra and stands up to welcome the Lord is instantly freed from all sins and at the end of life returns Back to Godhead."
-          <br><small style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:8px;display:block">— Brahmananda Purana</small>
-        </div>
-
-        <p class="section-body reveal" style="margin-bottom:24px">
-          On this supremely auspicious day, sponsor wholesome prasadam meals for devotees and the public joining the Ratha Yatra. Food offered to Lord Jagannath and then distributed is the most powerful spiritual act.
-        </p>
-      </div>
-
-      <!-- Right: Seva Table -->
-      <div class="reveal-r">
-        <div class="seva-table-container">
-          <table class="seva-table">
-            <tbody>
-              <tr class="seva-row active" onclick="selectSevaRow('Donate 50 meals', '₹1,500', this)">
-                <td>Donate 50 meals</td>
-                <td class="seva-amount">₹1,500</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Donate 100 meals', '₹3,00,0', this)">
-                <td>Donate 100 meals</td>
-                <td class="seva-amount">₹3,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Donate 200 meals', '₹6,00,0', this)">
-                <td>Donate 200 meals</td>
-                <td class="seva-amount">₹6,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Donate 500 meals', '₹15,000', this)">
-                <td>Donate 500 meals</td>
-                <td class="seva-amount">₹15,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Donate 1000 meals', '₹30,000', this)">
-                <td>Donate 1000 meals</td>
-                <td class="seva-amount">₹30,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Special Cake Offering', '₹5,000', this)">
-                <td>Special Cake Offering</td>
-                <td class="seva-amount">₹5,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Vastra Seva for Srila Prabhupada', '₹15,001', this)">
-                <td>Vastra Seva for Srila Prabhupada</td>
-                <td class="seva-amount">₹15,001</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Jal Seva (Pandal and enroute)', '₹20,000', this)">
-                <td>Jal Seva (Pandal and enroute)</td>
-                <td class="seva-amount">₹20,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Rajbhog Seva', '₹21,000', this)">
-                <td>Sri Jagannath Rajbhog Seva</td>
-                <td class="seva-amount">₹21,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Vaishnava Bhojan Seva', '₹21,001', this)">
-                <td>Vaishnava Bhojan Seva</td>
-                <td class="seva-amount">₹21,001</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Pushpa Alankara Seva', '₹25,000', this)">
-                <td>Pushpa Alankara Seva</td>
-                <td class="seva-amount">₹25,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Rangoli enroute', '₹41,000', this)">
-                <td>Rangoli enroute</td>
-                <td class="seva-amount">₹41,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Snana Yatra - Maha Abhishekam', '₹51,000', this)">
-                <td>Snana Yatra - Maha Abhishekam</td>
-                <td class="seva-amount">₹51,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Flower Decoration of the Ratha', '₹51,001', this)">
-                <td>Flower Decoration of the Ratha</td>
-                <td class="seva-amount">₹51,001</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Sri Sri Jagannath Baladeva Subhadra Shringar Seva', '₹51,011', this)">
-                <td>Sri Sri Jagannath Baladeva Subhadra Shringar Seva</td>
-                <td class="seva-amount">₹51,011</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Sadhu Vastra Seva', '₹51,021', this)">
-                <td>Sadhu Vastra Seva</td>
-                <td class="seva-amount">₹51,021</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Silver Bowl for Chhappan Bhoga (250 gms)', '₹75,000', this)">
-                <td>Silver Bowl for Chhappan Bhoga (250 gms)</td>
-                <td class="seva-amount">₹75,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Chhappan Bhoga Seva', '₹1,00,000', this)">
-                <td>Sri Jagannath Chhappan Bhoga Seva</td>
-                <td class="seva-amount">₹1,00,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Flower Decoration in the Temple', '₹1,00,001', this)">
-                <td>Flower Decoration in the Temple</td>
-                <td class="seva-amount">₹1,00,001</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Mahaprasad enroute distribution (10,000 packets)', '₹1,00,011', this)">
-                <td>Sri Jagannath Mahaprasad enroute distribution (10,000 packets)</td>
-                <td class="seva-amount">₹1,00,011</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Shastra Daan (One small book for 5000 visitors)', '₹1,50,000', this)">
-                <td>Shastra Daan (One small book for 5000 visitors)</td>
-                <td class="seva-amount">₹1,50,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Annadaan Seva', '₹3,00,000', this)">
-                <td>Annadaan Seva</td>
-                <td class="seva-amount">₹3,00,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Mandir at Pandal', '₹4,00,000', this)">
-                <td>Sri Jagannath Mandir at Pandal</td>
-                <td class="seva-amount">₹4,00,000</td>
-                <td class="seva-action"><button class="btn-table-donate">🙏 DONATE</button></td>
-              </tr>
-              <tr class="seva-row" onclick="selectSevaRow('Donate any amount', 'Custom', this)">
-                <td>Donate any amount</td>
-                <td class="seva-amount" style="padding: 6px 10px;">
-                  <input type="text" id="customTableAmt" placeholder="₹ Amount" style="width: 100%; max-width: 120px; padding: 6px 10px; border: 1px solid #ccc; text-align: center; font-size: 13px; font-family: Arial, sans-serif; outline: none; border-radius: 3px;" onkeyup="event.stopPropagation();" onclick="event.stopPropagation();">
-                </td>
-                <td class="seva-action"><button class="btn-table-donate" onclick="event.stopPropagation(); selectSevaRow('Donate any amount', 'Custom', this.closest('tr'));">🙏 DONATE</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="sacred-divider" style="margin: 3.5rem auto 0; max-width: 250px;"><span>🪔</span></div>
+<!-- ═══ RATHA YATRA BREADCRUMB, TITLE & BANNER ═══ -->
+<div class="container" style="margin-top: 4rem; margin-bottom: 2rem;">
+  <!-- Breadcrumbs -->
+  <div class="breadcrumb" style="font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--ink-s); margin-bottom: 2rem; display: flex; gap: 6px; align-items: center; justify-content: flex-start;">
+    <a href="index.html" style="color: var(--ink-s); text-decoration: none; transition: color 0.2s;">Home</a> <span>&nbsp;›&nbsp;</span> 
+    <a href="donate-categories.html" style="color: var(--ink-s); text-decoration: none; transition: color 0.2s;">Donate</a> <span>&nbsp;›&nbsp;</span> 
+    <span style="color: #8B1A1A; font-weight: 500;">Jagannath Ratha Yatra</span>
   </div>
-</section>
 
-<!-- ═══ INVITATION + PROGRAMME ═══ -->
-<section class="invitation-section section-pad" id="programme" style="border-top: 4px solid var(--gold-glow);">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:52px">
-      <p class="eyebrow reveal" style="justify-content:center">Divine Invitation</p>
-      <h2 class="section-title reveal">Sri Sri Jagannath Baladeva<br>Subhadra Ratha Yatra 2026</h2>
-      <p class="section-body reveal" style="margin:0 auto;text-align:center">
-        By the mercy of Lord Jagannath and Srila Prabhupada, ISKCON Bhiwandi is organizing a grand Sri Jagannath Ratha Yatra. We warmly invite you and your family to join this auspicious festival.
-      </p>
+  <!-- Styled Title -->
+  <div style="text-align: center; margin-bottom: 2.5rem; line-height: 1.4;">
+    <h2 style="margin: 0 auto; max-width: 950px; font-weight: normal; border: none;">
+      <span style="font-family: Georgia, serif; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: #333333; display: block; margin-bottom: 8px; letter-spacing: 0.2px;">Take this wonderful opportunity of performing</span>
+      <span style="font-family: Georgia, serif; font-weight: 700; color: #A21C26; font-size: clamp(1.5rem, 4vw, 2.1rem); display: block; line-height: 1.2; letter-spacing: -0.5px;">devotional service on Jagannath Ratha Yatra festival.</span>
+    </h2>
+  </div>
+
+  <!-- Banner Slider -->
+  <div class="banner-slider-container" style="border-radius: 16px; overflow: hidden; box-shadow: var(--sh-md); border: 1px solid var(--border-m); position: relative; aspect-ratio: 3.125 / 1; width: 100%;">
+    <div class="banner-slides" style="display: flex; width: 200%; height: 100%; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);">
+      <div class="banner-slide" style="width: 50%; height: 100%;">
+        <img src="images/donate-categories/jagannath-ratha-yatra.png" alt="Jagannath Ratha Yatra Annadaan Banner" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div class="banner-slide" style="width: 50%; height: 100%;">
+        <img src="images/ratha_yatra_banner_2026.png" alt="Jagannath Ratha Yatra Banner" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+    <!-- Navigation Dots -->
+    <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10;">
+      <span class="slide-dot" onclick="setBannerSlide(0)" style="width: 10px; height: 10px; border-radius: 50%; background-color: #ffffff; cursor: pointer; opacity: 1; transition: opacity 0.3s, transform 0.3s; border: 1px solid rgba(0,0,0,0.2);"></span>
+      <span class="slide-dot" onclick="setBannerSlide(1)" style="width: 10px; height: 10px; border-radius: 50%; background-color: #ffffff; cursor: pointer; opacity: 0.5; transition: opacity 0.3s, transform 0.3s; border: 1px solid rgba(0,0,0,0.2);"></span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      let currentSlide = 0;
+      const slidesContainer = document.querySelector('.banner-slides');
+      const dots = document.querySelectorAll('.slide-dot');
+      const totalSlides = 2;
+      let slideInterval;
+
+      function showSlide(index) {
+        currentSlide = index;
+        slidesContainer.style.transform = `translateX(-${currentSlide * 50}%)`;
+        dots.forEach((dot, idx) => {
+          if (idx === currentSlide) {
+            dot.style.opacity = '1';
+            dot.style.transform = 'scale(1.2)';
+          } else {
+            dot.style.opacity = '0.5';
+            dot.style.transform = 'scale(1)';
+          }
+        });
+      }
+
+      function nextSlide() {
+        showSlide((currentSlide + 1) % totalSlides);
+      }
+
+      function startAutoplay() {
+        slideInterval = setInterval(nextSlide, 6000);
+      }
+
+      function resetAutoplay() {
+        clearInterval(slideInterval);
+        startAutoplay();
+      }
+
+      window.setBannerSlide = function(index) {
+        showSlide(index);
+        resetAutoplay();
+      };
+
+      startAutoplay();
+      showSlide(0);
+    })();
+  </script>
+</div>
+
+<!-- ═══ DONATION FORM ═══ -->
+<section class="donate-form-section section-pad" id="donate-form" style="background-color: var(--cream); padding: 4rem 0 3rem;">
+  <div class="container" style="max-width: 1400px; width: 95%;">
+    
+    <!-- Section Header -->
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <div style="width: 100%; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5) 10%, rgba(212, 175, 55, 0.5) 90%, transparent); margin-bottom: 2.5rem;"></div>
+      
+      <h3 style="margin: 0 auto; line-height: 1.35; text-transform: uppercase; letter-spacing: 1px;">
+        <span style="font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: #1E2A38; display: block; margin-bottom: 6px;">You Can Support</span>
+        <span style="font-family: 'Cinzel', serif; font-weight: 700; color: #8B0D18; font-size: clamp(1.6rem, 4vw, 2.2rem); display: block;">The Following Events</span>
+      </h3>
+      <div class="sacred-divider" style="margin: 0.8rem auto 0; max-width: 180px;"><span>🌸</span></div>
     </div>
 
-    <div class="invitation-grid">
-      <!-- Letter -->
-      <div class="invitation-letter reveal-l">
-        <div class="invitation-header">
-          <div class="invitation-header-title">Official Invitation</div>
-          <div class="invitation-header-sub">From the Bhiwandi Temple Council</div>
+    <!-- Main Grid Layout -->
+    <div class="donation-grid-container" style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3.5rem; align-items: start;">
+      
+      <!-- Left Column: Table Container -->
+      <div class="mockup-table-wrap">
+        <table class="mockup-table">
+          <thead>
+            <tr>
+              <th>EVENT / SEVA</th>
+              <th>SUGGESTED DONATION</th>
+              <th>DONATE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="seva-row active" onclick="selectSevaRow('Donate 50 meals', '₹1,500', this)">
+              <td class="seva-name-col">Donate 50 meals</td>
+              <td class="suggested-amt-col">₹1,500</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Donate 100 meals', '₹3,000', this)">
+              <td class="seva-name-col">Donate 100 meals</td>
+              <td class="suggested-amt-col">₹3,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Donate 200 meals', '₹6,000', this)">
+              <td class="seva-name-col">Donate 200 meals</td>
+              <td class="suggested-amt-col">₹6,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Donate 500 meals', '₹15,000', this)">
+              <td class="seva-name-col">Donate 500 meals</td>
+              <td class="suggested-amt-col">₹15,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Donate 1000 meals', '₹30,000', this)">
+              <td class="seva-name-col">Donate 1000 meals</td>
+              <td class="suggested-amt-col">₹30,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Special Cake Offering', '₹5,000', this)">
+              <td class="seva-name-col">Special Cake Offering</td>
+              <td class="suggested-amt-col">₹5,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Vastra Seva for Srila Prabhupada', '₹15,001', this)">
+              <td class="seva-name-col">Vastra Seva for Srila Prabhupada</td>
+              <td class="suggested-amt-col">₹15,001</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Jal Seva (Pandal and enroute)', '₹20,000', this)">
+              <td class="seva-name-col">Jal Seva (Pandal and enroute)</td>
+              <td class="suggested-amt-col">₹20,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Rajbhog Seva', '₹21,000', this)">
+              <td class="seva-name-col">Sri Jagannath Rajbhog Seva</td>
+              <td class="suggested-amt-col">₹21,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Vaishnava Bhojan Seva', '₹21,001', this)">
+              <td class="seva-name-col">Vaishnava Bhojan Seva</td>
+              <td class="suggested-amt-col">₹21,001</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Pushpa Alankara Seva', '₹25,000', this)">
+              <td class="seva-name-col">Pushpa Alankara Seva</td>
+              <td class="suggested-amt-col">₹25,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Rangoli enroute', '₹41,000', this)">
+              <td class="seva-name-col">Rangoli enroute</td>
+              <td class="suggested-amt-col">₹41,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Snana Yatra - Maha Abhishekam', '₹51,000', this)">
+              <td class="seva-name-col">Snana Yatra - Maha Abhishekam</td>
+              <td class="suggested-amt-col">₹51,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Flower Decoration of the Ratha', '₹51,001', this)">
+              <td class="seva-name-col">Flower Decoration of the Ratha</td>
+              <td class="suggested-amt-col">₹51,001</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Sri Sri Jagannath Baladeva Subhadra Shringar Seva', '₹51,011', this)">
+              <td class="seva-name-col">Sri Sri Jagannath Baladeva Subhadra Shringar Seva</td>
+              <td class="suggested-amt-col">₹51,011</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Sadhu Vastra Seva', '₹51,021', this)">
+              <td class="seva-name-col">Sadhu Vastra Seva</td>
+              <td class="suggested-amt-col">₹51,021</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Silver Bowl for Chhappan Bhoga (250 gms)', '₹75,000', this)">
+              <td class="seva-name-col">Silver Bowl for Chhappan Bhoga (250 gms)</td>
+              <td class="suggested-amt-col">₹75,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Chhappan Bhoga Seva', '₹1,00,000', this)">
+              <td class="seva-name-col">Sri Jagannath Chhappan Bhoga Seva</td>
+              <td class="suggested-amt-col">₹1,00,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Flower Decoration in the Temple', '₹1,00,001', this)">
+              <td class="seva-name-col">Flower Decoration in the Temple</td>
+              <td class="suggested-amt-col">₹1,00,001</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Mahaprasad enroute distribution (10,000 packets)', '₹1,00,011', this)">
+              <td class="seva-name-col">Sri Jagannath Mahaprasad enroute (10,000 packets)</td>
+              <td class="suggested-amt-col">₹1,00,011</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Shastra Daan (One small book for 5000 visitors)', '₹1,50,000', this)">
+              <td class="seva-name-col">Shastra Daan (One small book for 5000 visitors)</td>
+              <td class="suggested-amt-col">₹1,50,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Annadaan Seva', '₹3,00,000', this)">
+              <td class="seva-name-col">Annadaan Seva</td>
+              <td class="suggested-amt-col">₹3,00,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Sri Jagannath Mandir at Pandal', '₹4,00,000', this)">
+              <td class="seva-name-col">Sri Jagannath Mandir at Pandal</td>
+              <td class="suggested-amt-col">₹4,00,000</td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+            <tr class="seva-row" onclick="selectSevaRow('Donate any amount', 'Custom', this)">
+              <td class="seva-name-col">Donate any amount</td>
+              <td class="suggested-amt-col" style="padding: 6px 10px;">
+                <input type="text" id="customTableAmt" placeholder="₹ Amount" style="width: 100%; max-width: 120px; padding: 6px 10px; border: 1px solid #ccc; text-align: center; font-size: 13px; font-family: Arial, sans-serif; outline: none; border-radius: 3px;" onkeyup="event.stopPropagation();" onclick="event.stopPropagation();">
+              </td>
+              <td class="btn-col-action">
+                <button class="mockup-donate-btn" onclick="event.stopPropagation(); selectSevaRow('Donate any amount', 'Custom', this.closest('tr'));">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: middle;"><path d="M12,2C11.5,4,9.5,7,8,8.5C6.5,7,4.5,4,4,2C4,4,5.5,8,7.5,9.5C6,9.8,3,9.5,1,9C3,10,6.5,11,8.5,10.5C7.5,12,5.5,15,5,17C5.5,15,7.5,13,8.5,11.5C8.8,13.5,9.5,17,10,19C10.5,17,11.2,13.5,11.5,11.5C12.5,13,14.5,15,15,17C14.5,15,12.5,12,11.5,10.5C13.5,11,17,10,19,9C17,9.5,14,9.8,12.5,9.5C14.5,8,16,4,16,2C15.5,4,13.5,7,12,8.5C12,6.5,12,4,12,2"/></svg>
+                  DONATE
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right Column: Stacked Images (Floating Sticky Sidebar) -->
+      <div style="display: flex; flex-direction: column; gap: 2rem; position: -webkit-sticky; position: sticky; top: 100px;">
+        <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-m); box-shadow: 0 4px 15px rgba(0,0,0,0.06); position: relative;">
+          <img src="images/Jagannath Rath Yatra 2025/j15.JPG" alt="Devotional Flower Shower" style="width: 100%; height: auto; display: block;">
+          <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(139, 13, 24, 0.85); color: #FFFDF9; text-align: center; padding: 6px 0; font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;">
+            Jay Jagannath
+          </div>
         </div>
-        <div class="invitation-body">
-          <div class="invitation-greeting">Hare Krishna! Dear Devotees & Well-wishers,</div>
-          <p class="invitation-text">
-            Please accept the blessings of Their Lordships <strong>Sri Sri Jagannath, Baladeva, Subhadra</strong> and Srila Prabhupada.
-          </p>
-          <p class="invitation-text">
-            By the mercy of Lord Jagannath and Srila Prabhupada, we are organizing a grand <strong>Sri Jagannath Ratha Yatra</strong> on Friday, 24th July 2026.
-          </p>
-          <p class="invitation-text">
-            The festival will commence at <strong>12:00 PM</strong> with the inauguration of the Ratha Yatra. At 1:00 PM, Sri Sri Jagannath, Baladeva and Subhadra Maharani will come on the Ratha and the grand procession will begin at 1:30 PM.
-          </p>
-          <p class="invitation-text">
-            The Ratha Yatra procession will start from Ayodhya Temple and pass through Padma Nagar, Dharmakar Naka, DNN College, Chandan Baug, Peace Park and Tana Gaon — before culminating at Hanumanvar Gate.
-          </p>
-          <p class="invitation-text">
-            A special <strong>56-Bhoga Darshan, Aarti, Kirtan, Drama and Mahaprasadam Festival</strong> will be held from 5:00 PM to 9:00 PM.
-          </p>
-          <p class="invitation-text">
-            As stated in the Brahmanada Purana, anyone who takes darshan of the Lords' Ratha Yatra and stands up to welcome the Lord is instantly freed from all sins and at the end of life returns "Back to Godhead."
-          </p>
-
-          <div class="ornament">
-            <div class="ornament-line"></div>
-            <div class="ornament-sym">✦</div>
-            <div class="ornament-line"></div>
-          </div>
-
-          <div class="invitation-sig">
-            <div class="invitation-sig-name">Sitaram Das</div>
-            <div class="invitation-sig-role">Bhiwandi Temple Council</div>
-            <div class="invitation-sig-org">ISKCON Bhiwandi</div>
-          </div>
+        <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-m); box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+          <img src="images/Jagannath Rath Yatra 2025/j8.JPG" alt="Lord Jagannath Procession" style="width: 100%; height: auto; display: block;">
+        </div>
+        <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-m); box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+          <img src="images/Jagannath Rath Yatra 2025/j10.JPG" alt="Their Lordships on the Altar" style="width: 100%; height: auto; display: block;">
+        </div>
+        <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-m); box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
+          <img src="images/Jagannath Rath Yatra 2025/j9.JPG" alt="Close-up Deity Darshan" style="width: 100%; height: auto; display: block;">
+        </div>
+        <!-- Sidebar Slideshow (5th Slot) -->
+        <div class="sidebar-slideshow">
+          <img class="sidebar-slide-img active" src="images/Jagannath Rath Yatra 2025/j19.JPG" alt="Devotees Pulling Chariot">
+          <img class="sidebar-slide-img" src="images/Jagannath Rath Yatra 2025/j5.JPG" alt="Devotees Pulling Chariot">
+          <img class="sidebar-slide-img" src="images/Jagannath Rath Yatra 2025/j20.JPG" alt="Devotees Pulling Chariot">
+          <img class="sidebar-slide-img" src="images/Jagannath Rath Yatra 2025/j23.JPG" alt="Devotees Pulling Chariot">
         </div>
       </div>
 
-      <!-- Programme -->
-      <div class="reveal-r">
-        <div class="programme-card">
-          <div class="programme-header">
-            <div class="programme-title">📋 Festival Programme</div>
-            <div class="programme-sub">Friday, 24th July 2026</div>
-          </div>
-          <div class="programme-body">
-            <div class="programme-item">
-              <div class="prog-time">12:00 PM</div>
-              <div class="prog-event">🛕 Inauguration of Ratha Yatra</div>
-            </div>
-            <div class="programme-item">
-              <div class="prog-time">1:00 PM</div>
-              <div class="prog-event">🌸 Sri Sri Jagannath, Baladeva & Subhadra Maharani on the Ratha</div>
-            </div>
-            <div class="programme-item">
-              <div class="prog-time">1:30 PM</div>
-              <div class="prog-event">🎶 Grand Ratha Yatra Procession Begins</div>
-            </div>
-            <div class="programme-item">
-              <div class="prog-time">5:00 PM</div>
-              <div class="prog-event">🪔 56-Bhoga Darshan, Aarti & Kirtan</div>
-            </div>
-            <div class="programme-item">
-              <div class="prog-time">5:00–9:00 PM</div>
-              <div class="prog-event">🎭 Kirtan, Drama & Mahaprasadam Festival</div>
-            </div>
-          </div>
-
-          
-
-          <div class="programme-divider" style="background:linear-gradient(135deg,rgba(139,26,26,.06),transparent)">
-            ⭐ 56-Bhoga, Aarti, Kirtan, Drama & Mahaprasadam<br>
-            <span style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:400;color:var(--ink-s);letter-spacing:0">Time: 5:00 PM – 9:00 PM · All Are Invited</span>
-          </div>
-        </div>
-      </div>
     </div>
+
+    <!-- Centered Bottom Ornament -->
+    <div class="sacred-divider" style="margin: 2rem auto 0; max-width: 250px;"><span>🪔</span></div>
+
   </div>
 </section>
 
@@ -1553,7 +2354,7 @@ footer{
         <div class="tax-badge-icon">📜</div>
         <div class="tax-badge-text">
           <div class="tax-badge-label">Tax Exemption Reference</div>
-          <div class="tax-badge-ref">AAAT11001PF22019</div>
+          <div class="tax-badge-ref">AAATI0017PF20219</div>
         </div>
       </div>
       <h2 class="tax-title reveal">
@@ -1567,162 +2368,582 @@ footer{
         <div class="ornament-sym">✦</div>
         <div class="ornament-line" style="background:linear-gradient(90deg,rgba(200,134,10,.35),transparent)"></div>
       </div>
-      <a href="#donate-form" class="btn btn-gold reveal">🙏 Donate with 80G Benefits</a>
+      <a href="#direct-donation" class="btn btn-gold reveal">🙏 Donate with 80G Benefits</a>
     </div>
   </div>
 </section>
 
-
-
-<!-- ═══ DONATION METHODS ═══ -->
-<section class="donation-section section-pad">
+<!-- ═══ DIRECT DONATION SYSTEM (TABBED) ═══ -->
+<section class="donation-section section-pad" id="direct-donation" style="background: #FFFDF9; border-top: 5px solid #F3B01B; padding-top: 3.5rem; padding-bottom: 3.5rem;">
   <div class="container">
-    <div style="text-align:center;margin-bottom:8px">
-      <p class="eyebrow reveal" style="justify-content:center">Choose Your Method</p>
-      <h2 class="section-title reveal">Donate Through Any<br>Convenient Channel</h2>
-      <p class="section-body reveal" style="text-align:center;margin:0 auto">
-        All payment methods are secure and convenient. WhatsApp your payment screenshot to +91 98762 63178 or email Support@iskconbhiwandi.org with your complete address and PAN details for your 80G receipt.
-      </p>
-    </div>
-
-    <div class="donation-methods-grid">
-
-      <!-- NEFT / RTGS -->
-      <div class="donation-method-card reveal d1">
-        <div class="method-header">
-          <div class="method-icon">🏦</div>
-          <div>
-            <div class="method-title">Donation via Bank</div>
-            <div class="method-sub">NEFT / RTGS / Net Banking</div>
-          </div>
-        </div>
-        <div class="method-body">
-          <div class="method-row">
-            <span class="method-row-label">Bank Name</span>
-            <span class="method-row-value">ICICI Bank <button class="copy-btn" onclick="copyText('ICICI Bank')">⎘</button></span>
-          </div>
-          <div class="method-row">
-            <span class="method-row-label">Account Name</span>
-            <span class="method-row-value">ISKCON <button class="copy-btn" onclick="copyText('ISKCON')">⎘</button></span>
-          </div>
-          <div class="method-row">
-            <span class="method-row-label">Account Number</span>
-            <span class="method-row-value" style="font-size:11px">XXXXXXXXXX <button class="copy-btn" onclick="copyText('XXXXXXXXXX')">⎘</button></span>
-          </div>
-          <div class="method-row">
-            <span class="method-row-label">IFSC Code</span>
-            <span class="method-row-value">ICIC0000XXX <button class="copy-btn" onclick="copyText('ICIC0000XXX')">⎘</button></span>
-          </div>
-          <div style="margin-top:14px;padding:12px;background:var(--gold-pale);border-radius:10px;border:1px solid var(--border);font-size:12px;color:var(--ink-s);line-height:1.6">
-            ⚠️ After transfer, please WhatsApp your screenshot to <strong style="color:var(--maroon)">+91 98762 63178</strong> with your full name & PAN for 80G receipt.
-          </div>
-        </div>
+    
+    <!-- Tabbed Dashboard container -->
+    <div class="donate-dashboard-container reveal">
+      
+      <!-- Top 80G Exemption Ribbon -->
+      <div class="dashboard-ribbon">
+        <span class="dashboard-ribbon-shield">🛡️</span>
+        <span><strong>Avail 80G Tax Benefits</strong> on all donations. Tax Exemption ref: <strong>AAATI0017PF20219</strong></span>
       </div>
 
-      <!-- Paytm / UPI -->
-      <div class="donation-method-card reveal d2">
-        <div class="method-header">
-          <div class="method-icon">📱</div>
-          <div>
-            <div class="method-title">Donate via Paytm / UPI</div>
-            <div class="method-sub">Instant · Any UPI app supported</div>
-          </div>
+      <!-- Split Layout -->
+      <div class="dashboard-content-split">
+        
+        <!-- Left Tab selectors -->
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" onclick="switchDonateTab('tab-bank', this)">
+            <span>🏦</span> Bank Transfer
+          </button>
+          <button class="tab-btn" onclick="switchDonateTab('tab-paytm', this)">
+            <span>📱</span> Paytm Scan
+          </button>
+          <button class="tab-btn" onclick="switchDonateTab('tab-upi', this)">
+            <span>🇮🇳</span> UPI Payment
+          </button>
+          <button class="tab-btn" onclick="switchDonateTab('tab-gateway', this)">
+            <span>💳</span> Online Checkout
+          </button>
         </div>
-        <div class="method-body">
-          <div class="method-qr">
-            <div class="qr-placeholder">
-              <!-- Simple QR-like visual pattern -->
-              <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
-                <rect x="2" y="2" width="26" height="26" rx="3" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
-                <rect x="8" y="8" width="14" height="14" rx="1" fill="rgba(255,255,255,.6)"/>
-                <rect x="62" y="2" width="26" height="26" rx="3" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
-                <rect x="68" y="8" width="14" height="14" rx="1" fill="rgba(255,255,255,.6)"/>
-                <rect x="2" y="62" width="26" height="26" rx="3" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
-                <rect x="8" y="68" width="14" height="14" rx="1" fill="rgba(255,255,255,.6)"/>
-                <rect x="36" y="4" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="46" y="4" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="36" y="14" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="46" y="14" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="36" y="36" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="46" y="36" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="56" y="36" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="36" y="46" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="56" y="46" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="66" y="36" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="76" y="36" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="66" y="46" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="36" y="66" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="46" y="66" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="56" y="66" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="36" y="76" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-                <rect x="56" y="76" width="6" height="6" rx="1" fill="rgba(255,255,255,.4)"/>
-              </svg>
-              <div class="qr-label">Scan to Pay</div>
+
+        <!-- Right Panels -->
+        <div class="dashboard-details-panel">
+          
+          <!-- View 1: Bank -->
+          <div id="tab-bank" class="details-view active">
+            <div>
+              <div class="details-title">Bank Transfer Details (NEFT/RTGS)</div>
+              
+              <div class="details-row">
+                <span class="details-row-label">Bank Name</span>
+                <span class="details-row-value">ICICI Bank</span>
+                <button class="btn-copy-mini" onclick="copyText('ICICI Bank')">Copy</button>
+              </div>
+              
+              <div class="details-row">
+                <span class="details-row-label">Account Name</span>
+                <span class="details-row-value">ISKCON</span>
+                <button class="btn-copy-mini" onclick="copyText('ISKCON')">Copy</button>
+              </div>
+              
+              <div class="details-row">
+                <span class="details-row-label">Account Number</span>
+                <span class="details-row-value">036601005061</span>
+                <button class="btn-copy-mini" onclick="copyText('036601005061')">Copy</button>
+              </div>
+              
+              <div class="details-row">
+                <span class="details-row-label">IFSC Code</span>
+                <span class="details-row-value">ICIC0000366</span>
+                <button class="btn-copy-mini" onclick="copyText('ICIC0000366')">Copy</button>
+              </div>
+            </div>
+            
+            <div style="font-family:'DM Sans', sans-serif; font-size: 0.76rem; color: #777777; line-height: 1.45; border-top: 1px solid #FAF8F5; padding-top: 10px; margin-top: 15px; text-align: left;">
+              ℹ️ Direct bank transfer is recommended for larger amounts. Please ensure details are correct before sending.
             </div>
           </div>
-          <a class="paytm-link" href="https://paytm.me/my-2e" target="_blank">
-            🔗 paytm.me/my-2e
-          </a>
-          <div class="method-row">
-            <span class="method-row-label">UPI ID (ISKCON)</span>
-            <span class="method-row-value" style="font-size:11px">iskcon.bhiwandi@icici <button class="copy-btn" onclick="copyText('iskcon.bhiwandi@icici')">⎘</button></span>
-          </div>
-          <div style="margin-top:12px;font-size:11.5px;color:var(--ink-s);text-align:center;line-height:1.6">
-            Also works with GPay, PhonePe, BHIM & all UPI apps
-          </div>
-        </div>
-      </div>
 
-      <!-- Online Secure Gateway -->
-      <div class="donation-method-card reveal d3">
-        <div class="method-header">
-          <div class="method-icon">💳</div>
-          <div>
-            <div class="method-title">Online Secure Gateway</div>
-            <div class="method-sub">Cards · Net Banking · All methods</div>
+          <!-- View 2: Paytm -->
+          <div id="tab-paytm" class="details-view">
+            <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 200px; text-align: left;">
+                <div class="details-title">Donate using Paytm</div>
+                <p style="font-family:'DM Sans', sans-serif; font-size:0.85rem; color: #666; margin-bottom: 12px; line-height: 1.5;">
+                  Scan the QR code on the right with your Paytm App to make an instant contribution.
+                </p>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-family:'DM Sans', sans-serif; font-size:0.75rem; color: #888; display: block; margin-bottom: 2px;">Paytm Link:</span>
+                  <strong style="font-family:'DM Sans', sans-serif; font-size:0.82rem; color: #8F1D2C;">https://paytm.me/0nr-Zsr</strong>
+                </div>
+                <button class="btn-copy-mini" onclick="copyText('https://paytm.me/0nr-Zsr')">Copy Link</button>
+              </div>
+              
+              <!-- Paytm QR -->
+              <div style="width: 105px; height: 105px; border: 1.5px solid #F0E8D9; border-radius: 8px; padding: 6px; background:#fff;">
+                <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none">
+                  <rect x="2" y="2" width="24" height="24" rx="2" stroke="#00BAF2" stroke-width="2"/>
+                  <rect x="7" y="7" width="14" height="14" fill="#00BAF2"/>
+                  <rect x="74" y="2" width="24" height="24" rx="2" stroke="#00BAF2" stroke-width="2"/>
+                  <rect x="79" y="7" width="14" height="14" fill="#00BAF2"/>
+                  <rect x="2" y="74" width="24" height="24" rx="2" stroke="#00BAF2" stroke-width="2"/>
+                  <rect x="7" y="79" width="14" height="14" fill="#00BAF2"/>
+                  <rect x="34" y="4" width="8" height="8" fill="#333"/>
+                  <rect x="46" y="4" width="12" height="6" fill="#00BAF2"/>
+                  <rect x="62" y="10" width="8" height="16" fill="#333"/>
+                  <rect x="34" y="22" width="8" height="12" fill="#333"/>
+                  <rect x="46" y="38" width="16" height="8" fill="#333"/>
+                  <rect x="10" y="36" width="8" height="16" fill="#00BAF2"/>
+                  <rect x="24" y="46" width="16" height="8" fill="#333"/>
+                  <rect x="36" y="58" width="24" height="8" fill="#333"/>
+                  <rect x="68" y="46" width="8" height="24" fill="#00BAF2"/>
+                  <rect x="82" y="36" width="14" height="8" fill="#333"/>
+                  <rect x="82" y="58" width="8" height="14" fill="#333"/>
+                  <rect x="36" y="78" width="16" height="8" fill="#333"/>
+                  <rect x="60" y="82" width="8" height="16" fill="#00BAF2"/>
+                  <rect x="78" y="82" width="16" height="8" fill="#333"/>
+                  <rect x="36" y="36" width="28" height="28" fill="#ffffff" rx="4" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.1))"/>
+                  <text x="50" y="53" font-family="'DM Sans',sans-serif" font-weight="900" font-size="10" fill="#00BAF2" text-anchor="middle">Pay</text>
+                </svg>
+              </div>
+            </div>
+            
+            <a href="https://paytm.me/0nr-Zsr" target="_blank" class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 20px; background: #00BAF2; border-color:#00BAF2; color:#fff;">
+              👉 Open Paytm to Pay
+            </a>
           </div>
+
+          <!-- View 3: UPI -->
+          <div id="tab-upi" class="details-view">
+            <div style="display: flex; gap: 20px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;">
+              <div style="flex: 1; min-width: 200px; text-align: left;">
+                <div class="details-title">Donate using any UPI App</div>
+                <p style="font-family:'DM Sans', sans-serif; font-size:0.85rem; color: #666; margin-bottom: 12px; line-height: 1.5;">
+                  Works with Google Pay, PhonePe, Paytm, BHIM, or any banking UPI application.
+                </p>
+                <div style="margin-bottom: 8px;">
+                  <span style="font-family:'DM Sans', sans-serif; font-size:0.75rem; color: #888; display: block; margin-bottom: 2px;">UPI ID:</span>
+                  <strong style="font-family:'DM Sans', sans-serif; font-size:0.92rem; color: #8F1D2C;">iskcon.donate@icici</strong>
+                </div>
+                <button class="btn-copy-mini" onclick="copyText('iskcon.donate@icici')">Copy UPI ID</button>
+              </div>
+              
+              <!-- UPI QR -->
+              <div style="width: 105px; height: 105px; border: 1.5px solid #F0E8D9; border-radius: 8px; padding: 6px; background:#fff;">
+                <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none">
+                  <rect x="2" y="2" width="24" height="24" rx="2" stroke="#8F1D2C" stroke-width="2"/>
+                  <rect x="7" y="7" width="14" height="14" fill="#8F1D2C"/>
+                  <rect x="74" y="2" width="24" height="24" rx="2" stroke="#8F1D2C" stroke-width="2"/>
+                  <rect x="79" y="7" width="14" height="14" fill="#8F1D2C"/>
+                  <rect x="2" y="74" width="24" height="24" rx="2" stroke="#8F1D2C" stroke-width="2"/>
+                  <rect x="7" y="79" width="14" height="14" fill="#8F1D2C"/>
+                  <rect x="34" y="4" width="8" height="8" fill="#333"/>
+                  <rect x="46" y="4" width="12" height="6" fill="#8F1D2C"/>
+                  <rect x="62" y="10" width="8" height="16" fill="#333"/>
+                  <rect x="34" y="22" width="8" height="12" fill="#333"/>
+                  <rect x="46" y="38" width="16" height="8" fill="#333"/>
+                  <rect x="10" y="36" width="8" height="16" fill="#8F1D2C"/>
+                  <rect x="24" y="46" width="16" height="8" fill="#333"/>
+                  <rect x="36" y="58" width="24" height="8" fill="#333"/>
+                  <rect x="68" y="46" width="8" height="24" fill="#8F1D2C"/>
+                  <rect x="82" y="36" width="14" height="8" fill="#333"/>
+                  <rect x="82" y="58" width="8" height="14" fill="#333"/>
+                  <rect x="36" y="78" width="16" height="8" fill="#333"/>
+                  <rect x="60" y="82" width="8" height="16" fill="#8F1D2C"/>
+                  <rect x="78" y="82" width="16" height="8" fill="#333"/>
+                  <rect x="36" y="36" width="28" height="28" fill="#ffffff" rx="4" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.1))"/>
+                  <text x="50" y="53" font-family="'DM Sans',sans-serif" font-weight="900" font-size="10" fill="#8F1D2C" text-anchor="middle">UPI</text>
+                </svg>
+              </div>
+            </div>
+            
+            <button class="btn btn-gold" style="width: 100%; justify-content: center; margin-top: 20px; background:#8F1D2C; border-color:#8F1D2C; color:#fff;" onclick="copyText('iskcon.donate@icici'); alert('UPI ID Copied! You can now paste it in your UPI app (GPay, PhonePe, BHIM) to make the donation.');">
+              👉 Copy ID & Pay
+            </button>
+          </div>
+
+          <!-- View 4: Gateway -->
+          <div id="tab-gateway" class="details-view">
+            <div style="text-align: left;">
+              <div class="details-title">Online Payment Gateway</div>
+              <p style="font-family:'DM Sans', sans-serif; font-size:0.88rem; color: #555; line-height: 1.6; margin-bottom: 15px;">
+                Pay securely using **Credit Cards, Debit Cards, Net Banking, International Cards, or Wallet apps**. 
+              </p>
+              
+              <div style="background: #FFFDF9; border: 1.2px solid #F0E8D9; border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                <span style="font-size: 2rem;">🔒</span>
+                <div>
+                  <div style="font-family:'Cinzel', serif; font-size: 0.85rem; font-weight: 700; color: #8F1D2C; margin-bottom: 3px;">SSL Secured Razorpay Integration</div>
+                  <div style="font-family:'DM Sans', sans-serif; font-size: 0.76rem; color: #777;">All transactions are encrypted and process through our verified corporate ISKCON gateway.</div>
+                </div>
+              </div>
+            </div>
+            
+            <a href="https://www.iskconbhiwandi.org/donation-form" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              🙏 Go to Online Payment Form
+            </a>
+          </div>
+
         </div>
-        <div class="method-body">
-          <div style="background:linear-gradient(135deg,var(--gold-pale),#FFF0C8);border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;border:1px solid var(--border)">
-            <div style="font-size:36px;margin-bottom:10px">🔒</div>
-            <div style="font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--maroon);margin-bottom:6px">Razorpay Secure Checkout</div>
-            <div style="font-size:12px;color:var(--ink-s);line-height:1.6">Pay securely using Credit Card, Debit Card, Net Banking, UPI, or Wallets. All transactions are encrypted and secure.</div>
-          </div>
-          <a href="https://www.iskconbhiwandi.org/donation-form" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;font-size:11px">
-            🙏 Proceed to Secure Donation
-          </a>
-          <div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;color:var(--ink-s)">
-            <span>🔒 SSL Secured</span>
-            <span>·</span>
-            <span>80G Certificate</span>
-            <span>·</span>
-            <span>Instant Receipt</span>
-          </div>
-        </div>
+
       </div>
 
     </div>
 
-    <!-- HDFC Banner -->
-    <div class="hdfc-banner reveal">
-      <div class="hdfc-text">
-        <div class="hdfc-title">💳 Donate via HDFC Net Banking or Other Payment Gateways</div>
-        <div class="hdfc-sub">Click here to process your donation through HDFC or any other payment gateway securely.</div>
-      </div>
-      <a href="https://www.iskconbhiwandi.org/donation-form" target="_blank" class="hdfc-btn">Donate via HDFC →</a>
-    </div>
-
-    <!-- Contact Note -->
-    <div class="contact-note reveal">
-      <p class="contact-note-text">
-        <strong>Gentle Request:</strong> While doing Paytm/UPI App Payments or Bank (NEFT/RTGS) — please send a screenshot along with complete address and PAN details on our WhatsApp number
-        <strong>+91 98762 63178</strong> or to our email ID
-        <a href="mailto:Support@iskconbhiwandi.org">Support@iskconbhiwandi.org</a>.
-        You may also call on this number for other queries.
+    <!-- Contact note & receipt request -->
+    <div class="dashboard-footer-note reveal">
+      <p class="dashboard-footer-text">
+        <strong>Tax Exemption Receipt:</strong> After transferring through Bank, Paytm, or UPI — please send a screenshot of the payment receipt along with your <strong>full name & PAN card number</strong> to WhatsApp at <strong>+91 98762 63178</strong> or email at <strong>Support@iskconbhiwandi.org</strong>.
       </p>
+    </div>
+
+    <!-- JS script for tab toggling -->
+    <script>
+      function switchDonateTab(tabId, btnElement) {
+        // Toggle tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        
+        // Toggle details views
+        document.querySelectorAll('.details-view').forEach(view => view.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+      }
+    </script>
+    
+  </div>
+</section>
+
+<!-- ═══ INVITATION + PROGRAMME ═══ -->
+<section class="invitation-section section-pad" id="programme" style="border-top: 4px solid var(--gold-glow); padding-top: 2rem;">
+  <!-- Large Corner Faded Mandala SVGs -->
+  <svg class="invitation-corner-mandala-left" viewBox="0 0 100 100" fill="currentColor">
+    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <path d="M50 0 L50 100 M0 50 L100 50 M15 15 L85 85 M15 85 L85 15" stroke="currentColor" stroke-width="0.3"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(0 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(30 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(60 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(90 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(120 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(150 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(180 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(210 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(240 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(270 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(300 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(330 50 50)"/>
+  </svg>
+  <svg class="invitation-corner-mandala-right" viewBox="0 0 100 100" fill="currentColor">
+    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <circle cx="50" cy="50" r="20" stroke="currentColor" stroke-width="0.5" fill="none"/>
+    <path d="M50 0 L50 100 M0 50 L100 50 M15 15 L85 85 M15 85 L85 15" stroke="currentColor" stroke-width="0.3"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(0 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(30 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(60 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(90 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(120 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(150 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(180 50 50)"/>
+    <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(210 50 50)"/>
+      <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(240 50 50)"/>
+      <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(270 50 50)"/>
+      <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(300 50 50)"/>
+      <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(330 50 50)"/>
+    </svg>
+
+    <div class="invitation-grid">
+      <!-- Letter -->
+      <div class="invitation-letter reveal-l">
+        <div class="invitation-header">
+          <div class="invitation-header-info">
+            <div style="font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: #D4AF37; letter-spacing: 2.5px; margin-bottom: 14px; text-align: center;">✦ Special Invitation ✦</div>
+            <h1 class="invitation-header-title">Sri Sri Jagannath Baladeva Subhadra Ratha Yatra</h1>
+            <!-- Thin gold divider beneath the title -->
+            <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0;">
+              <div style="flex-grow: 1; height: 1.5px; background: linear-gradient(90deg, transparent, #D4AF37); max-width: 250px;"></div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle;"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M12 12l7.07 7.07M4.93 4.93l14.14 14.14M2 12l10-10 10 10-10 10z"/></svg>
+              <div style="flex-grow: 1; height: 1.5px; background: linear-gradient(90deg, #D4AF37, transparent); max-width: 250px;"></div>
+            </div>
+            <!-- Flex container to align the stickers at the same level/row as the centered date -->
+            <div class="deities-date-row">
+              <!-- Small Meditating Deities Stickers on the left -->
+              <div class="deities-group">
+                <img src="images/jagannath_meditating_sticker.png" alt="Lord Jagannath" class="deity-sticker-small">
+                <img src="images/subhadra_meditating_sticker.png" alt="Subhadra Devi" class="deity-sticker-small">
+                <img src="images/balarama_meditating_sticker.png" alt="Lord Balarama" class="deity-sticker-small">
+              </div>
+              <!-- Centered Date -->
+              <div class="invitation-header-date" style="margin: 0;">24<sup>th</sup> July, Friday 2026</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="invitation-body">
+          <div style="color: #8F1D2C; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 2px;">Official Invitation</div>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: #555555; margin-bottom: 22px;">From the Bhiwandi Temple Council</div>
+
+          <div class="invitation-greeting">Hare Krishna! Dear Devotees & Well-wishers,</div>
+          
+          <p class="invitation-text">
+            Please accept the blessings of Their Lordships <strong>Sri Sri Jagannath, Baladeva, Subhadra</strong> and <strong>Srila Prabhupada</strong>.
+          </p>
+          <p class="invitation-text">
+            By the mercy of Lord <strong>Jagannath</strong> and <strong>Srila Prabhupada</strong>, we are organizing a grand <strong>Sri Jagannath Ratha Yatra</strong> on Friday, <strong>24th July 2026</strong>.
+          </p>
+          <p class="invitation-text">
+            The festival will commence at <strong>12:00 PM</strong> with the inauguration of the Ratha Yatra. At <strong>1:00 PM</strong>, Sri Sri Jagannath, Baladeva and Subhadra Maharani will come on the Ratha and the grand procession will begin at <strong>1:30 PM</strong>.
+          </p>
+          <p class="invitation-text">
+            The Ratha Yatra procession will start from <strong>Ayappa Temple</strong> and pass through Padma Nagar, Dhamankar Naka, BNN College, Varal Devi Circle, Chandan Baug, Peace Park and Fene Gaon — before culminating at <strong>Maharaja Ground</strong>.
+          </p>
+          <p class="invitation-text">
+            A special <strong>56-Bhoga Darshan, Aarti, Kirtan, Drama and Mahaprasadam Festival</strong> will be held from <strong>5:00 PM to 9:00 PM</strong>.
+          </p>
+          <p class="invitation-text">
+            As stated in the Brahmanada Purana, anyone who takes darshan of the Lords' Ratha Yatra and stands up to welcome the Lord is instantly freed from all sins and at the end of life returns "Back to Godhead."
+          </p>
+
+          <div class="invitation-sig">
+            <div class="invitation-sig-name">Sitaram Das</div>
+            <div class="invitation-sig-role">Bhiwandi Temple Council</div>
+            <div class="invitation-sig-org">ISKCON Bhiwandi</div>
+          </div>
+
+          <!-- Bottom Center Sudarshana Chakra Ornament -->
+          <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 45px;">
+            <div style="width: 140px; height: 1.5px; background: linear-gradient(90deg, transparent, #D4AF37);"></div>
+            <span style="width: 5px; height: 5px; background-color: #D4AF37; border-radius: 50%; display: inline-block;"></span>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle;"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M12 12l7.07 7.07M4.93 4.93l14.14 14.14M2 12l10-10 10 10-10 10z"/></svg>
+            <span style="width: 5px; height: 5px; background-color: #D4AF37; border-radius: 50%; display: inline-block;"></span>
+            <div style="width: 140px; height: 1.5px; background: linear-gradient(90deg, #D4AF37, transparent);"></div>
+          </div>
+          
+          <!-- Floating Chariot Sticker -->
+          <img class="invitation-sticker" src="images/sn_boy_chariot_sticker_hq.webp" alt="Ratha Yatra Sticker">
+        </div>
+      </div>
+
+      <!-- Interactive Festival Programme Widget -->
+      <div class="reveal-r" style="width: 100%; margin-top: 1.5rem;">
+        
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 3.5rem;">
+          <h2 style="font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3.5vw, 2.2rem); color: #8F1D2C; display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 8px;">
+            <span style="font-size: 1.25rem; color: #D4AF37;">⚜</span>
+            FESTIVAL PROGRAMME
+            <span style="font-size: 1.25rem; color: #D4AF37;">⚜</span>
+          </h2>
+          <div style="font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: #555555; letter-spacing: 0.5px;">Friday, 24th July 2026</div>
+        </div>
+
+        <div class="prog-widget-grid">
+          
+          <!-- Left Column: Timeline -->
+          <div class="prog-timeline">
+            
+            <!-- Node 1 (Active by default) -->
+            <div class="prog-timeline-node">
+              <div class="prog-node-time">12:00 PM</div>
+              <div class="prog-node-icon">🛕</div>
+              <div class="prog-node-card active" onclick="selectProgEvent(0, this)">
+                <div class="prog-card-info">
+                  <div class="prog-card-title">Inauguration of Ratha Yatra</div>
+                  <div class="prog-card-subtitle">Mangala Arati, Vedic Chants and Auspicious Beginning</div>
+                  <div class="prog-card-location">📍 Main Temple Entrance</div>
+                </div>
+                <div class="prog-arrow-btn">❯</div>
+              </div>
+            </div>
+
+            <!-- Node 2 -->
+            <div class="prog-timeline-node">
+              <div class="prog-node-time">1:00 PM</div>
+              <div class="prog-node-icon">🌸</div>
+              <div class="prog-node-card" onclick="selectProgEvent(1, this)">
+                <div class="prog-card-info">
+                  <div class="prog-card-title">Sri Sri Jagannath, Baladeva & Subhadra Maharani on the Ratha</div>
+                  <div class="prog-card-subtitle">The Divine Lords take Their seats on the Grand Chariots</div>
+                  <div class="prog-card-location">📍 Ayappa Temple Gate</div>
+                </div>
+                <div class="prog-arrow-btn">❯</div>
+              </div>
+            </div>
+
+            <!-- Node 3 -->
+            <div class="prog-timeline-node">
+              <div class="prog-node-time">1:30 PM</div>
+              <div class="prog-node-icon">👥</div>
+              <div class="prog-node-card" onclick="selectProgEvent(2, this)">
+                <div class="prog-card-info">
+                  <div class="prog-card-title">Grand Ratha Yatra Procession Begins</div>
+                  <div class="prog-card-subtitle">The Chariots move, devotees chant and the atmosphere transforms</div>
+                  <div class="prog-card-location">📍 Bhiwandi Streets</div>
+                </div>
+                <div class="prog-arrow-btn">❯</div>
+              </div>
+            </div>
+
+            <!-- Node 4 -->
+            <div class="prog-timeline-node">
+              <div class="prog-node-time">5:00 PM</div>
+              <div class="prog-node-icon">🪔</div>
+              <div class="prog-node-card" onclick="selectProgEvent(3, this)">
+                <div class="prog-card-info">
+                  <div class="prog-card-title">56-Bhoga Darshan, Aarti & Kirtan</div>
+                  <div class="prog-card-subtitle">Special 56-Bhoga offering followed by Aarti and melodious Kirtan</div>
+                  <div class="prog-card-location">📍 Culmination Pandal</div>
+                </div>
+                <div class="prog-arrow-btn">❯</div>
+              </div>
+            </div>
+
+            <!-- Node 5 -->
+            <div class="prog-timeline-node">
+              <div class="prog-node-time">5:00 - 9:00 PM</div>
+              <div class="prog-node-icon">🎭</div>
+              <div class="prog-node-card" onclick="selectProgEvent(4, this)">
+                <div class="prog-card-info">
+                  <div class="prog-card-title">Kirtan, Drama & Mahaprasadam Festival</div>
+                  <div class="prog-card-subtitle">Devotional kirtans, cultural drama and Mahaprasadam for all</div>
+                  <div class="prog-card-location">📍 Culmination Pandal</div>
+                </div>
+                <div class="prog-arrow-btn">❯</div>
+              </div>
+            </div>
+
+            <!-- Footer Banner Card -->
+            <div style="border-radius: 12px; border: 1.5px solid rgba(212,175,55,0.25); background: #FFFDF9; padding: 1.2rem 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; overflow: hidden; margin-top: 1rem;">
+              <!-- Left Mandala Background -->
+              <div style="position: absolute; left: -10px; bottom: -10px; opacity: 0.08; width: 60px; height: 60px; pointer-events: none;">
+                <svg viewBox="0 0 100 100" fill="#D4AF37"><circle cx="50" cy="50" r="40" stroke="#D4AF37" stroke-width="1" fill="none"/><path d="M50 0 L50 100 M0 50 L100 50" stroke="#D4AF37" stroke-width="0.8"/></svg>
+              </div>
+              <!-- Right Mandala Background -->
+              <div style="position: absolute; right: -10px; bottom: -10px; opacity: 0.08; width: 60px; height: 60px; pointer-events: none;">
+                <svg viewBox="0 0 100 100" fill="#D4AF37"><circle cx="50" cy="50" r="40" stroke="#D4AF37" stroke-width="1" fill="none"/><path d="M50 0 L50 100 M0 50 L100 50" stroke="#D4AF37" stroke-width="0.8"/></svg>
+              </div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; color: #8F1D2C; display: flex; align-items: center; gap: 6px;">
+                ⭐ 56-BHOGA, AARTI, KIRTAN, DRAMA & MAHAPRASADAM
+              </div>
+              <div style="font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; color: #555555; letter-spacing: 0.5px;">
+                TIME: 5:00 PM – 9:00 PM · ALL ARE INVITED
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Detail Card -->
+          <div class="prog-details-card">
+            <img id="detailImage" src="images/Jagannath Rath Yatra 2025/j6.JPG" alt="Event Banner" class="prog-details-img">
+            <div class="prog-details-content">
+              <span class="prog-details-tag">UP NEXT</span>
+              <h3 id="detailTitle" class="prog-details-title">Inauguration of Ratha Yatra</h3>
+              
+              <!-- Thin gold divider -->
+              <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 18px 0; width: 100%;">
+                <div style="width: 50px; height: 1px; background: linear-gradient(90deg, transparent, #D4AF37);"></div>
+                <span style="font-size: 0.75rem; color: #D4AF37;">🪔</span>
+                <div style="width: 50px; height: 1px; background: linear-gradient(90deg, #D4AF37, transparent);"></div>
+              </div>
+
+              <p id="detailDesc" class="prog-details-desc">
+                The most auspicious moment when the divine journey begins. Join us in invoking the blessings of Lord Jagannath for peace, prosperity and spiritual awakening.
+              </p>
+
+              <!-- Status Info Row -->
+              <div class="prog-status-bar">
+                <div class="prog-status-item">
+                  <span class="prog-status-icon">🕒</span>
+                  <span id="detailTimeVal" class="prog-status-label">12:00 PM</span>
+                  <span id="detailTimeLbl" class="prog-status-sub">Start Time</span>
+                </div>
+                <div class="prog-status-item" style="border-left: 1px dashed rgba(212,175,55,0.25); border-right: 1px dashed rgba(212,175,55,0.25);">
+                  <span class="prog-status-icon">📍</span>
+                  <span id="detailLocVal" class="prog-status-label">Main Entrance</span>
+                  <span id="detailLocLbl" class="prog-status-sub">Location</span>
+                </div>
+                <div class="prog-status-item">
+                  <span class="prog-status-icon">👥</span>
+                  <span id="detailInvVal" class="prog-status-label">All Devotees</span>
+                  <span id="detailInvLbl" class="prog-status-sub">Are Welcome</span>
+                </div>
+              </div>
+
+              <button class="prog-details-btn" onclick="document.getElementById('donate-form').scrollIntoView({ behavior: 'smooth' });">
+                ❤ Join The Festival
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <script>
+        (function() {
+          const progEvents = {
+            0: {
+              title: "Inauguration of Ratha Yatra",
+              desc: "The most auspicious moment when the divine journey begins. Join us in invoking the blessings of Lord Jagannath for peace, prosperity and spiritual awakening.",
+              time: "12:00 PM",
+              timeLabel: "Start Time",
+              location: "Main Entrance",
+              locationLabel: "Location",
+              invite: "All Devotees",
+              inviteLabel: "Are Welcome",
+              image: "images/Jagannath Rath Yatra 2025/j6.JPG"
+            },
+            1: {
+              title: "Sri Sri Jagannath, Baladeva & Subhadra Maharani on the Ratha",
+              desc: "Witness the ecstatic moment as Their Lordships ascend Their magnificent chariot, decorated beautifully with colorful canopies and flowers.",
+              time: "1:00 PM",
+              timeLabel: "Boarding Time",
+              location: "Ayappa Temple Gate",
+              locationLabel: "Location",
+              invite: "All Devotees",
+              inviteLabel: "Are Welcome",
+              image: "images/deity_altar.jpg"
+            },
+            2: {
+              title: "Grand Ratha Yatra Procession Begins",
+              desc: "Chanting, dancing, and drums will fill the air as the procession moves en route, blessing every street and building it passes by.",
+              time: "1:30 PM",
+              timeLabel: "Procession Begins",
+              location: "Bhiwandi Streets",
+              locationLabel: "Route",
+              invite: "All Devotees",
+              inviteLabel: "Are Welcome",
+              image: "images/Jagannath Rath Yatra 2025/j19.JPG"
+            },
+            3: {
+              title: "56-Bhoga Darshan, Aarti & Kirtan",
+              desc: "Feast your eyes on the grand offering of 56 traditional vegetarian preparations, followed by a beautiful lamps offering (Aarti) and ecstatic singing.",
+              time: "5:00 PM",
+              timeLabel: "Darshan Time",
+              location: "Culmination Pandal",
+              locationLabel: "Location",
+              invite: "All Devotees",
+              inviteLabel: "Are Welcome",
+              image: "images/Jagannath Rath Yatra 2025/j7.JPG"
+            },
+            4: {
+              title: "Kirtan, Drama & Mahaprasadam Festival",
+              desc: "Enjoy cultural stage dramas depicting the pastimes of Lord Jagannath, sweet sankirtan chantings, and hot Mahaprasadam distribution for all visitors.",
+              time: "5:00 - 9:00 PM",
+              timeLabel: "Festival Duration",
+              location: "Culmination Pandal",
+              locationLabel: "Location",
+              invite: "All Devotees",
+              inviteLabel: "Are Welcome",
+              image: "images/Jagannath Rath Yatra 2025/j23.JPG"
+            }
+          };
+
+          window.selectProgEvent = function(index, element) {
+            document.querySelectorAll('.prog-node-card').forEach(card => card.classList.remove('active'));
+            element.classList.add('active');
+
+            const data = progEvents[index];
+            document.getElementById('detailImage').src = data.image;
+            document.getElementById('detailTitle').textContent = data.title;
+            document.getElementById('detailDesc').textContent = data.desc;
+            
+            document.getElementById('detailTimeVal').textContent = data.time;
+            document.getElementById('detailTimeLbl').textContent = data.timeLabel;
+            
+            document.getElementById('detailLocVal').textContent = data.location;
+            document.getElementById('detailLocLbl').textContent = data.locationLabel;
+            
+            document.getElementById('detailInvVal').textContent = data.invite;
+            document.getElementById('detailInvLbl').textContent = data.inviteLabel;
+          };
+        })();
+      </script>
     </div>
   </div>
 </section>
+
+
 
 <!-- ═══ FAQ ═══ -->
 
@@ -1748,20 +2969,17 @@ footer{
       </p>
     </div>
     
-    <!-- Video Player -->
-    <div class="reveal" style="max-width: 800px; margin: 0 auto 40px auto; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(92,16,16,0.15); border: 3px solid var(--gold);">
-      <video width="100%" controls style="display: block; width: 100%; height: auto;">
-        <source src="images/Ratha Yatra Route.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-
-    <div class="route-container reveal">
+    <!-- Route Timeline Map -->
+    <div class="route-container reveal" style="position: relative;">
+      <!-- Floating Route Chariot Walker Sticker Wrapper -->
+      <div class="route-walker-sticker">
+        <img src="images/sn_boy_chariot_sticker_hq.webp" alt="Chariot Walker">
+      </div>
       <div class="route-row row-forward">
         <div class="route-node node-start">
           <div class="node-pill">
             <span class="node-name">Ayappa Temple</span>
-            <span class="node-sub">Start Point Â· 2:00 PM</span>
+            <span class="node-sub">Start Point · 2:00 PM</span>
           </div>
         </div>
         <div class="route-arrow">
@@ -1794,26 +3012,9 @@ footer{
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="connector-arrow"><path d="M12 5V19M12 19L6 13M12 19L18 13" stroke="#F3B01B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="route-row row-backward">
-        <div class="route-node node-end">
-          <div class="node-pill">
-            <span class="node-name">Maharaja Ground</span>
-            <span class="node-sub">End Point</span>
-          </div>
-        </div>
-        <div class="route-arrow arrow-back">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="#F3B01B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
         <div class="route-node">
           <div class="node-pill">
-            <span class="node-name">Fene Gaon</span>
-          </div>
-        </div>
-        <div class="route-arrow arrow-back">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="#F3B01B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="route-node">
-          <div class="node-pill">
-            <span class="node-name">Peace Park</span>
+            <span class="node-name">Varal Devi Circle</span>
           </div>
         </div>
         <div class="route-arrow arrow-back">
@@ -1829,12 +3030,266 @@ footer{
         </div>
         <div class="route-node">
           <div class="node-pill">
-            <span class="node-name">Varal Devi Circle</span>
+            <span class="node-name">Peace Park</span>
+          </div>
+        </div>
+        <div class="route-arrow arrow-back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="#F3B01B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="route-node">
+          <div class="node-pill">
+            <span class="node-name">Fene Gaon</span>
+          </div>
+        </div>
+        <div class="route-arrow arrow-back">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L11 6M5 12L11 18" stroke="#F3B01B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="route-node node-end">
+          <div class="node-pill">
+            <span class="node-name">Maharaja Ground</span>
+            <span class="node-sub">End Point</span>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- 2025 Highlights Header Title -->
+    <div class="route-header" style="text-align:center; margin-top: 40px; margin-bottom: 20px; position: relative; z-index: 2;">
+      <div class="route-title-wrapper" style="display: inline-block;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px;">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 40L24 16H40L52 40H12Z" stroke="#E65100" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="20" cy="48" r="6" stroke="#E65100" stroke-width="4"/>
+            <circle cx="32" cy="48" r="6" stroke="#E65100" stroke-width="4"/>
+            <circle cx="44" cy="48" r="6" stroke="#E65100" stroke-width="4"/>
+            <path d="M32 16V8M32 8H38L32 2L26 8H32Z" fill="#E65100"/>
+          </svg>
+          <span style="font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: #5C1010; letter-spacing: 0.5px;">Jagannath Rath Yatra 2025 Highlights</span>
+        </div>
+        <div style="height: 2px; background: linear-gradient(90deg, transparent, #F3B01B, transparent); width: 60%; margin: 0 auto;"></div>
+      </div>
+    </div>
+    
+    <!-- Unified Media Slider (Video & Photo Slides) -->
+    <style>
+      .video-slider-wrap {
+        max-width: 800px;
+        margin: 40px auto 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(92,16,16,0.15);
+        border: 3px solid var(--gold);
+        position: relative;
+        background: #000;
+      }
+      .video-slides-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        overflow: hidden;
+      }
+      .video-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .video-slide.active {
+        opacity: 1;
+        z-index: 2;
+        pointer-events: auto;
+      }
+      .video-slide video, .video-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-slide-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0,0,0,0.65);
+        color: #fff;
+        padding: 10px 20px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-align: center;
+        z-index: 3;
+      }
+      
+      .video-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(143,29,44,0.75);
+        border: 1px solid rgba(212,175,55,0.4);
+        color: #D4AF37;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s;
+        font-size: 0.85rem;
+      }
+      .video-nav-btn:hover {
+        background: #8F1D2C;
+        color: #ffffff;
+        border-color: #8F1D2C;
+      }
+      .prev-video-btn { left: 15px; }
+      .next-video-btn { right: 15px; }
+      
+      .video-dots-indicator {
+        position: absolute;
+        bottom: 45px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        z-index: 10;
+      }
+      .video-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.4);
+        cursor: pointer;
+        transition: background 0.3s;
+        border: 1px solid rgba(0,0,0,0.2);
+      }
+      .video-dot.active {
+        background: #D4AF37;
+      }
+    </style>
+
+    <div class="video-slider-wrap reveal">
+      <div class="video-slides-container">
+        
+        <!-- Slide 0: Video Highlights -->
+        <div class="video-slide active" data-video-index="0">
+          <video id="slider-video-0" width="100%" controls style="display: block; width: 100%; height: 100%;">
+            <source src="images/Jagannath-Rath-Yatra-2025.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-slide-caption">🎉 Jagannath Rath Yatra 2025 Highlights Video</div>
+        </div>
+
+        <!-- Slide 1: Image 1 -->
+        <div class="video-slide" data-video-index="1">
+          <img src="images/Jagannath Rath Yatra 2025/BAL09035.jpg" alt="Deity Darshan">
+          <div class="video-slide-caption">📸 2025 Ratha Yatra: Lord Jagannath Deity Darshan</div>
+        </div>
+
+        <!-- Slide 2: Image 2 -->
+        <div class="video-slide" data-video-index="2">
+          <img src="images/Jagannath Rath Yatra 2025/j2.JPG" alt="Chariot Crowd">
+          <div class="video-slide-caption">📸 2025 Ratha Yatra: Devotees pulling the grand Chariot</div>
+        </div>
+
+        <!-- Slide 3: Image 3 -->
+        <div class="video-slide" data-video-index="3">
+          <img src="images/Jagannath Rath Yatra 2025/J1.JPG" alt="Rope Pulling">
+          <div class="video-slide-caption">📸 2025 Ratha Yatra: Chanting kirtan and pulling the Ratha</div>
+        </div>
+
+        <!-- Slide 4: Image 4 -->
+        <div class="video-slide" data-video-index="4">
+          <img src="images/Jagannath Rath Yatra 2025/j6.JPG" alt="Procession Route">
+          <div class="video-slide-caption">📸 2025 Ratha Yatra: Procession moving through Bhiwandi streets</div>
+        </div>
+
+        <!-- Slide 5: Image 5 -->
+        <div class="video-slide" data-video-index="5">
+          <img src="images/Jagannath Rath Yatra 2025/j4.JPG" alt="Sankirtan Team">
+          <div class="video-slide-caption">📸 2025 Ratha Yatra: Ecstatic dancing and Harinaam Sankirtan</div>
+        </div>
+
+        <!-- Slide 6: Image 6 -->
+        <div class="video-slide" data-video-index="6">
+          <img src="images/Jagannath Rath Yatra 2025/j19.JPG" alt="Prasadam and Offerings">
+          <div class="video-slide-caption">📸 2025 Ratha Yatra: Devotional offerings and Maha Aarti</div>
+        </div>
+
+      </div>
+
+      <!-- Navigation buttons -->
+      <button class="video-nav-btn prev-video-btn" onclick="navVideoSlide(-1)">◀</button>
+      <button class="video-nav-btn next-video-btn" onclick="navVideoSlide(1)">▶</button>
+      
+      <!-- Dots -->
+      <div class="video-dots-indicator">
+        <span class="video-dot active" onclick="setVideoSlide(0)"></span>
+        <span class="video-dot" onclick="setVideoSlide(1)"></span>
+        <span class="video-dot" onclick="setVideoSlide(2)"></span>
+        <span class="video-dot" onclick="setVideoSlide(3)"></span>
+        <span class="video-dot" onclick="setVideoSlide(4)"></span>
+        <span class="video-dot" onclick="setVideoSlide(5)"></span>
+        <span class="video-dot" onclick="setVideoSlide(6)"></span>
+      </div>
+    </div>
+
+    <!-- Video slider controller script -->
+    <script>
+      (function() {
+        let activeVideoIndex = 0;
+        const slides = document.querySelectorAll('.video-slide');
+        const dots = document.querySelectorAll('.video-dot');
+
+        window.showVideoSlide = function(index) {
+          // Pause and reset video if it is the active slide (index 0)
+          const rathaVideo = document.getElementById('slider-video-0');
+          if (rathaVideo && activeVideoIndex === 0) {
+            rathaVideo.pause();
+          }
+
+          slides[activeVideoIndex].classList.remove('active');
+          dots[activeVideoIndex].classList.remove('active');
+
+          activeVideoIndex = (index + slides.length) % slides.length;
+
+          slides[activeVideoIndex].classList.add('active');
+          dots[activeVideoIndex].classList.add('active');
+
+          // Play video if switching back to Slide 0
+          if (activeVideoIndex === 0 && rathaVideo) {
+            rathaVideo.currentTime = 0;
+            rathaVideo.play().catch(e => console.log('Autoplay blocked:', e));
+          }
+        };
+
+        window.navVideoSlide = function(direction) {
+          showVideoSlide(activeVideoIndex + direction);
+        };
+
+        window.setVideoSlide = function(index) {
+          showVideoSlide(index);
+        };
+
+        // Auto transition to next slide when current video finishes
+        const rathaVideo = document.getElementById('slider-video-0');
+        if (rathaVideo) {
+          rathaVideo.addEventListener('ended', () => {
+            navVideoSlide(1);
+          });
+        }
+      })();
+    </script>
   </div>
+
+
 </section><section class="faq-section section-pad">
   <div class="container">
     <div class="faq-header">
@@ -2075,6 +3530,131 @@ function copyText(text){
     setTimeout(()=>msg.remove(), 1800);
   });
 }
+
+/* Sidebar Slideshow Auto-slide script */
+(function() {
+  const containers = document.querySelectorAll('.sidebar-slideshow');
+  containers.forEach(container => {
+    const slides = container.querySelectorAll('.sidebar-slide-img');
+    if (!slides.length) return;
+    let current = 0;
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 3500);
+  });
+})();
+
+/* Route Path Auto-highlight sequencer script */
+(function() {
+  const container = document.querySelector('.route-container');
+  const walker = document.querySelector('.route-walker-sticker');
+  const row1Nodes = document.querySelectorAll('.route-row.row-forward .route-node');
+  const row2Nodes = document.querySelectorAll('.route-row.row-backward .route-node');
+  if (!row1Nodes.length || !row2Nodes.length || !container || !walker) return;
+  
+  // Chronological path based on flow: row 1 left-to-right, then row 2 right-to-left
+  const path = [
+    row1Nodes[0], row1Nodes[1], row1Nodes[2], row1Nodes[3],
+    row2Nodes[0], row2Nodes[1], row2Nodes[2], row2Nodes[3], row2Nodes[4]
+  ];
+  
+  let activeIndex = 0;
+  
+  // Position walker at the first node immediately on load to avoid jumps
+  function initWalker() {
+    const activeNode = path[0];
+    const containerRect = container.getBoundingClientRect();
+    const pill = activeNode.querySelector('.node-pill');
+    if (pill) {
+      const pillRect = pill.getBoundingClientRect();
+      const leftOffset = pillRect.left - containerRect.left + (pillRect.width / 2) - 80;
+      const topOffset = pillRect.top - containerRect.top - 102;
+      
+      // Temporarily disable transition during initial positioning
+      walker.style.transition = 'none';
+      walker.style.display = 'block';
+      walker.style.opacity = '1';
+      walker.style.left = leftOffset + 'px';
+      walker.style.top = topOffset + 'px';
+      
+      // Force reflow and re-enable transitions
+      walker.offsetHeight;
+      walker.style.transition = 'left 3.4s linear, top 3.4s linear, opacity 0.5s ease';
+    }
+  }
+  
+  function highlightNext() {
+    path.forEach(node => node.classList.remove('active'));
+    const activeNode = path[activeIndex];
+    activeNode.classList.add('active');
+    
+    // Toggle horizontal flip based on row direction
+    // Row 1 (indices 0-3): left-to-right (not flipped)
+    // Row 2 (indices 4-8): right-to-left (flipped)
+    if (activeIndex >= 4) {
+      walker.classList.add('flipped');
+    } else {
+      walker.classList.remove('flipped');
+    }
+    
+    const containerRect = container.getBoundingClientRect();
+    const pill = activeNode.querySelector('.node-pill');
+    if (pill) {
+      const pillRect = pill.getBoundingClientRect();
+      const leftOffset = pillRect.left - containerRect.left + (pillRect.width / 2) - 80;
+      const topOffset = pillRect.top - containerRect.top - 102;
+      
+      // If cycling back from Maharaja Ground (index 8) to Ayappa Temple (index 0)
+      if (activeIndex === 0 && walker.style.opacity === '1') {
+        // Fade out at Maharaja Ground
+        walker.style.opacity = '0';
+        
+        setTimeout(() => {
+          // Relocate silently while invisible
+          walker.style.transition = 'none';
+          walker.style.left = leftOffset + 'px';
+          walker.style.top = topOffset + 'px';
+          
+          // Force layout reflow
+          walker.offsetHeight;
+          
+          // Restore transition and fade in at Ayappa Temple
+          walker.style.transition = 'left 3.4s linear, top 3.4s linear, opacity 0.5s ease';
+          walker.style.opacity = '1';
+        }, 500);
+      } else {
+        // Normal sliding transition
+        walker.style.opacity = '1';
+        walker.style.left = leftOffset + 'px';
+        walker.style.top = topOffset + 'px';
+      }
+    }
+    
+    activeIndex = (activeIndex + 1) % path.length;
+  }
+  
+  setTimeout(() => {
+    initWalker();
+    highlightNext();
+    setInterval(highlightNext, 3500);
+  }, 300);
+  
+  window.addEventListener('resize', () => {
+    const currentIdx = (activeIndex === 0) ? path.length - 1 : activeIndex - 1;
+    const activeNode = path[currentIdx];
+    const containerRect = container.getBoundingClientRect();
+    const pill = activeNode.querySelector('.node-pill');
+    if (pill) {
+      const pillRect = pill.getBoundingClientRect();
+      const leftOffset = pillRect.left - containerRect.left + (pillRect.width / 2) - 80;
+      const topOffset = pillRect.top - containerRect.top - 102;
+      walker.style.left = leftOffset + 'px';
+      walker.style.top = topOffset + 'px';
+    }
+  });
+})();
 </script>
 </body>
 </html>
