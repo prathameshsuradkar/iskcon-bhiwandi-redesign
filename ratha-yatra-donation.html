@@ -1524,6 +1524,12 @@ footer{
   }
   .node-end::before {
   }
+  .route-arrow {
+    display: none !important;
+  }
+  .route-connector-down {
+    display: none !important;
+  }
 }
 
 /* ═══ SEVA TABLE & SEARCH STYLES ═══ */
@@ -1718,6 +1724,7 @@ footer{
   font-weight: 700;
   color: #2c3a4e;
   font-size: 1.12rem;
+  white-space: nowrap;
 }
 .mockup-table td.btn-col-action {
   text-align: center;
@@ -2053,7 +2060,7 @@ footer{
     </div>
 
     <!-- Main Grid Layout -->
-    <div class="donation-grid-container" style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3.5rem; align-items: start;">
+    <div class="donation-grid-container">
       
       <!-- Left Column: Table Container -->
       <div class="mockup-table-wrap">
@@ -2632,7 +2639,8 @@ footer{
       <path d="M50 10 C55 25, 45 25, 50 10 Z" stroke="currentColor" stroke-width="0.3" fill="none" transform="rotate(330 50 50)"/>
     </svg>
 
-    <div class="invitation-grid">
+    <div class="container">
+      <div class="invitation-grid">
       <!-- Letter -->
       <div class="invitation-letter reveal-l">
         <div class="invitation-header">
@@ -3064,7 +3072,7 @@ footer{
             <circle cx="44" cy="48" r="6" stroke="#E65100" stroke-width="4"/>
             <path d="M32 16V8M32 8H38L32 2L26 8H32Z" fill="#E65100"/>
           </svg>
-          <span style="font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: #5C1010; letter-spacing: 0.5px;">Jagannath Rath Yatra 2025 Highlights</span>
+          <span style="font-family: 'Cinzel', serif; font-size: clamp(16px, 4.2vw, 22px); font-weight: 700; color: #5C1010; letter-spacing: 0.5px;">Jagannath Rath Yatra 2025 Highlights</span>
         </div>
         <div style="height: 2px; background: linear-gradient(90deg, transparent, #F3B01B, transparent); width: 60%; margin: 0 auto;"></div>
       </div>
@@ -3172,6 +3180,38 @@ footer{
       }
       .video-dot.active {
         background: #D4AF37;
+      }
+      @media (max-width: 768px) {
+        .video-slider-wrap {
+          border-width: 2px;
+          margin-top: 25px;
+        }
+        .video-slides-container {
+          padding-bottom: 66.66%; /* 3:2 aspect ratio on mobile for better height balance */
+        }
+        .video-slide img {
+          object-fit: contain;
+          background: #0d0d0d;
+        }
+        .video-slide-caption {
+          font-size: 0.78rem;
+          padding: 8px 12px;
+        }
+        .video-nav-btn {
+          width: 32px;
+          height: 32px;
+          font-size: 0.7rem;
+        }
+        .prev-video-btn { left: 8px; }
+        .next-video-btn { right: 8px; }
+        .video-dots-indicator {
+          bottom: 36px;
+          gap: 6px;
+        }
+        .video-dot {
+          width: 8px;
+          height: 8px;
+        }
       }
     </style>
 
@@ -3285,9 +3325,33 @@ footer{
             navVideoSlide(1);
           });
         }
+
+        // Mobile Touch Swipe Support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const sliderContainer = document.querySelector('.video-slides-container');
+        if (sliderContainer) {
+          sliderContainer.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+          }, {passive: true});
+          sliderContainer.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+          }, {passive: true});
+        }
+        function handleSwipe() {
+          const swipeThreshold = 50;
+          if (touchEndX < touchStartX - swipeThreshold) {
+            navVideoSlide(1);
+          } else if (touchEndX > touchStartX + swipeThreshold) {
+            navVideoSlide(-1);
+          }
+        }
       })();
     </script>
-  </div>
+      </div> <!-- Close reveal-r / programme-widget -->
+    </div> <!-- Close invitation-grid -->
+  </div> <!-- Close container -->
 
 
 </section><section class="faq-section section-pad">
