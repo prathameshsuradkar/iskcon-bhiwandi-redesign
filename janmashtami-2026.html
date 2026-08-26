@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join us for Sri Krishna Janmashtami 2026 at ISKCON Bhiwandi. Experience the grand Abhishek, Jhulan Yatra, Chappan Bhog, and Midnight Maha Aarti.">
+  <title>Sri Krishna Janmashtami 2026 — ISKCON Bhiwandi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+
+  <style>
+    /* ═══ TOKENS & THEMING ═══ */
+    :root {
+      /* Official Color Palette Hues */
+      --temple-gold:     #C79A3A;
+      --marble-ivory:    #F5F0E8;
+      --sacred-white:    #FCFBF7;
+      --sandstone:       #A89E96;
+      --krishna-black:   #211B1C;
+      --lotus-red:       #A32D2D;
+      --rose-pink:       #E87BA5;
+      --marigold-yellow: #F2B83F;
+      --vermilion-orange:#D86C2F;
+      --peacock-blue:    #1F6F8B;
+      --peacock-green:   #2F8C64;
+      --royal-purple:    #6B3F8A;
+      --antique-brown:   #6B4D35;
+      --bronze:          #9A6B2D;
+      --soft-beige:      #D8C6AA;
+
+      /* Mapping for design tokens compatibility */
+      --midnight:        #211B1C; /* Krishna Black */
+      --midnight-d:      #120F10; /* Darker Krishna Black variant */
+      --peacock:         #1F6F8B; /* Peacock Blue */
+      --peacock-lt:      #2F8C64; /* Peacock Green */
+      --gold:            #C79A3A; /* Temple Gold */
+      --gold-lt:         #F2B83F; /* Marigold Yellow */
+      --gold-pale:       #FCFBF7; /* Sacred White */
+      --cream:           #FCFBF7; /* Sacred White */
+      --cream-dark:      #F5F0E8; /* Marble Ivory */
+      --crimson:         #A32D2D; /* Lotus Red */
+      --crimson-d:       #6B4D35; /* Antique Brown */
+      --ink:             #211B1C; /* Krishna Black */
+      --ink-mid:         #6B4D35; /* Antique Brown */
+      --border-g:        rgba(199, 154, 58, 0.25);
+      --border-g-m:      rgba(199, 154, 58, 0.45);
+      --sh-sm:       0 4px 20px rgba(33, 27, 28, 0.05);
+      --sh-md:       0 10px 40px rgba(33, 27, 28, 0.1);
+      --sh-lg:       0 20px 60px rgba(33, 27, 28, 0.16);
+      --ease:        cubic-bezier(.16, 1, .3, 1);
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ═══ HERO BANNER TWO-COLUMN ═══ */
+    .hero-janmashtami {
+      position: relative;
+      height: calc(100vh - 145px);
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 95px 24px 15px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/Auspicious Appearance Day Sri Krishna JANMASHTAMI 2026.png');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-overlay {
+      display: none;
+    }
+    .hero-glow {
+      display: none;
+    }
+    .hero-container {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 992px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        text-align: center;
+      }
+      .hero-content {
+        align-items: center !important;
+      }
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    /* Entrance Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-content, .hero-media, .stats-bar, .stats-mantra-bar {
+      opacity: 0;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-content {
+      animation-delay: 0.1s;
+    }
+    .hero-media {
+      animation-delay: 0.3s;
+    }
+    .stats-bar {
+      animation-delay: 0.5s;
+    }
+    .stats-mantra-bar {
+      animation-delay: 0.6s;
+    }
+
+    /* Droplet Logo */
+    .hero-droplet-logo {
+      width: 32px;
+      height: 48px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 8px var(--gold-lt));
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 6px 20px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(38px, 4.8vw, 62px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .hero-title span {
+      display: block;
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--gold-lt);
+      font-size: 0.9em;
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+    .title-divider {
+      color: var(--gold-lt);
+      margin: 0 4px;
+      opacity: 0.7;
+      font-weight: 300;
+    }
+
+    .hero-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 32px;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* Countdown Container */
+    .countdown-container {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 36px;
+      justify-content: flex-start;
+      width: 100%;
+    }
+    @media (max-width: 992px) {
+      .countdown-container {
+        justify-content: center;
+      }
+    }
+    .countdown-box {
+      background: rgba(9, 17, 36, 0.6);
+      border: 1.5px solid #F2B83F;
+      border-radius: 12px;
+      width: 82px;
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      position: relative;
+      padding: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .countdown-box::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 12px;
+      width: 8px;
+      height: 12px;
+      background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 32 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C16 0 0 16 0 28C0 39.0457 7.16344 48 16 48C24.8366 48 32 39.0457 32 28C32 16 16 0 16 0Z" fill="%23F2B83F"/></svg>') no-repeat center;
+      background-size: contain;
+      opacity: 0.85;
+    }
+    .countdown-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #F2B83F;
+      line-height: 1.1;
+    }
+    .janmashtami-countdown-unit {
+      font-size: 10px;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff !important;
+      background: none !important;
+      border: none !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      display: inline-block !important;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      width: 100%;
+    }
+    @media (max-width: 992px) {
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+    .hero-actions .btn {
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .hero-actions .btn-primary {
+      background: #A32D2D !important; /* Crimson red */
+      border-color: #A32D2D !important;
+      box-shadow: 0 4px 15px rgba(163, 45, 45, 0.3);
+      color: #fff;
+    }
+    .hero-actions .btn-primary:hover {
+      background: #872323 !important;
+      box-shadow: 0 4px 20px rgba(163, 45, 45, 0.5);
+    }
+    .hero-actions .btn-outline-light {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+    }
+    .hero-actions .btn-outline-light:hover {
+      border-color: var(--gold-lt);
+      color: var(--gold-lt);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    /* ═══ LIVE DARSHAN CARD (RIGHT) ═══ */
+    .hero-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-left: 48px;
+    }
+    @media (max-width: 992px) {
+      .hero-media {
+        margin-left: 0;
+      }
+    }
+    .live-darshan-card {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #000;
+      margin-bottom: 16px;
+    }
+    .live-darshan-bg, .live-darshan-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-image: url('images/deity_altar.jpg');
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s var(--ease);
+    }
+    .live-darshan-card:hover .live-darshan-bg,
+    .live-darshan-card:hover .live-darshan-video {
+      transform: scale(1.05);
+    }
+    .live-darshan-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 17, 36, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    /* Video Modal Styles */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .video-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    .video-modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 9, 20, 0.9);
+      backdrop-filter: blur(12px);
+    }
+    .video-modal-container {
+      position: relative;
+      width: 90%;
+      max-width: 960px;
+      aspect-ratio: 16/9;
+      background: #000;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 10001;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    .video-modal.active .video-modal-container {
+      transform: scale(1);
+    }
+    .video-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10002;
+      transition: all 0.3s;
+    }
+    .video-modal-close:hover {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+    }
+    .video-modal-wrapper {
+      width: 100%;
+      height: 100%;
+    }
+    .video-modal-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .play-btn-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(9, 17, 36, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s var(--ease);
+      backdrop-filter: blur(3px);
+    }
+    .play-btn-circle svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+      margin-left: 4px; /* center offset */
+      transition: fill 0.3s;
+    }
+    .live-darshan-card:hover .play-btn-circle {
+      transform: scale(1.1);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .live-darshan-card:hover .play-btn-circle svg {
+      fill: #091124;
+    }
+    
+    .live-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ff3b30;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ff3b30;
+      animation: blinkRed 1.8s infinite;
+    }
+    @keyframes blinkRed {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    .live-status-text {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Navigation override */
+    .nav-top {
+      background: transparent !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+      backdrop-filter: none !important;
+      transition: all 0.3s ease !important;
+    }
+    .nav-top.scrolled {
+      background: rgba(9, 17, 36, 0.95) !important;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
+      backdrop-filter: blur(10px) !important;
+    }
+    .nav-brand .b1 {
+      color: #fff !important;
+    }
+    .nav-brand .b2 {
+      color: var(--gold-lt) !important;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8) !important;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-lt) !important;
+    }
+
+    /* ═══ STATS BAR OVERRIDES ═══ */
+    .stats-bar {
+      background: #05141C !important; /* Deep dark blue/teal */
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0;
+      z-index: 10;
+      position: relative;
+    }
+    @media (max-width: 992px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    .stat-item {
+      padding: 16px 20px;
+      border-right: 1px solid rgba(212, 175, 55, 0.12);
+      border-bottom: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .stat-item:last-child {
+      border-right: none;
+    }
+    .stat-icon-svg {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 2px;
+      fill: var(--gold-lt);
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-lt);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin: 0;
+    }
+    .stat-subtext {
+      font-size: 8.5px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Bottom Mantra Bar */
+    .stats-mantra-bar {
+      background: #030D12;
+      padding: 14px 24px;
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 10;
+      position: relative;
+    }
+    .stats-mantra-text {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: rgba(212, 175, 55, 0.7);
+      letter-spacing: 2px;
+      font-weight: 500;
+    }
+    .stats-mantra-ornament {
+      color: rgba(212, 175, 55, 0.45);
+      font-size: 14px;
+    }
+
+    /* ═══ ELEGANT INVITATION SCROLL ═══ */
+    .invitation-card {
+      background: var(--cream-dark);
+      border: 1.5px solid var(--border-g-m);
+      border-radius: 16px;
+      padding: 50px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: var(--sh-md);
+      overflow: hidden;
+    }
+    .invitation-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    /* Mandala corner motifs */
+    .mandala-corner {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      color: var(--gold);
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    .mandala-tl { top: -20px; left: -20px; }
+    .mandala-tr { top: -20px; right: -20px; }
+    .mandala-bl { bottom: -20px; left: -20px; }
+    .mandala-br { bottom: -20px; right: -20px; }
+
+    .invitation-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .invitation-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(22px, 3vw, 32px);
+      color: var(--crimson);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .invitation-body {
+      font-size: 16px;
+      color: var(--ink-mid);
+      line-height: 1.9;
+      text-align: justify;
+      position: relative;
+      z-index: 2;
+    }
+    .invitation-body p {
+      margin-bottom: 20px;
+    }
+    .invitation-sticker {
+      position: absolute;
+      bottom: -15px;
+      right: -10px;
+      width: 110px;
+      height: auto;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+      opacity: 0.95;
+      pointer-events: none;
+      transform: rotate(-8deg);
+      z-index: 5;
+    }
+
+    /* ═══ INTERACTIVE PROGRAM TIMELINE ═══ */
+    .timeline-widget {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+      align-items: start;
+    }
+    @media (max-width: 992px) {
+      .timeline-widget {
+        grid-template-columns: 1fr;
+      }
+    }
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .timeline-card {
+      background: #fff;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+      box-shadow: var(--sh-sm);
+    }
+    .timeline-card:hover, .timeline-card.active {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .timeline-card.active {
+      background: var(--gold-pale);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+    }
+    .timeline-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+    .timeline-time {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+    .timeline-title {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .timeline-btn-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--crimson);
+      background: #fff;
+      transition: all 0.3s;
+    }
+    .timeline-card.active .timeline-btn-icon {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    /* Timeline details preview card */
+    .timeline-preview {
+      background: #fff;
+      border: 1.5px solid var(--border-g-m);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sh-md);
+      position: sticky;
+      top: 100px;
+      text-align: center;
+    }
+    .preview-header-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-body {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .preview-tag {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      background: var(--gold-pale);
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-g);
+    }
+    .preview-title {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      color: var(--crimson);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .preview-desc {
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      max-width: 460px;
+    }
+    .preview-time-info {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--peacock);
+      background: rgba(15, 62, 62, 0.08);
+      padding: 8px 20px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ═══ HIGHLIGHTS GRID ═══ */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .highlight-card {
+      background: #fff;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sh-sm);
+      transition: all 0.3s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .highlight-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sh-md);
+      border-color: var(--gold);
+    }
+    .highlight-img-wrapper {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .highlight-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .highlight-card:hover .highlight-img-wrapper img {
+      transform: scale(1.06);
+    }
+    .highlight-content {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .highlight-card h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .highlight-card p {
+      font-size: 14.5px;
+      color: var(--ink-mid);
+      line-height: 1.6;
+    }
+
+    /* ═══ SEVA DONATION SECTOR ═══ */
+    .seva-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 40px;
+    }
+    .seva-card {
+      background: #fff;
+      border: 1.5px solid var(--border-g);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--sh-sm);
+      transition: all 0.3s var(--ease);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .seva-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sh-md);
+      border-color: var(--gold);
+    }
+    .seva-card::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .seva-icon {
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .seva-title {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      color: var(--peacock);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .seva-desc {
+      font-size: 13.5px;
+      color: var(--ink-mid);
+      margin-bottom: 24px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    .seva-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--peacock), var(--peacock-lt));
+      color: #fff;
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(15, 62, 62, 0.2);
+      transition: all 0.3s;
+    }
+    .seva-btn:hover {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-d));
+      box-shadow: 0 4px 15px rgba(139, 26, 26, 0.25);
+    }
+
+    /* ═══ COLLAPSIBLE Accordion FAQ ═══ */
+    .faq-wrapper {
+      max-width: 800px;
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background: #fff;
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--sh-sm);
+    }
+    .faq-trigger {
+      width: 100%;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--peacock);
+      background: none;
+      transition: background 0.3s;
+    }
+    .faq-trigger:hover {
+      background: var(--gold-pale);
+    }
+    .faq-trigger span.arrow {
+      font-size: 12px;
+      color: var(--gold);
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-trigger span.arrow {
+      transform: rotate(180deg);
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease);
+      background: var(--cream-dark);
+    }
+    .faq-item.open .faq-content {
+      max-height: 200px; /* Large enough for single answer */
+    }
+    .faq-inner-text {
+      padding: 20px 24px;
+      font-size: 14.5px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1" style="color:var(--white)">ISKCON Bhiwandi</span>
+          <span class="b2" style="color:var(--gold-light)">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <button class="mobile-menu-close" id="closeMenuBtn" aria-label="Close Menu">✕</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about-us.html">About Temple</a></li>
+      <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+      <li><a href="festivals.html">Events & Festivals</a></li>
+      <li><a href="book-online-puja.html">Online Puja</a></li>
+      <li><a href="about-annadaan.html">Annadaan</a></li>
+      <li><a href="donate-categories.html">Donate Seva</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href="donation-form.html" class="btn btn-primary btn-shine">Donate Now</a>
+      <a href="book-online-puja.html" class="btn btn-outline-light">Book a Puja</a>
+    </div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav class="nav-top" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="images/logo_bhiwandi.png" alt="ISKCON Logo">
+        </div>
+        <div class="nav-brand">
+          <span class="b1">ISKCON Bhiwandi</span>
+          <span class="b2">Sri Sri Radha Madhava</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-drop"><a href="about-us.html">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="about-us.html#mission">ISKCON Mission</a></li>
+            <li><a href="about-us.html#founder">Founder</a></li>
+            <li><a href="about-us.html#temple">Sri Sri Radha Madhava Temple</a></li>
+            <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+            <li><a href="gaudiya-vaishnavism.html">Gaudiya Vaishnavism</a></li>
+            <li><a href="movement.html">Hare Krishna Movement</a></li>
+          </ul>
+        </li>
+        <li><a href="daily-darshan-gallery.html">Daily Darshan</a></li>
+        <li class="has-drop"><a href="festivals.html" class="active">Events ▾</a>
+          <ul class="dropdown">
+            <li><a href="festivals.html">Upcoming Festivals</a></li>
+            <li><a href="https://iskcontsp.org/" target="_blank">Harinaam Sankirtan</a></li>
+            <li><a href="lecture-videos.html">Lecture Videos</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="recent-events.html">Recent Events</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="services.html">Services ▾</a>
+          <ul class="dropdown">
+            <li><a href="book-online-puja.html">Offer a Puja Online</a></li>
+            <li><a href="courses.html">Bhakti Courses</a></li>
+            <li><a href="services.html">Temple Services</a></li>
+            <li><a href="lecture.html">Vedic Lectures</a></li>
+          </ul>
+        </li>
+        <li class="has-drop"><a href="donate-categories.html">Support Us ▾</a>
+          <ul class="dropdown">
+            <li><a href="donate-categories.html">Donate Categories</a></li>
+            <li><a href="volunteer.html">Volunteer Seva</a></li>
+            <li><a href="about-annadaan.html">About Annadaan</a></li>
+            <li><a href="annadaan.html">Donate to Annadaan</a></li>
+          </ul>
+        </li>
+        <li><a href="connect.html">Connect</a></li>
+        <li><a href="shop.html" style="color:var(--gold-glow) !important;">Shop</a></li>
+        <li><a href="donation-form.html" class="nav-cta-btn">Quick Donate</a></li>
+      </ul>
+      <button class="hamburger" id="openMenuBtn" aria-label="Open Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-janmashtami">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-container">
+      
+      <!-- LEFT COLUMN: EVENT DETAILS -->
+      <div class="hero-content">
+        <!-- Droplet / Flame Motif -->
+        <svg class="hero-droplet-logo" viewBox="0 0 32 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 0C16 0 0 16 0 28C0 39.0457 7.16344 48 16 48C24.8366 48 32 39.0457 32 28C32 16 16 0 16 0Z" fill="#D4AF37" />
+          <path d="M16 10C16 10 6 22 6 30C6 36 10.4772 40 16 40C21.5228 40 26 36 26 30C26 22 16 10 16 10Z" fill="#0F3E3E" />
+          <circle cx="16" cy="30" r="4" fill="#D4AF37" />
+        </svg>
+
+        <div class="hero-eyebrow">Auspicious Appearance Day</div>
+        <h1 class="hero-title">Sri Krishna<span>JANMASHTAMI 2026</span></h1>
+        
+        <p class="hero-desc">Join us in celebrating the divine appearance of Lord Krishna. A day of devotion, joy, and spiritual awakening.</p>
+
+        <!-- Countdown timer -->
+        <div class="countdown-container" id="countdown">
+          <div class="countdown-box">
+            <span class="countdown-val" id="days">31</span>
+            <span class="janmashtami-countdown-unit">DAYS</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-val" id="hours">05</span>
+            <span class="janmashtami-countdown-unit">HOURS</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-val" id="minutes">43</span>
+            <span class="janmashtami-countdown-unit">MINUTES</span>
+          </div>
+          <div class="countdown-box">
+            <span class="countdown-val" id="seconds">17</span>
+            <span class="janmashtami-countdown-unit">SECONDS</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#programme" class="btn btn-primary">Explore Schedule</a>
+          <a href="#seva-donations" class="btn btn-outline-light">Offer Seva Online</a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE DARSHAN CARD -->
+      <div class="hero-media">
+        <div class="live-darshan-card" onclick="window.location.href='daily-darshan-gallery.html'">
+          <div class="live-darshan-bg"></div>
+          <div class="live-darshan-overlay">
+            <div class="play-btn-circle">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5V19L19 12L8 5Z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="live-status-indicator">
+          <span class="live-dot"></span>
+          <span class="live-status-text">Watch Live Darshan</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <!-- Devotees Served -->
+    <div class="stat-item">
+      <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Lotus Icon -->
+        <path d="M12 22C17.5 22 21 17 21 12C21 8.5 18 8 16 10C14 12 13 14 12 14C11 14 10 12 8 10C6 8 3 8.5 3 12C3 17 6.5 22 12 22Z" stroke="#F2B83F" fill="none" />
+        <path d="M12 14C12 10 10 6 7 5C9 7 10.5 10 11 12" stroke="#F2B83F" />
+        <path d="M12 14C12 10 14 6 17 5C15 7 13.5 10 13 12" stroke="#F2B83F" />
+      </svg>
+      <span class="stat-num">50,000+</span>
+      <span class="stat-label">Devotees Served</span>
+      <span class="stat-subtext">Every Year</span>
+    </div>
+    
+    <!-- Meals Served -->
+    <div class="stat-item">
+      <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Bhog Bowl Icon -->
+        <path d="M3 11C3 11 4 6 12 6C20 6 21 11 21 11H3Z" fill="#F2B83F" />
+        <path d="M3 11C3 16 6.5 20 12 20C17.5 20 21 16 21 11" stroke="#F2B83F" />
+        <path d="M8 3C8 3 9 1 12 1C15 1 16 3 16 3" stroke="#F2B83F" />
+      </svg>
+      <span class="stat-num">100,000+</span>
+      <span class="stat-label">Meals Served</span>
+      <span class="stat-subtext">Daily Prasad</span>
+    </div>
+
+    <!-- Seva Opportunities -->
+    <div class="stat-item">
+      <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Flame Icon -->
+        <path d="M12 2C12 2 17 7.5 17 12C17 16.5 13.5 20 12 20C10.5 20 7 16.5 7 12C7 7.5 12 2Z" fill="#F2B83F" />
+        <path d="M12 7C12 7 14 10 14 12C14 14 13 15.5 12 15.5C11 15.5 10 14 10 12C10 10 12 7 12 7Z" fill="#05141C" />
+      </svg>
+      <span class="stat-num">100+</span>
+      <span class="stat-label">Seva Opportunities</span>
+      <span class="stat-subtext">Make a Difference</span>
+    </div>
+
+    <!-- Daily Darshan -->
+    <div class="stat-item">
+      <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Temple Shikhara/Dome Icon -->
+        <path d="M12 2L4 9V21H20V9L12 2Z" stroke="#F2B83F" />
+        <path d="M12 2V21" stroke="#F2B83F" />
+        <path d="M8 13H16" stroke="#F2B83F" />
+        <path d="M8 17H16" stroke="#F2B83F" />
+      </svg>
+      <span class="stat-num">24 Hrs</span>
+      <span class="stat-label">Daily Darshan</span>
+      <span class="stat-subtext">Spiritual Connection</span>
+    </div>
+  </section>
+
+  <!-- BOTTOM MANTRA BAR -->
+  <div class="stats-mantra-bar">
+    <span class="stats-mantra-ornament">☙ ⚜ ❧</span>
+    <span class="stats-mantra-text">"Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare"</span>
+    <span class="stats-mantra-ornament">☙ ⚜ ❧</span>
+  </div>
+
+
+  <!-- INVITATION SECTION -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="invitation-card">
+        <!-- Background Mandala Corner Icons -->
+        <span class="mandala-corner mandala-tl">☸</span>
+        <span class="mandala-corner mandala-tr">☸</span>
+        <span class="mandala-corner mandala-bl">☸</span>
+        <span class="mandala-corner mandala-br">☸</span>
+
+        <!-- Floating Peacock Feather Sticker -->
+        <img src="images/peacock_feather.png" alt="Peacock Feather" class="invitation-sticker">
+
+        <div class="invitation-header">
+          <h2>Sacred Festival Invitation</h2>
+          <div class="ornament">
+            <div class="ornament-line"></div>
+            <div class="ornament-sym">🌸</div>
+            <div class="ornament-line"></div>
+          </div>
+        </div>
+
+        <div class="invitation-body">
+          <p>Dear Devotees and Well-wishers,</p>
+          <p>Hare Krishna. Please accept our humble obeisances. All glories to Srila Prabhupada.</p>
+          <p>It is with immense joy and spiritual ecstasy that ISKCON Bhiwandi cordially invites you, your family, and friends to join us in celebrating the most glorious event of the year — <strong>Sri Krishna Janmashtami 2026</strong>, the divine appearance day of the Supreme Personality of Godhead, Lord Sri Krishna.</p>
+          <p>On this auspicious day, the temple will be decorated with aromatic forest garlands, and Their Lordships <strong>Sri Sri Radha Madhava</strong> will be adorned in a captivating new shringar. Throughout the day, the air will be filled with the sweet sounds of congregational holy name chanting (kirtan), enlightened discourses exploring the pastimes of the Lord, and custom arrangements for Utsav swing darshan (Jhulan Yatra).</p>
+          <p>The grand celebration will culminate in the historic midnight Maha Abhishek bath, followed by the appearance aarti and distribution of Chappan Bhog mahaprasadam. Please step forward to receive the boundless mercy of the Divine Couple.</p>
+          
+          <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--crimson); font-size: 1.15rem;">His Grace Vaishnava Seva Das</span>
+            <span style="font-size: 0.9rem; color: var(--ink-mid); font-weight: 600;">Temple President</span>
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase;">ISKCON Bhiwandi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM TIMELINE SECTION -->
+  <section class="section-pad" id="programme" style="background-color: var(--cream-dark);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <div class="eyebrow">Festival Outline</div>
+        <h2 class="section-title">Auspicious Day Schedule</h2>
+        <p class="section-body" style="margin: 0 auto;">Immerse yourself in the full schedule of devotional programs and activities running from dawn to midnight.</p>
+      </div>
+
+      <div class="timeline-widget">
+        <!-- Interactive timeline list on left -->
+        <div class="timeline-list">
+          <div class="timeline-card active" data-index="0" data-time="04:30 AM" data-tag="Dawn Prayers" data-title="Mangala Aarti" data-desc="Begin the appearance day celebrations with Mangala Aarti, offering of lamps, and prayers to the lotus feet of Sri Sri Radha Madhava." data-img="images/deity_altar.jpg">
+            <div class="timeline-meta">
+              <span class="timeline-time">04:30 AM</span>
+              <span class="timeline-title">Mangala Aarti</span>
+            </div>
+            <span class="timeline-btn-icon">➤</span>
+          </div>
+
+          <div class="timeline-card" data-index="1" data-time="08:00 AM" data-tag="Deity Darshan" data-title="Grand Shringar Darshan" data-desc="Witness Their Lordships Sri Sri Radha Madhava draped in stunning handmade festive silks and jewels during Guru Puja and first morning darshan." data-img="images/deity_radha_madhava.jpg">
+            <div class="timeline-meta">
+              <span class="timeline-time">08:00 AM</span>
+              <span class="timeline-title">Grand Shringar Darshan</span>
+            </div>
+            <span class="timeline-btn-icon">➤</span>
+          </div>
+
+          <div class="timeline-card" data-index="2" data-time="12:00 PM" data-tag="Sweet Swing Yatra" data-title="Jhulan Yatra Opening" data-desc="Opportunity for all visiting devotees to personally pull the silver swing ropes and swing the adorable Utsav deities of Sri Krishna." data-img="images/Sri Krishna Janmashtami/Janmashtami.jpg">
+            <div class="timeline-meta">
+              <span class="timeline-time">12:00 PM</span>
+              <span class="timeline-title">Jhulan Yatra Opening</span>
+            </div>
+            <span class="timeline-btn-icon">➤</span>
+          </div>
+
+          <div class="timeline-card" data-index="3" data-time="07:00 PM" data-tag="Spiritual Bathing" data-title="Maha Abhishek Ceremony" data-desc="Witness the grand bathing ceremony of the deities with honey, milk, ghee, yogurt, and fresh fruit juices accompanied by ecstatic kirtan." data-img="images/deities_snana_vedi.jpg">
+            <div class="timeline-meta">
+              <span class="timeline-time">07:00 PM</span>
+              <span class="timeline-title">Maha Abhishek Ceremony</span>
+            </div>
+            <span class="timeline-btn-icon">➤</span>
+          </div>
+
+          <div class="timeline-card" data-index="4" data-time="12:00 AM" data-tag="Midnight Appearance" data-title="Midnight Maha Aarti" data-desc="Celebrate the exact moment of Lord Krishna's appearance with visual lights, conch shells blowing, and offering of Chappan Bhog." data-img="images/festival_sankirtan.jpg">
+            <div class="timeline-meta">
+              <span class="timeline-time">12:00 AM</span>
+              <span class="timeline-title">Midnight Maha Aarti</span>
+            </div>
+            <span class="timeline-btn-icon">➤</span>
+          </div>
+        </div>
+
+        <!-- Details Preview Card on right -->
+        <div class="timeline-preview" id="timelinePreview">
+          <img src="images/deity_altar.jpg" alt="Mangala Aarti" class="preview-header-img" id="previewImg">
+          <div class="preview-body">
+            <span class="preview-tag" id="previewTag">Dawn Prayers</span>
+            <h3 class="preview-title" id="previewTitle">Mangala Aarti</h3>
+            <p class="preview-desc" id="previewDesc">Begin the appearance day celebrations with Mangala Aarti, offering of lamps, and prayers to the lotus feet of Sri Sri Radha Madhava.</p>
+            <div class="preview-time-info">
+              <span>⏰</span> <span id="previewTime">04:30 AM onwards</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY ATTRACTIONS SECTION -->
+  <section class="section-pad">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <div class="eyebrow">Highlights</div>
+        <h2 class="section-title">Major Festival Attractions</h2>
+        <p class="section-body" style="margin: 0 auto;">Participate in the unique celebrations and rituals held exclusively on Janmashtami day.</p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div class="highlight-img-wrapper">
+            <img src="images/deities_snana_vedi.jpg" alt="Maha Abhishek">
+          </div>
+          <div class="highlight-content">
+            <h4>Maha Abhishek Yatra</h4>
+            <p>A mesmerizing bathing ceremony of Their Divine Lordships with sacred elements and mountain herbs, accompanied by Vedic mantras and rhythmic drums.</p>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrapper">
+            <img src="images/Sri Krishna Janmashtami/Janmashtami.jpg" alt="Jhulan Yatra">
+          </div>
+          <div class="highlight-content">
+            <h4>Jhulan Swing Yatra</h4>
+            <p>Pull the decorated silver swing of the Divine Couple and express your personal devotion by offering fresh flowers, incense, and prayers.</p>
+          </div>
+        </div>
+
+        <div class="highlight-card">
+          <div class="highlight-img-wrapper">
+            <img src="images/annadaan_distribution.jpg" alt="Mahaprasadam Seva">
+          </div>
+          <div class="highlight-content">
+            <h4>Chappan Bhog Offerings</h4>
+            <p>An opulent feast of 56 traditional preparations, baked pastries, fresh fruits, and dairy products offered to Lord Krishna at midnight.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEVA DONATIONS SECTION -->
+  <section class="section-pad" id="seva-donations" style="background-color: var(--midnight); color: #fff;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <div class="eyebrow" style="color: var(--gold-lt);">Festival Support Seva</div>
+        <h2 class="section-title" style="color: #fff;">Offer Seva to Lord Krishna</h2>
+        <p class="section-body" style="margin: 0 auto; color: rgba(255,255,255,0.7);">Janmashtami is the perfect time to offer your support and receive the special blessings of the Lord. Contribute towards the temple celebration seva.</p>
+      </div>
+
+      <div class="seva-grid">
+        <div class="seva-card">
+          <span class="seva-icon">🏺</span>
+          <h4 class="seva-title">Abhishek Sponsor Seva</h4>
+          <p class="seva-desc">Contribute to sponsor a sacred Kalash of milk, honey, and yogurt used to bathe Sri Sri Radha Madhava during the midnight Abhishek.</p>
+          <a href="donation-form.html?seva=abhishek" class="seva-btn">Offer Seva</a>
+        </div>
+
+        <div class="seva-card">
+          <span class="seva-icon">🍲</span>
+          <h4 class="seva-title">Chappan Bhog Seva</h4>
+          <p class="seva-desc">Support the preparation and cooking of the grand Chappan Bhog (56 delicacies) offered to the Lord at midnight.</p>
+          <a href="donation-form.html?seva=chappan_bhog" class="seva-btn">Offer Seva</a>
+        </div>
+
+        <div class="seva-card">
+          <span class="seva-icon">🍛</span>
+          <h4 class="seva-title">Prasadam Distribution</h4>
+          <p class="seva-desc">Help feed thousands of pilgrims and visiting devotees with sacred Mahaprasadam meals served throughout Janmashtami day.</p>
+          <a href="donation-form.html?seva=annadaan" class="seva-btn">Offer Seva</a>
+        </div>
+
+        <div class="seva-card">
+          <span class="seva-icon">🌸</span>
+          <h4 class="seva-title">Vrindavan Flower Seva</h4>
+          <p class="seva-desc">Sponsor exotic fresh flowers imported from Vrindavan to decorate the altar, doors, and visual pathways of the temple.</p>
+          <a href="donation-form.html?seva=flower_decoration" class="seva-btn">Offer Seva</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITOR FAQ SECTION -->
+  <section class="section-pad">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 50px;">
+        <div class="eyebrow">Visitor Guide</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-body" style="margin: 0 auto;">Answers to key questions for visiting the temple during Sri Krishna Janmashtami.</p>
+      </div>
+
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <button class="faq-trigger">What are the entry timings and tickets? <span class="arrow">▼</span></button>
+          <div class="faq-content">
+            <div class="faq-inner-text">
+              Entry to the temple is completely free for everyone. The temple gates will remain open continuously from 04:30 AM in the morning until 01:00 AM at midnight to accommodate all visiting pilgrims.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">Is parking facility available at the temple? <span class="arrow">▼</span></button>
+          <div class="faq-content">
+            <div class="faq-inner-text">
+              Yes, limited free parking is available at the school ground adjacent to the temple gates. Follow the directions of our volunteer traffic team upon arrival.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">Where and when is Mahaprasadam served? <span class="arrow">▼</span></button>
+          <div class="faq-content">
+            <div class="faq-inner-text">
+              Mahaprasadam (pure vegetarian sanctified food) will be served to all visitors from 12:00 PM to 04:00 PM, and again from 09:00 PM until midnight in the main dining area.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger">How can we book online pujas or archana cards? <span class="arrow">▼</span></button>
+          <div class="faq-content">
+            <div class="faq-inner-text">
+              You can easily book online pujas, register for Kalash Abhishek, or request special prayers by visiting our <a href="book-online-puja.html" style="color: var(--crimson); font-weight: bold; text-decoration: underline;">Online Puja portal</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer-dark" style="background: var(--midnight-d); border-top: 1.5px solid var(--border-g); padding: 5rem 0 2rem; color: rgba(255,255,255,0.7);">
+    <div class="container" style="margin-bottom: 3rem;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2.5rem;">
+        <div>
+          <h5 style="font-family: 'Cinzel', serif; color: #fff; font-size: 16px; margin-bottom: 1.2rem;">ISKCON Bhiwandi</h5>
+          <p style="font-size: 14px; line-height: 1.6;">Sri Sri Radha Madhava Mandir, spreading the message of love, devotion, and peace through teachings of Bhagavad Gita.</p>
+        </div>
+        <div>
+          <h5 style="font-family: 'Cinzel', serif; color: #fff; font-size: 16px; margin-bottom: 1.2rem;">Temple Services</h5>
+          <ul style="list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <li><a href="book-online-puja.html" style="color: inherit; text-decoration: none;">Book Online Puja</a></li>
+            <li><a href="annadaan.html" style="color: inherit; text-decoration: none;">Annadaan Food Service</a></li>
+            <li><a href="courses.html" style="color: inherit; text-decoration: none;">Bhakti Yoga Courses</a></li>
+            <li><a href="services.html" style="color: inherit; text-decoration: none;">Temple Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 style="font-family: 'Cinzel', serif; color: #fff; font-size: 16px; margin-bottom: 1.2rem;">Quick Links</h5>
+          <ul style="list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <li><a href="daily-darshan-gallery.html" style="color: inherit; text-decoration: none;">Altar Darshan</a></li>
+            <li><a href="festivals.html" style="color: inherit; text-decoration: none;">Festivals Calendar</a></li>
+            <li><a href="blogs.html" style="color: inherit; text-decoration: none;">Wisdom & Blogs</a></li>
+            <li><a href="donate-categories.html" style="color: inherit; text-decoration: none;">Offer Seva Now</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px;">
+        <p style="font-size: 13px;">© 2026 ISKCON Bhiwandi. All rights reserved. &nbsp;•&nbsp; <a href="connect.html" style="color: var(--gold-lt); text-decoration: none;">Contact Us</a> &nbsp;•&nbsp; <a href="about-us.html#mission" style="color: var(--gold-lt); text-decoration: none;">Privacy Policy</a></p>
+        <div style="font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 1.5px; color: var(--gold-lt);">Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM STICKY NAVIGATION BAR -->
+  <div class="mobile-bottom-nav">
+    <div class="mobile-bottom-inner">
+      <a href="index.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        </span>
+        <span>Home</span>
+      </a>
+      <a href="daily-darshan-gallery.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2s-3 4-3 7.5c0 1.9 1.5 3.5 3 3.5s3-1.6 3-3.5C15 6 12 2 12 2z"></path><path d="M12 13c-3.8 0-7 2.2-7 4.8V22h14v-4.2c0-2.6-3.2-4.8-7-4.8z"></path></svg>
+        </span>
+        <span>Darshan</span>
+      </a>
+      <a href="donation-form.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+        </span>
+        <span>Donate</span>
+      </a>
+      <a href="festivals.html" class="mobile-bottom-item active">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </span>
+        <span>Events</span>
+      </a>
+      <a href="connect.html" class="mobile-bottom-item">
+        <span class="mobile-bottom-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </span>
+        <span>Contact</span>
+      </a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Countdown Timer logic
+    const countdownDate = new Date("Sep 4, 2026 00:00:00").getTime();
+    
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = countdownDate - now;
+      
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      if (distance < 0) {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+        clearInterval(timerInterval);
+        return;
+      }
+      
+      document.getElementById("days").innerText = String(d).padStart(2, '0');
+      document.getElementById("hours").innerText = String(h).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(m).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(s).padStart(2, '0');
+    }
+    
+    const timerInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Timeline Widget logic
+    const timelineCards = document.querySelectorAll('.timeline-card');
+    const previewImg = document.getElementById('previewImg');
+    const previewTag = document.getElementById('previewTag');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewDesc = document.getElementById('previewDesc');
+    const previewTime = document.getElementById('previewTime');
+
+    timelineCards.forEach(card => {
+      card.addEventListener('click', () => {
+        // Toggle active status
+        timelineCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        // Dynamically update preview card
+        previewImg.src = card.getAttribute('data-img');
+        previewImg.alt = card.getAttribute('data-title');
+        previewTag.innerText = card.getAttribute('data-tag');
+        previewTitle.innerText = card.getAttribute('data-title');
+        previewDesc.innerText = card.getAttribute('data-desc');
+        previewTime.innerText = card.getAttribute('data-time') + " onwards";
+      });
+    });
+
+    // Accordion FAQ logic
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('.faq-trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // Mobile Hamburger Menu
+    const openMenuBtn = document.getElementById('openMenuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (openMenuBtn && mobileMenu) {
+      openMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('open');
+      });
+    }
+
+    if (closeMenuBtn && mobileMenu) {
+      closeMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+      });
+    }
+  </script>
+</body>
+</html>

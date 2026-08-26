@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICC Hero Banner Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue-gradient: linear-gradient(135deg, #003087 0%, #004B91 40%, #002366 100%);
+      --accent-cyan: #00d2c4;
+      --accent-cyan-hover: #00b0a5;
+      --text-white: #ffffff;
+      --text-light-blue: #a3c8ff;
+      --dark-blue-card: #002244;
+      --light-bg: #f3f7fa;
+      --card-border-color: rgba(255, 255, 255, 0.15);
+      --font-stack: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e5edf5;
+      font-family: var(--font-stack);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Container holding the banner */
+    .banner-container {
+      position: relative;
+      width: 930px;
+      height: 420px;
+      background-color: var(--light-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 35, 102, 0.15);
+      display: grid;
+      grid-template-columns: 360px 1.2fr 240px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* 1. LEFT BLUE SECTION */
+    .blue-section {
+      background: var(--primary-blue-gradient);
+      position: relative;
+      padding: 25px 20px 20px 25px;
+      color: var(--text-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    /* Background Lotus Design */
+    .blue-section::before {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: 10px;
+      width: 250px;
+      height: 250px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='1.5'%3E%3Cpath d='M50 10 C55 35, 75 45, 50 90 C25 45, 45 35, 50 10 Z' /%3E%3Cpath d='M50 35 C65 45, 80 60, 50 90 C20 60, 35 45, 50 35 Z' /%3E%3Cpath d='M50 50 C75 55, 85 70, 50 90 C15 70, 25 55, 50 50 Z' /%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Logo Header */
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--text-white);
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .logo-text {
+      font-size: 11px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* Main Headings */
+    .hero-content {
+      margin-top: 15px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-title span {
+      color: var(--accent-cyan);
+    }
+
+    .small-lotus-divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .small-lotus-divider::before,
+    .small-lotus-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .small-lotus-icon {
+      width: 18px;
+      height: 18px;
+      fill: rgba(255, 255, 255, 0.5);
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 400;
+      color: var(--text-light-blue);
+      margin-bottom: 20px;
+    }
+
+    /* Features/Values Section */
+    .features-list {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .feature-item {
+      text-align: center;
+      flex: 1;
+    }
+
+    .feature-icon-wrapper {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 6px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover .feature-icon-wrapper {
+      background: rgba(0, 210, 196, 0.15);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-wrapper svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent-cyan);
+    }
+
+    .feature-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 2px;
+    }
+
+    .feature-desc {
+      font-size: 8px;
+      color: var(--text-light-blue);
+      line-height: 1.2;
+    }
+
+
+    /* 2. MIDDLE IMAGE & CURVE SECTION */
+    .image-section {
+      position: relative;
+      height: 100%;
+      z-index: 1;
+      margin-left: -70px;
+      margin-right: -60px;
+      clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
+      background-color: #f3f7fa;
+    }
+
+    /* Premium dark gradient overlay at the bottom of the image for contrast */
+    .image-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to top, rgba(0, 35, 102, 0.4) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .assembly-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: contrast(1.05) brightness(1.02);
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.6s ease;
+    }
+
+    .banner-container:hover .assembly-img {
+      transform: scale(1.06);
+      filter: contrast(1.08) brightness(1.05);
+    }
+
+
+    /* 3. RIGHT SECTION (India Map & Actions) */
+    .right-section {
+      background-color: var(--light-bg);
+      position: relative;
+      padding: 25px 25px 25px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 2;
+    }
+
+    /* Grid Dots Decoration */
+    .right-section::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 60px;
+      height: 40px;
+      background-image: radial-gradient(rgba(0, 48, 135, 0.15) 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+      pointer-events: none;
+    }
+
+    /* Map Silhouette Wrapper */
+    .map-container {
+      position: absolute;
+      top: 80px;
+      right: -5px;
+      width: 260px;
+      height: 270px;
+      opacity: 0.95;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .map-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
+    /* serving tag */
+    .serving-tag {
+      background: var(--text-white);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 20px rgba(0, 48, 135, 0.05);
+      border: 1px solid rgba(0, 48, 135, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 190px;
+      z-index: 2;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .serving-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 48, 135, 0.08);
+    }
+
+    .pin-icon {
+      width: 18px;
+      height: 18px;
+      fill: #2f80ed;
+      flex-shrink: 0;
+    }
+
+    .serving-text {
+      font-size: 9.5px;
+      line-height: 1.3;
+      color: #666;
+    }
+
+    .serving-text strong {
+      color: #003087;
+      font-weight: 600;
+    }
+
+    /* Explore Button */
+    .explore-btn {
+      background: var(--accent-cyan);
+      color: var(--dark-blue-card);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 22px;
+      font-family: var(--font-stack);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 210, 196, 0.3);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: 2;
+      text-decoration: none;
+    }
+
+    .explore-btn:hover {
+      background: var(--accent-cyan-hover);
+      box-shadow: 0 8px 22px rgba(0, 210, 196, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .explore-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      transition: transform 0.3s ease;
+    }
+
+    .explore-btn:hover svg {
+      transform: translateX(4px);
+    }
+
+
+    /* 4. STATISTICS OVERLAY CONTAINER */
+    .stats-overlay {
+      position: absolute;
+      bottom: 18px;
+      left: 310px;
+      width: 410px;
+      height: 75px;
+      background: linear-gradient(135deg, #002366 0%, #003087 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 15, 50, 0.25);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-icon {
+      width: 16px;
+      height: 16px;
+      fill: var(--accent-cyan);
+      margin-bottom: 2px;
+      opacity: 0.95;
+    }
+
+    .stat-value {
+      color: var(--text-white);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.2px;
+    }
+
+    .stat-label {
+      color: var(--text-light-blue);
+      font-size: 7.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-top: 1px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 35px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Responsive scaling for viewing on smaller/larger monitors */
+    @media (max-width: 960px) {
+      .banner-container {
+        transform: scale(0.9);
+        transform-origin: center center;
+        margin: -20px 0;
+      }
+    }
+    @media (max-width: 840px) {
+      .banner-container {
+        transform: scale(0.8);
+      }
+    }
+
+    /* Mobile Responsive Dimensions (290px x 576px) */
+    @media (max-width: 480px) {
+      body {
+        padding: 5px;
+      }
+      .banner-container {
+        width: 290px;
+        height: 576px;
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px 140px 196px;
+        transform: none !important;
+        margin: 0 auto;
+        border-radius: 16px;
+      }
+
+      /* 1. Left blue section on top */
+      .blue-section {
+        padding: 15px;
+        grid-row: 1;
+      }
+      .hero-title {
+        font-size: 20px;
+      }
+      .hero-subtitle {
+        font-size: 10px;
+        margin-bottom: 5px;
+      }
+      .small-lotus-divider {
+        margin: 6px 0;
+      }
+      .features-list {
+        display: none; /* Hide minor icons to save space on small mobile screen */
+      }
+
+      /* 2. Middle Image section */
+      .image-section {
+        grid-row: 2;
+        margin-left: 0;
+        margin-right: 0;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); /* Flatten curves for mobile rows */
+      }
+      .image-section::after {
+        height: 50%;
+      }
+
+      /* 3. Right section on bottom */
+      .right-section {
+        grid-row: 3;
+        padding: 15px;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .map-container {
+        width: 110px;
+        height: 120px;
+        top: 5px;
+        left: 5px;
+        right: auto;
+        opacity: 0.6;
+      }
+      .serving-tag {
+        margin-top: 0;
+        max-width: 100%;
+        padding: 6px 10px;
+        margin-bottom: 12px;
+      }
+      .serving-text {
+        font-size: 8px;
+      }
+      .explore-btn {
+        padding: 8px 16px;
+        font-size: 11px;
+        border-radius: 8px;
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* 4. Statistics overlay redesigned as a simple bar */
+      .stats-overlay {
+        position: absolute;
+        top: 215px; /* Floats nicely over the blue and image boundary */
+        left: 10px;
+        width: 270px;
+        height: 50px;
+        border-radius: 8px;
+        padding: 0 5px;
+      }
+      .stat-icon {
+        display: none;
+      }
+      .stat-value {
+        font-size: 11px;
+      }
+      .stat-label {
+        font-size: 6px;
+      }
+      .stat-divider {
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner-container">
+    
+    <!-- 1. LEFT BLUE SECTION -->
+    <div class="blue-section">
+      <!-- Logo Header -->
+      <div class="logo-header">
+        <!-- Official ISKCON Logo Image -->
+        <img src="images/logo_bhiwandi.png" alt="ISKCON Logo" style="width: 50px; height: auto; object-fit: contain;">
+        <div class="logo-text">
+          Indian<br>Continental<br>Committee (ICC)
+        </div>
+      </div>
+
+      <!-- Main Headline Content -->
+      <div class="hero-content">
+        <h1 class="hero-title">Book<br>Distribution<br><span>Across India</span></h1>
+        
+        <div class="small-lotus-divider">
+          <!-- Small lotus graphic in center of divider line -->
+          <svg class="small-lotus-icon" viewBox="0 0 24 24">
+            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6C14,7.5 12,10 12,10C12,10 10,7.5 10,6A2,2 0 0,1 12,4M12,18C12,18 9,15 9,13.5A3,3 0 0,1 12,10.5A3,3 0 0,1 15,13.5C15,15 12,18 12,18Z" />
+          </svg>
+        </div>
+
+        <p class="hero-subtitle">Maharashtra leads the nation with 25 temples, 2,10,934 books distributed, and 801 Harinaam programs.</p>
+      </div>
+
+      <!-- Core Values / Mini Feature Badges -->
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,16.5L7.5,13L8.91,11.59L11,13.67L15.09,9.58L16.5,11L11,16.5Z"/>
+            </svg>
+          </div>
+          <div class="feature-title">Uniting Temples</div>
+          <div class="feature-desc">Strengthening temples across India</div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"/>
+            </svg>
+          </div>
+          <div class="feature-title">Spreading Wisdom</div>
+          <div class="feature-desc">Vedic knowledge & distribution</div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon-wrapper">
+            <svg viewBox="0 0 24 24">
+              <path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"/>
+            </svg>
+          </div>
+          <div class="feature-title">Serving Society</div>
+          <div class="feature-desc">Promoting spiritual culture & values</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MIDDLE IMAGE SECTION (Custom Clipped) -->
+    <div class="image-section">
+      <!-- High quality cropped preview of the assembly photo -->
+      <img class="assembly-img" src="images/maxresdefault.jpg" alt="ISKCON ICC Leadership Assembly">
+    </div>
+
+    <!-- 3. RIGHT SECTION (India Map & Actions) -->
+    <div class="right-section">
+      <!-- India Map Overlay Container -->
+      <div class="map-container">
+        <img src="images/india_map.png" alt="India Map" class="map-img" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+
+      <!-- serving context tag -->
+      <div class="serving-tag">
+        <svg class="pin-icon" viewBox="0 0 24 24">
+          <path d="M12,2A10,10 0 0,0 2,12C2,16.58 10,22 12,22C14,22 22,16.58 22,12A10,10 0 0,0 12,2M12,14A2,2 0 1,1 14,12A2,2 0 0,1 12,14Z" />
+        </svg>
+        <div class="serving-text">
+          Serving every state with <strong>devotion, knowledge</strong> and <strong>compassion</strong>.
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <a href="https://iskconicc.iskconbhiwandi.org/" class="explore-btn" target="_blank">
+        Explore More
+        <svg viewBox="0 0 24 24">
+          <path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- 4. STATISTICS OVERLAY (Float Card across Center Bottom) -->
+    <div class="stats-overlay">
+      <!-- Metric 1 -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/>
+        </svg>
+        <span class="stat-value">92+</span>
+        <span class="stat-label">Total Branches</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <!-- Metric 2 -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A10,10 0 0,0 2,12C2,18.14 9,22 12,22C15,22 22,18.14 22,12A10,10 0 0,0 12,2Z"/>
+        </svg>
+        <span class="stat-value">226+</span>
+        <span class="stat-label">Centres & Outposts</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <!-- Metric 3 -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <path d="M19,2H5A2,2 0 0,0 3,4V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V4A2,2 0 0,0 19,2M19,20H5V4H7V12L9.5,9.5L12,12V4H19V20Z"/>
+        </svg>
+        <span class="stat-value">2.00 Cr+</span>
+        <span class="stat-label">Books Distributed</span>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <!-- Metric 4 -->
+      <div class="stat-item">
+        <svg class="stat-icon" viewBox="0 0 24 24">
+          <path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"/>
+        </svg>
+        <span class="stat-value">402+</span>
+        <span class="stat-label">Total Harinaam</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

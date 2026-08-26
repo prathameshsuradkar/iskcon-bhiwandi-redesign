@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources Directory Banner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue-gradient: linear-gradient(135deg, #003087 0%, #004B91 40%, #002366 100%);
+      --accent-cyan: #00d2c4;
+      --accent-cyan-hover: #00b0a5;
+      --text-white: #ffffff;
+      --text-light-blue: #a3c8ff;
+      --light-bg: #f3f7fa;
+      --font-stack: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #e5edf5;
+      font-family: var(--font-stack);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Main Container representing the complete banner space (930px x 420px) */
+    .banner-container {
+      position: relative;
+      width: 930px;
+      height: 420px;
+      background-color: var(--light-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 35, 102, 0.15);
+      display: block;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* 1. LEFT CONTENT PANEL */
+    .left-panel {
+      background: var(--primary-blue-gradient);
+      position: relative;
+      padding: 40px 100px;
+      color: var(--text-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Logo Header */
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-img {
+      width: 44px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      font-size: 9.5px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* Title Block */
+    .title-block {
+      margin-top: 15px;
+      text-align: center;
+      padding-right: 10px;
+    }
+
+    .main-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .main-title span {
+      color: var(--accent-cyan);
+    }
+
+    .subtitle-text {
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 400;
+      color: var(--text-light-blue);
+      margin-top: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Resources List Cards */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .resource-item-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 1);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #333333;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .resource-item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      border-color: var(--accent-cyan);
+    }
+
+    .resource-info-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .resource-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(0, 48, 135, 0.08);
+      border: 1px solid rgba(0, 48, 135, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      fill: #003087;
+    }
+
+    .resource-icon-box svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .resource-meta-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resource-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #003087;
+    }
+
+    .resource-count {
+      font-size: 9px;
+      color: #666666;
+    }
+
+    .btn-arrow-right {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0, 48, 135, 0.05);
+      border: 1px solid rgba(0, 48, 135, 0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #003087;
+      transition: all 0.2s ease;
+    }
+
+    .resource-item-card:hover .btn-arrow-right {
+      background: rgba(0, 210, 196, 0.15);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .btn-arrow-right svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Footer Pill Box */
+    .footer-pill-box {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .explore-btn {
+      background: transparent;
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      border-radius: 24px;
+      padding: 10px 24px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .explore-btn:hover {
+      background: var(--accent-cyan);
+      color: var(--text-white) !important;
+      box-shadow: 0 4px 12px rgba(0, 210, 196, 0.2);
+    }
+
+    .explore-btn svg {
+      width: 10px;
+      height: 10px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5px;
+      transition: transform 0.2s ease;
+    }
+
+    .explore-btn:hover svg {
+      transform: translateX(3px);
+
+
+
+
+
+    .value-icon-wrap svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .value-title {
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 1px;
+    }
+
+    .value-desc {
+      font-size: 6.5px;
+      font-weight: 400;
+      color: var(--text-light-blue);
+      line-height: 1.2;
+    }
+
+
+    /* Responsive scaling for viewing on smaller/larger monitors */
+    @media (max-width: 960px) {
+      .banner-container {
+        transform: scale(0.9);
+        transform-origin: center center;
+        margin: -20px 0;
+      }
+    }
+    @media (max-width: 840px) {
+      .banner-container {
+        transform: scale(0.8);
+      }
+    }
+
+      /* Mobile Responsive Dimensions (290px x 576px) */
+      @media (max-width: 480px) {
+        body {
+          padding: 5px;
+        }
+        .banner-container {
+          width: 290px;
+          height: 420px; /* Preserve height */
+          transform: none !important;
+          margin: 0 auto;
+          border-radius: 16px;
+        }
+
+        /* 1. Left Content Panel */
+        .left-panel {
+          padding: 15px;
+        }
+        .main-title {
+          font-size: 18px;
+        }
+        .subtitle-text {
+          font-size: 9px;
+        }
+        .resources-grid {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .resource-item-card {
+          padding: 8px;
+        }
+        .resource-icon-box {
+          width: 20px;
+          height: 20px;
+        }
+        .resource-name {
+          font-size: 9.5px;
+        }
+        .resource-count {
+          font-size: 7px;
+        }
+        .btn-arrow-right {
+          width: 16px;
+          height: 16px;
+        }
+        .explore-btn {
+          padding: 5px 12px;
+          font-size: 8px;
+        }
+      }
+  </style>
+</head>
+<body>
+
+  <div class="banner-container">
+    
+    <!-- 1. LEFT CONTENT PANEL -->
+    <div class="left-panel">
+      <!-- Logo Header -->
+      <div class="logo-header">
+        <img src="images/logo_bhiwandi.png" alt="ISKCON Logo" class="logo-img">
+        <div class="logo-text">
+          Indian<br>Continental<br>Committee (ICC)
+        </div>
+      </div>
+
+      <!-- Main Headline Content -->
+      <div class="title-block">
+        <h1 class="main-title">Resources & <span>Media Directory</span></h1>
+        <p class="subtitle-text">Official library containing multimedia guides and procedural guidelines.</p>
+      </div>
+
+      <!-- Resources Links Grid (Showing first 4 categories to fit layout proportions) -->
+      <div class="resources-grid">
+        <!-- Card 1: Audio -->
+        <a href="#" class="resource-item-card">
+          <div class="resource-info-wrap">
+            <div class="resource-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </div>
+            <div class="resource-meta-text">
+              <span class="resource-name">Audio Lectures</span>
+              <span class="resource-count">6 Added</span>
+            </div>
+          </div>
+          <div class="btn-arrow-right">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <!-- Card 2: Banners & Posters -->
+        <a href="#" class="resource-item-card">
+          <div class="resource-info-wrap">
+            <div class="resource-icon-box">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="resource-meta-text">
+              <span class="resource-name">Posters & Banners</span>
+              <span class="resource-count">1 Added</span>
+            </div>
+          </div>
+          <div class="btn-arrow-right">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <!-- Card 3: Yatra Guides -->
+        <a href="#" class="resource-item-card">
+          <div class="resource-info-wrap">
+            <div class="resource-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="resource-meta-text">
+              <span class="resource-name">Yatra Galleries</span>
+              <span class="resource-count">11 Added</span>
+            </div>
+          </div>
+          <div class="btn-arrow-right">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+
+        <!-- Card 4: Videos & Media -->
+        <a href="#" class="resource-item-card">
+          <div class="resource-info-wrap">
+            <div class="resource-icon-box">
+              <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            </div>
+            <div class="resource-meta-text">
+              <span class="resource-name">Videos & Media</span>
+              <span class="resource-count">6 Added</span>
+            </div>
+          </div>
+          <div class="btn-arrow-right">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- Footer Pill / Action Button -->
+      <div class="footer-pill-box">
+        <a href="#" class="explore-btn">
+          Explore More Resources
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

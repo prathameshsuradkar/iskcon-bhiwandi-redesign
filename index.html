@@ -421,7 +421,1388 @@
     </div>
   </section>
 
-  <!-- ARATI TIMINGS / SCHEDULE SECTION -->
+  <!-- UPCOMING GRAND FESTIVALS SLIDER CAROUSEL SECTION -->
+  <style>
+    .festivals-carousel-sec {
+      background: #FFFDF9;
+      padding: 2.5rem 0;
+      border-top: 1.5px solid #F0E8D9;
+      border-bottom: 1.5px solid #F0E8D9;
+      position: relative;
+      overflow: hidden;
+    }
+    .festivals-carousel-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+    .festivals-carousel-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      min-height: 440px;
+    }
+    .festivals-carousel-slide {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+      width: 100%;
+    }
+    .festivals-carousel-slide.active {
+      display: block;
+      opacity: 1;
+    }
+    
+    /* Outer Slider Arrows */
+    .festivals-carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #8F1D2C;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 20;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+    .festivals-carousel-nav-btn:hover {
+      background: var(--gold);
+      color: #36050A;
+    }
+    .festivals-carousel-prev {
+      left: -23px;
+    }
+    .festivals-carousel-next {
+      right: -23px;
+    }
+    
+    /* Outer Slider Dots */
+    .festivals-carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 30px;
+    }
+    .festivals-carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #EAE4D9;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    .festivals-carousel-dot.active {
+      background: #8F1D2C;
+      transform: scale(1.15);
+    }
+
+    @media (max-width: 1240px) {
+      .festivals-carousel-prev {
+        left: 5px;
+      }
+      .festivals-carousel-next {
+        right: 5px;
+      }
+      .festivals-carousel-nav-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 0.8rem;
+      }
+    }
+    
+    .janmashtami-premium-banner {
+      background: linear-gradient(135deg, #5C1010 0%, #36050A 100%);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .janmashtami-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+      min-height: 440px;
+      position: relative;
+    }
+    .janmashtami-left {
+      padding: 45px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+      text-align: left;
+    }
+    .janmashtami-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 100 100" opacity="0.02" fill="%23FFE082"><circle cx="50" cy="50" r="40" stroke="%23FFE082" stroke-width="0.3" fill="none"/></svg>');
+      opacity: 0.7;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .janmashtami-sub {
+      color: #fffdf9;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .janmashtami-sub span.wing {
+      color: var(--gold);
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+    .janmashtami-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+      color: var(--gold);
+      margin: 0 0 18px 0;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .janmashtami-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0 0 28px 0;
+      max-width: 95%;
+    }
+    .janmashtami-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+    .janmashtami-info-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .janmashtami-info-card .info-icon {
+      font-size: 1.5rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .janmashtami-info-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .janmashtami-info-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+    .janmashtami-info-value {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+    .janmashtami-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-premium-gold {
+      background-color: var(--gold);
+      color: #36050A;
+      font-weight: 700;
+      border: 1.5px solid var(--gold);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Cinzel', serif;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-premium-gold:hover {
+      background-color: transparent;
+      color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212,175,55,0.25);
+    }
+    .btn-premium-outline {
+      background-color: transparent;
+      color: #ffffff;
+      font-weight: 700;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Cinzel', serif;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-premium-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+      background-color: rgba(255,255,255,0.02);
+    }
+    .janmashtami-right {
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0d;
+      min-height: 350px;
+    }
+    .janmashtami-slide, .blog-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+    .janmashtami-slide.active, .blog-slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .gold-arch-overlay {
+      position: absolute;
+      left: -1px;
+      right: auto;
+      top: -1px;
+      bottom: -1px;
+      width: 75px;
+      z-index: 4;
+      pointer-events: none;
+      height: calc(100% + 2px);
+    }
+    .janmashtami-nav-arrows {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .janmashtami-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(54, 5, 10, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.72rem;
+    }
+    .janmashtami-arrow:hover {
+      background: var(--gold);
+      color: #36050A;
+      border-color: var(--gold);
+    }
+    .janmashtami-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .janmashtami-dot, .blog-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .janmashtami-dot.active, .blog-dot.active {
+      background: var(--gold);
+      width: 18px;
+      border-radius: 4px;
+    }
+
+    @keyframes tracking-pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(40, 167, 69, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+    }
+
+    @media (max-width: 991px) {
+      .janmashtami-split {
+        grid-template-columns: 1fr;
+      }
+      .janmashtami-left {
+        padding: 35px 25px;
+      }
+      .janmashtami-right {
+        min-height: 280px;
+        height: 320px;
+      }
+      .gold-arch-overlay {
+        display: none;
+      }
+      .janmashtami-info-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .btn-premium-gold, .btn-premium-outline {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    /* Ratha Yatra Premium Mockup Banner Styles */
+    .ratha-banner-card {
+      background: #36050a;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .ratha-top-section {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      align-items: stretch;
+      min-height: 460px;
+      position: relative;
+    }
+    .ratha-left-content {
+      padding: 45px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      color: #fffdf9;
+      z-index: 3;
+      position: relative;
+      grid-column: 2;
+    }
+    .ratha-left-content::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 100 100" opacity="0.03" fill="%23FFE082"><circle cx="50" cy="50" r="40" stroke="%23FFE082" stroke-width="0.5" fill="none"/></svg>');
+      opacity: 0.8;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .ratha-glory-sub {
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ratha-glory-sub span.wing {
+      font-size: 0.9rem;
+    }
+    .ratha-main-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      color: #ffffff;
+      margin: 0 0 20px 0;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .ratha-main-title span {
+      color: var(--gold);
+    }
+    .ratha-verse-box {
+      font-family: 'Georgia', serif;
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--gold-lt);
+      border-left: 2px solid var(--gold);
+      padding-left: 15px;
+      margin: 0 0 20px 0;
+      line-height: 1.5;
+    }
+    .ratha-desc-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0 0 30px 0;
+      max-width: 95%;
+    }
+    .ratha-action-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ratha-btn-gold {
+      background-color: var(--gold);
+      color: #36050c;
+      font-weight: 700;
+      border: 1.5px solid var(--gold);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .ratha-btn-gold:hover {
+      background-color: transparent;
+      color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.25);
+    }
+    .ratha-btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      font-weight: 700;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .ratha-btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+    .ratha-right-slideshow {
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0d;
+      min-height: 380px;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .ratha-inner-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+    .ratha-inner-slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .ratha-arch-overlay {
+      position: absolute;
+      right: -1px;
+      left: auto;
+      top: -1px;
+      bottom: -1px;
+      width: 75px;
+      z-index: 4;
+      pointer-events: none;
+      height: calc(100% + 2px);
+      transform: scaleX(-1);
+    }
+    
+    /* Coming Soon Card Overlay */
+    .ratha-coming-soon-card {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      right: 25px;
+      z-index: 5;
+      background: rgba(54, 5, 10, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .ratha-coming-soon-card svg {
+      flex-shrink: 0;
+    }
+    .ratha-coming-soon-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .ratha-coming-soon-lbl {
+      color: var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 2px;
+    }
+    .ratha-coming-soon-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .ratha-coming-soon-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 8px;
+    }
+    .ratha-coming-soon-btn {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s;
+    }
+    .ratha-coming-soon-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* Outer Slider Arrows in Right Slideshow Area */
+    .ratha-nav-arrows {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: auto;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .ratha-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(54, 5, 10, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.72rem;
+    }
+    .ratha-arrow:hover {
+      background: var(--gold);
+      color: #36050A;
+      border-color: var(--gold);
+    }
+
+    /* Middle Section: Pillars Row */
+    .ratha-pillars-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #2b0307;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 25px 20px;
+      gap: 20px;
+    }
+    .ratha-pillar {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+    }
+    .ratha-pillar-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      background: rgba(255,255,255,0.02);
+      flex-shrink: 0;
+    }
+    .ratha-pillar-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ratha-pillar-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .ratha-pillar-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Bottom Section: Countdown Band */
+    .ratha-bottom-band {
+      background: #FAF6EE;
+      padding: 15px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+    }
+    .ratha-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      text-align: left;
+    }
+    .ratha-bottom-sticker {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .ratha-bottom-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .ratha-bottom-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #36050A;
+    }
+    .ratha-bottom-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      color: #7A6953;
+      font-weight: 500;
+    }
+    
+    /* Countdown boxes style in bottom band */
+    .ratha-bottom-timer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ratha-timer-unit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ratha-timer-num {
+      background: #ffffff;
+      border: 1px solid #E5D5BC;
+      border-radius: 6px;
+      width: 44px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #36050A;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .ratha-timer-lbl {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #8C785C;
+      letter-spacing: 0.5px;
+    }
+    .ratha-bottom-btn {
+      background: #36050A;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ratha-bottom-btn:hover {
+      background: var(--gold);
+      color: #36050A;
+    }
+
+    @media (max-width: 991px) {
+      .ratha-top-section {
+        grid-template-columns: 1fr;
+      }
+      .ratha-left-content {
+        padding: 35px 25px;
+      }
+      .ratha-right-slideshow {
+        min-height: 320px;
+        height: 350px;
+      }
+      .ratha-arch-overlay {
+        display: none;
+      }
+      .ratha-coming-soon-card {
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+        padding: 12px 15px;
+        gap: 12px;
+      }
+      .ratha-coming-soon-desc {
+        display: none;
+      }
+      .ratha-pillars-row {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px 15px;
+        gap: 15px;
+      }
+      .ratha-bottom-band {
+        flex-direction: column;
+        padding: 20px 15px;
+        text-align: center;
+      }
+      .ratha-bottom-left {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .ratha-bottom-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 575px) {
+      .ratha-pillars-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <section class="festivals-carousel-sec" id="featured-festivals">
+    <div class="festivals-carousel-container">
+
+
+      <!-- Outer Carousel Viewport -->
+      <div class="festivals-carousel-viewport reveal">
+        
+        <!-- Slide 1: Premium Janmashtami Banner -->
+        <div class="festivals-carousel-slide active">
+          <div class="janmashtami-premium-banner">
+            <div class="janmashtami-split">
+              <!-- Left Column: Content & Actions -->
+              <div class="janmashtami-left">
+                <span class="janmashtami-sub">
+                  <span class="wing">⚜</span> GLORY TO SRI SRI RADHA KRISHNA <span class="wing">⚜</span>
+                </span>
+                <h2 class="janmashtami-title">Join Us for Sri Krishna Janmashtami 2026</h2>
+                <p class="janmashtami-desc">
+                  Celebrate the divine appearance of Lord Krishna with live kirtans, discourses, and special abhishek. Participate online and receive His mercy.
+                </p>
+                <!-- Info grid cards -->
+                <div class="janmashtami-info-grid">
+                  <div class="janmashtami-info-card">
+                    <div class="info-icon">📅</div>
+                    <div class="janmashtami-info-text">
+                      <span class="janmashtami-info-label">Appearance Day</span>
+                      <span class="janmashtami-info-value">4 Sep 2026</span>
+                    </div>
+                  </div>
+                  <div class="janmashtami-info-card">
+                    <div class="info-icon">🕒</div>
+                    <div class="janmashtami-info-text">
+                      <span class="janmashtami-info-label">Time</span>
+                      <span class="janmashtami-info-value">12:00 AM (IST) Onwards</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Button CTA -->
+                <div class="janmashtami-buttons">
+                  <a href="janmashtami-2026.html" class="btn-premium-gold">View Details</a>
+                  <a href="donation-form.html" class="btn-premium-outline">Offer Seva Online</a>
+                </div>
+              </div>
+              <!-- Right Column: Interactive Slideshow -->
+              <div class="janmashtami-right">
+                <!-- Custom gold arch mask overlay -->
+                <svg class="gold-arch-overlay" viewBox="0 0 100 600" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="jmaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#5c1010" />
+                      <stop offset="100%" stop-color="#36050a" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 100 0 C 40 0, 10 80, 10 180 C 10 220, 60 260, 60 300 C 60 340, 10 380, 10 420 C 10 520, 40 600, 100 600 L 0 600 L 0 0 Z" fill="url(#jmaskGrad)"/>
+                  <path d="M 100 0 C 40 0, 10 80, 10 180 C 10 220, 60 260, 60 300 C 60 340, 10 380, 10 420 C 10 520, 40 600, 100 600" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+                </svg>
+                <!-- Image slides -->
+                <div class="janmashtami-slide active" style="background-image: url('images/Sri Krishna Janmashtami 2025/JA1.JPG');"></div>
+                <div class="janmashtami-slide" style="background-image: url('images/Sri Krishna Janmashtami 2025/JA10.JPG');"></div>
+                <div class="janmashtami-slide" style="background-image: url('images/Sri Krishna Janmashtami 2025/JA11.JPG');"></div>
+                <div class="janmashtami-slide" style="background-image: url('images/Sri Krishna Janmashtami 2025/JA12.JPG');"></div>
+                <!-- Nav Arrows -->
+                <div class="janmashtami-nav-arrows">
+                  <button class="janmashtami-arrow prev" aria-label="Previous Slide">◀</button>
+                  <button class="janmashtami-arrow next" aria-label="Next Slide">▶</button>
+                </div>
+                <!-- Pagination Dots -->
+                <div class="janmashtami-dots">
+                  <span class="janmashtami-dot active"></span>
+                  <span class="janmashtami-dot"></span>
+                  <span class="janmashtami-dot"></span>
+                  <span class="janmashtami-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Premium Ratha Yatra Banner -->
+        <div class="festivals-carousel-slide">
+          <div class="ratha-banner-card">
+            
+            <!-- Top Section: Grid content and slideshow -->
+            <div class="ratha-top-section">
+              <!-- Left Content Area -->
+              <div class="ratha-left-content">
+                <span class="ratha-glory-sub">
+                  <span class="wing">⚜</span> GLORY TO LORD JAGANNATH <span class="wing">⚜</span>
+                </span>
+                <h2 class="ratha-main-title">Join Us for <br><span>Jagannath Ratha Yatra 2026</span></h2>
+                
+                <div class="ratha-verse-box">
+                  "rathasthaṁ keśavaṁ dṛṣṭvā punar janma na vidyate" <br>
+                  <span style="font-size: 0.76rem; opacity: 0.8; display: block; margin-top: 4px;">— One who sees Lord Jagannath on His chariot does not take birth again.</span>
+                </div>
+                
+                <p class="ratha-desc-text">
+                  Join us on Saturday, 27th June 2026 for a magnificent procession through the streets of Bhiwandi, featuring ecstatic Harinaam Sankirtan, chariot pulling, and mass Mahaprasadam distribution.
+                </p>
+                
+                <div class="ratha-action-btns">
+                  <a href="ratha-yatra-donation.html" class="ratha-btn-gold">
+                    <span style="font-size: 1.2rem; line-height: 1;">📅</span>
+                    <span>JOIN US ONLINE<br><strong style="font-size: 0.82rem; font-family: 'Cinzel';">LIVE DARSHAN</strong></span>
+                  </a>
+                  <a href="book-online-puja.html" class="ratha-btn-outline">
+                    <span style="font-size: 1.2rem; line-height: 1;">▶</span>
+                    <span>WATCH LIVE<br><strong style="font-size: 0.82rem; font-family: 'Cinzel';">ON ZOOM</strong></span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Slideshow Area -->
+              <div class="ratha-right-slideshow">
+                <!-- Arch Mask -->
+                <svg class="ratha-arch-overlay" viewBox="0 0 100 600" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="rmaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#5C1010" />
+                      <stop offset="100%" stop-color="#36050A" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 100 0 C 10 150, 10 450, 100 600 L 0 600 L 0 0 Z" fill="url(#rmaskGrad)"/>
+                  <path d="M 100 0 C 10 150, 10 450, 100 600" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+                </svg>
+
+                <!-- Image Slides -->
+                <div class="ratha-inner-slide active" style="background-image: url('images/Jagannath Rath Yatra 2025/j15.JPG');"></div>
+                <div class="ratha-inner-slide" style="background-image: url('images/Jagannath Rath Yatra 2025/j8.JPG');"></div>
+                <div class="ratha-inner-slide" style="background-image: url('images/Jagannath Rath Yatra 2025/j9.JPG');"></div>
+
+                <!-- Navigation Arrows -->
+                <div class="ratha-nav-arrows">
+                  <button class="ratha-arrow prev-ratha" aria-label="Previous Slide">◀</button>
+                  <button class="ratha-arrow next-ratha" aria-label="Next Slide">▶</button>
+                </div>
+
+                <!-- Overlay Card: Coming Soon -->
+                <div class="ratha-coming-soon-card">
+                  <!-- SVG Chariot Line Icon -->
+                  <svg width="42" height="42" viewBox="0 0 64 64" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 32 6 L 24 16 L 40 16 Z" />
+                    <path d="M 32 2 L 32 6" />
+                    <circle cx="32" cy="2" r="1.5" fill="#D4AF37" />
+                    <rect x="20" y="16" width="24" height="24" rx="2" />
+                    <line x1="20" y1="28" x2="44" y2="28" />
+                    <line x1="26" y1="20" x2="26" y2="26" stroke-width="2.5" />
+                    <line x1="32" y1="20" x2="32" y2="26" stroke-width="2.5" />
+                    <line x1="38" y1="20" x2="38" y2="26" stroke-width="2.5" />
+                    <circle cx="23" cy="48" r="6" />
+                    <circle cx="23" cy="48" r="1.5" fill="#D4AF37" />
+                    <circle cx="41" cy="48" r="6" />
+                    <circle cx="41" cy="48" r="1.5" fill="#D4AF37" />
+                    <line x1="23" y1="40" x2="23" y2="42" />
+                    <line x1="41" y1="40" x2="41" y2="42" />
+                    <line x1="14" y1="40" x2="50" y2="40" />
+                  </svg>
+                  
+                  <div class="ratha-coming-soon-info">
+                    <span class="ratha-coming-soon-lbl">COMING SOON</span>
+                    <span class="ratha-coming-soon-title">Jagannath Ratha Yatra</span>
+                    <p class="ratha-coming-soon-desc">Experience the joy of devotion, unity and the Lord's mercy in this grand festival.</p>
+                    <a href="ratha-yatra-donation.html" class="ratha-coming-soon-btn">EXPLORE MORE ❯</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Slide 3: Premium Jagannath Rath Yatra Blog Guide Banner -->
+        <div class="festivals-carousel-slide">
+          <div class="janmashtami-premium-banner" style="background: linear-gradient(135deg, #36050a 0%, #1a0205 100%);">
+            <div class="janmashtami-split">
+              <!-- Left Column: Content & Actions -->
+              <div class="janmashtami-left">
+                <span class="janmashtami-sub">
+                  <span class="wing">⚜</span> WISDOM BLOG <span class="wing">⚜</span>
+                </span>
+                <h2 class="janmashtami-title">Jagannath Rath Yatra <br><span>Wisdom Guide</span></h2>
+                <p class="janmashtami-desc">
+                  What is the spiritual physics of the Chariot Festival? Why did Lord Jagannath promise Queen Gundicha to visit her annually? Read our latest feature article to uncover the secrets and benefits.
+                </p>
+                <div class="janmashtami-info-grid">
+                  <div class="janmashtami-info-card">
+                    <div class="info-icon">📅</div>
+                    <div class="janmashtami-info-text">
+                      <span class="janmashtami-info-label">Published Date</span>
+                      <span class="janmashtami-info-value">June 27, 2026</span>
+                    </div>
+                  </div>
+                  <div class="janmashtami-info-card">
+                    <div class="info-icon">📁</div>
+                    <div class="janmashtami-info-text">
+                      <span class="janmashtami-info-label">Category</span>
+                      <span class="janmashtami-info-value">Wisdom Guides</span>
+                    </div>
+                  </div>
+                </div>
+                <!-- Button CTA -->
+                <div class="janmashtami-buttons">
+                  <a href="blogs/rath-yatra-2026.html" class="btn-premium-gold">📖 Continue Reading</a>
+                  <a href="blogs.html" class="btn-premium-outline">📚 Explore Blogs</a>
+                </div>
+              </div>
+              <!-- Right Column: Interactive Slideshow -->
+              <div class="janmashtami-right">
+                <!-- Custom gold arch mask overlay -->
+                <svg class="gold-arch-overlay" viewBox="0 0 100 600" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="bmaskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#36050a" />
+                      <stop offset="100%" stop-color="#1a0205" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 100 0 C 40 0, 10 80, 10 180 C 10 220, 60 260, 60 300 C 60 340, 10 380, 10 420 C 10 520, 40 600, 100 600 L 0 600 L 0 0 Z" fill="url(#bmaskGrad)"/>
+                  <path d="M 100 0 C 40 0, 10 80, 10 180 C 10 220, 60 260, 60 300 C 60 340, 10 380, 10 420 C 10 520, 40 600, 100 600" stroke="#D4AF37" stroke-width="2.5" fill="none"/>
+                </svg>
+                <!-- Image slides -->
+                <div class="blog-slide active" style="background-image: url('images/Jagannath Rath Yatra 2025/j15.JPG');"></div>
+                <div class="blog-slide" style="background-image: url('images/Jagannath Rath Yatra 2025/j8.JPG');"></div>
+                <div class="blog-slide" style="background-image: url('images/Jagannath Rath Yatra 2025/j9.JPG');"></div>
+                <div class="janmashtami-nav-arrows">
+                  <button class="janmashtami-arrow prev-blog" aria-label="Previous Slide">◀</button>
+                  <button class="janmashtami-arrow next-blog" aria-label="Next Slide">▶</button>
+                </div>
+                <!-- Pagination Dots -->
+                <div class="janmashtami-dots">
+                  <span class="blog-dot active"></span>
+                  <span class="blog-dot"></span>
+                  <span class="blog-dot"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Premium Live Tracking Banner (Mockup Colors Match) -->
+        <div class="festivals-carousel-slide">
+          <div class="janmashtami-premium-banner" style="background: linear-gradient(135deg, #fcefe9 0%, #f5e2d8 100%); padding: 0; min-height: 460px; overflow: hidden; border-radius: 16px; border: 1px solid rgba(229,169,23,0.15);">
+            <div style="display: grid; grid-template-columns: 1.05fr 0.95fr; min-height: 460px; align-items: stretch;">
+              
+              <!-- Left Column: Light Peach Content -->
+              <div style="padding: 40px 45px; display: flex; flex-direction: column; justify-content: center; text-align: left; position: relative;">
+                <span style="color: #e5a917; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 12px; display: block;">
+                  ⚜ LIVE TRACKING ⚜
+                </span>
+                <h2 style="font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 2.8vw, 2.1rem); color: #8c1d21; line-height: 1.25; margin: 0 0 15px 0; font-weight: bold; text-transform: uppercase;">
+                  TRACK THE DIVINE JOURNEY <br>
+                  <span style="color: #e5a917;">JAGANNATH RATHA YATRA</span><br>
+                  <span style="font-size: 1.1rem; color: #8c1d21; font-weight: bold; display: block; margin-top: 5px; font-family: 'Cinzel';">Ratha Yatra Route</span>
+                </h2>
+                
+                <p style="font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.6; color: #4a3e3d; margin: 0 0 25px 0; max-width: 95%;">
+                  Follow the divine procession of Their Lordships as the chariot travels through Bhiwandi on Friday, 24th July 2026.
+                </p>
+
+                <!-- 3 Circular Icons Row -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px;">
+                  <div style="text-align: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #8c1d21; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px auto; color: #8c1d21; background: rgba(140,29,33,0.05);">📍</div>
+                    <span style="font-family: 'Cinzel', serif; font-size: 0.58rem; font-weight: bold; color: #8c1d21; display: block; text-transform: uppercase; margin-bottom: 2px;">Live Location</span>
+                    <span style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #6e5e5d; display: block; line-height: 1.3;">Real-time tracking of Rath</span>
+                  </div>
+                  <div style="text-align: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #8c1d21; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px auto; color: #8c1d21; background: rgba(140,29,33,0.05);">🔔</div>
+                    <span style="font-family: 'Cinzel', serif; font-size: 0.58rem; font-weight: bold; color: #8c1d21; display: block; text-transform: uppercase; margin-bottom: 2px;">Instant Updates</span>
+                    <span style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #6e5e5d; display: block; line-height: 1.3;">Alerts at major halts</span>
+                  </div>
+                  <div style="text-align: center;">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #8c1d21; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px auto; color: #8c1d21; background: rgba(140,29,33,0.05);">👥</div>
+                    <span style="font-family: 'Cinzel', serif; font-size: 0.58rem; font-weight: bold; color: #8c1d21; display: block; text-transform: uppercase; margin-bottom: 2px;">Stay Connected</span>
+                    <span style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #6e5e5d; display: block; line-height: 1.3;">Experience together</span>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                  <a href="#" class="btn-premium-gold" style="background: #8c1d21; border-color: #8c1d21; color: #ffffff; padding: 10px 20px; font-size: 0.72rem; letter-spacing: 0.5px;">📍 TRACK RATH LIVE</a>
+                  <a href="blogs/rath-yatra-2026.html" class="btn-premium-outline" style="background: #e5a917; border-color: #e5a917; color: #ffffff; padding: 10px 20px; font-size: 0.72rem; letter-spacing: 0.5px;">LEARN MORE</a>
+                </div>
+              </div>
+
+              <!-- Right Column: Cream Background (Timeline & Phone Mockup) -->
+              <div style="background: #FFFBF5; padding: 35px 30px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 15px; align-items: center; position: relative; border-left: 1px solid rgba(229,169,23,0.15);">
+                <!-- Decorative Arch separating left/right splits internally -->
+                <svg style="position: absolute; left: -1px; top: 0; bottom: 0; height: 100%; width: 35px; z-index: 5; pointer-events: none;" viewBox="0 0 100 600" preserveAspectRatio="none">
+                  <path d="M 0 0 C 80 150, 80 450, 0 600 Z" fill="#f5e2d8"/>
+                </svg>
+
+                <!-- 1. Vertical Timeline Column -->
+                <div style="padding-left: 15px; z-index: 2;">
+                  <span style="color: #8c7662; font-family: 'DM Sans', sans-serif; font-size: 0.62rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 2px;">📡 Live Tracking</span>
+                  <span style="color: #8c1d21; font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: bold; display: block; margin-bottom: 15px;">Bhiwandi Route</span>
+
+                  <!-- Timeline Nodes -->
+                  <div style="display: flex; flex-direction: column; gap: 20px; position: relative; padding-left: 15px; border-left: 1px dashed rgba(140,29,33,0.25);">
+                    <div style="position: relative;">
+                      <span style="position: absolute; left: -21px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #28a745; border: 2px solid #FFFBF5; box-shadow: 0 0 5px #28a745;"></span>
+                      <h4 style="font-family: 'Cinzel', serif; font-size: 0.65rem; color: #8c1d21; margin: 0; font-weight: bold;">AYAPPA TEMPLE</h4>
+                      <p style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #8c7662; margin: 0;">START - 02:00 PM</p>
+                    </div>
+                    <div style="position: relative;">
+                      <span style="position: absolute; left: -21px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #ffc107; border: 2px solid #FFFBF5;"></span>
+                      <h4 style="font-family: 'Cinzel', serif; font-size: 0.65rem; color: #8c1d21; margin: 0; font-weight: bold;">DHAMANKAR NAKA</h4>
+                      <p style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #8c7662; margin: 0;">MIDWAY CELEBRATIONS</p>
+                    </div>
+                    <div style="position: relative;">
+                      <span style="position: absolute; left: -21px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #dc3545; border: 2px solid #FFFBF5;"></span>
+                      <h4 style="font-family: 'Cinzel', serif; font-size: 0.65rem; color: #8c1d21; margin: 0; font-weight: bold;">VARAL DEVI CIRCLE</h4>
+                      <p style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #8c7662; margin: 0;">EVENING ARATI</p>
+                    </div>
+                    <div style="position: relative;">
+                      <span style="position: absolute; left: -21px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #007bff; border: 2px solid #FFFBF5;"></span>
+                      <h4 style="font-family: 'Cinzel', serif; font-size: 0.65rem; color: #8c1d21; margin: 0; font-weight: bold;">MAHARAJA GROUND</h4>
+                      <p style="font-family: 'DM Sans', sans-serif; font-size: 0.55rem; color: #8c7662; margin: 0;">GUNDICHA TEMPLE HALT</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. Phone Mockup Column -->
+                <div style="z-index: 2; height: 100%; display: flex; align-items: center; justify-content: center;">
+                  <!-- Styled Phone Container -->
+                  <div style="background: #000000; border: 4px solid #1a0205; border-radius: 20px; width: 100%; max-width: 145px; height: 290px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: flex; flex-direction: column; position: relative; border-color: #3E1E00;">
+                    <!-- Phone Camera Notch -->
+                    <div style="width: 45px; height: 10px; background: #000; border-radius: 0 0 6px 6px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 20;"></div>
+
+                    <!-- Screen Content -->
+                    <div style="flex-grow: 1; background: #f4efe4; background-image: radial-gradient(#dcd1ba 1px, transparent 1px); background-size: 10px 10px; display: flex; flex-direction: column; padding: 12px 6px 6px 6px; position: relative;">
+                      <!-- App Header -->
+                      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 4px;">
+                        <span style="font-size: 0.42rem; font-family: 'Cinzel', serif; font-weight: bold; color: #36050A;">Bhiwandi Route</span>
+                        <span style="font-size: 0.38rem; background: #28a745; color: #fff; padding: 1px 3px; border-radius: 2px;">LIVE</span>
+                      </div>
+
+                      <!-- Simulated Map Route -->
+                      <div style="flex-grow: 1; position: relative;">
+                        <svg viewBox="0 0 100 120" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+                          <!-- Road Route -->
+                          <path d="M 30 110 C 30 70, 70 70, 70 30" fill="none" stroke="#dcd1ba" stroke-width="4" stroke-linecap="round"/>
+                          <path d="M 30 110 C 30 70, 50 70, 50 70" fill="none" stroke="#28a745" stroke-width="3.5" stroke-linecap="round"/>
+                          <!-- Start / End Nodes -->
+                          <circle cx="30" cy="110" r="3" fill="#28a745"/>
+                          <circle cx="70" cy="30" r="3" fill="#dc3545"/>
+                        </svg>
+
+                        <!-- Pulse live marker on path -->
+                        <div style="position: absolute; left: 45%; top: 62%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;">
+                          <div style="width: 8px; height: 8px; background: #28a745; border-radius: 50%; box-shadow: 0 0 6px #28a745; animation: tracking-pulse 1.5s infinite;"></div>
+                        </div>
+                      </div>
+
+                      <!-- Current Location Card in App -->
+                      <div style="background: rgba(255,255,255,0.95); border: 1px solid rgba(62,30,0,0.1); border-radius: 6px; padding: 4px 6px; display: flex; flex-direction: column; text-align: left;">
+                        <span style="font-size: 0.38rem; color: #8c7662; font-weight: bold; text-transform: uppercase;">Near Dhamankar Naka</span>
+                        <span style="font-size: 0.35rem; color: #36050A; font-family: 'DM Sans'; font-weight: bold;">Status: Moving</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Outer Carousel Navigation Buttons -->
+      <button class="festivals-carousel-nav-btn festivals-carousel-prev" aria-label="Previous Festival">◀</button>
+      <button class="festivals-carousel-nav-btn festivals-carousel-next" aria-label="Next Festival">▶</button>
+      
+      <!-- Outer Carousel Pagination Dots -->
+      <div class="festivals-carousel-dots">
+        <span class="festivals-carousel-dot active"></span>
+        <span class="festivals-carousel-dot"></span>
+        <span class="festivals-carousel-dot"></span>
+        <span class="festivals-carousel-dot"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Janmashtami Sub-Slider Script -->
+  <script>
+    (function() {
+      let activeIndex = 0;
+      const slides = document.querySelectorAll('.janmashtami-slide');
+      const dots = document.querySelectorAll('.janmashtami-dot');
+      const totalSlides = slides.length;
+      let slideInterval;
+
+      function showSlide(index) {
+        slides[activeIndex].classList.remove('active');
+        dots[activeIndex].classList.remove('active');
+        activeIndex = (index + totalSlides) % totalSlides;
+        slides[activeIndex].classList.add('active');
+        dots[activeIndex].classList.add('active');
+      }
+
+      function nextSlide() { showSlide(activeIndex + 1); }
+      function prevSlide() { showSlide(activeIndex - 1); }
+      function startInterval() { slideInterval = setInterval(nextSlide, 3500); }
+      function resetInterval() { clearInterval(slideInterval); startInterval(); }
+
+      document.querySelector('.janmashtami-arrow.next').addEventListener('click', () => { nextSlide(); resetInterval(); });
+      document.querySelector('.janmashtami-arrow.prev').addEventListener('click', () => { prevSlide(); resetInterval(); });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => { showSlide(idx); resetInterval(); });
+      });
+
+      startInterval();
+    })();
+  </script>
+
+  <!-- Ratha Yatra Sub-Slider Script -->
+  <script>
+    (function() {
+      let currentSlideIndex = 0;
+      const slides = document.querySelectorAll('.ratha-inner-slide');
+      const totalSlides = slides.length;
+      let slideInterval;
+
+      function showSlide(index) {
+        if (slides.length === 0) return;
+        slides[currentSlideIndex].classList.remove('active');
+        currentSlideIndex = (index + totalSlides) % totalSlides;
+        slides[currentSlideIndex].classList.add('active');
+      }
+
+      function nextSlide() { showSlide(currentSlideIndex + 1); }
+      function prevSlide() { showSlide(currentSlideIndex - 1); }
+      function startInterval() { slideInterval = setInterval(nextSlide, 3200); }
+      function resetInterval() { clearInterval(slideInterval); startInterval(); }
+
+      const nextBtn = document.querySelector('.next-ratha');
+      const prevBtn = document.querySelector('.prev-ratha');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => { nextSlide(); resetInterval(); });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => { prevSlide(); resetInterval(); });
+      }
+
+      startInterval();
+    })();
+  </script>
+
+  <!-- Wisdom Blog Sub-Slider Script -->
+  <script>
+    (function() {
+      let activeIndex = 0;
+      const slides = document.querySelectorAll('.blog-slide');
+      const dots = document.querySelectorAll('.blog-dot');
+      const totalSlides = slides.length;
+      let slideInterval;
+
+      function showSlide(index) {
+        if (slides.length === 0) return;
+        slides[activeIndex].classList.remove('active');
+        dots[activeIndex].classList.remove('active');
+        activeIndex = (index + totalSlides) % totalSlides;
+        slides[activeIndex].classList.add('active');
+        dots[activeIndex].classList.add('active');
+      }
+
+      function nextSlide() { showSlide(activeIndex + 1); }
+      function prevSlide() { showSlide(activeIndex - 1); }
+      function startInterval() { slideInterval = setInterval(nextSlide, 3500); }
+      function resetInterval() { clearInterval(slideInterval); startInterval(); }
+
+      const nextBtn = document.querySelector('.next-blog');
+      const prevBtn = document.querySelector('.prev-blog');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => { nextSlide(); resetInterval(); });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => { prevSlide(); resetInterval(); });
+      }
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => { showSlide(idx); resetInterval(); });
+      });
+
+      startInterval();
+    })();
+  </script>
+
+  <!-- Bottom Band Real-Time Countdown Script -->
+  <script>
+    (function() {
+      const rDays = document.getElementById('rcDays');
+      const rHours = document.getElementById('rcHours');
+      const rMins = document.getElementById('rcMinutes');
+      const rSecs = document.getElementById('rcSeconds');
+      const target = new Date("August 16, 2026 00:00:00").getTime();
+
+      function update() {
+        const now = new Date().getTime();
+        const dist = target - now;
+        if (dist < 0) {
+          if (rDays) rDays.textContent = "00";
+          if (rHours) rHours.textContent = "00";
+          if (rMins) rMins.textContent = "00";
+          if (rSecs) rSecs.textContent = "00";
+          return;
+        }
+        const d = Math.floor(dist / (1000 * 60 * 60 * 24));
+        const h = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((dist % (1000 * 60)) / 1000);
+
+        if (rDays) rDays.textContent = d < 10 ? "0" + d : d;
+        if (rHours) rHours.textContent = h < 10 ? "0" + h : h;
+        if (rMins) rMins.textContent = m < 10 ? "0" + m : m;
+        if (rSecs) rSecs.textContent = s < 10 ? "0" + s : s;
+      }
+      setInterval(update, 1000);
+      update();
+    })();
+  </script>
+
+  <!-- Outer Featured Festivals Carousel Script -->
+  <script>
+    (function() {
+      let activeFestIndex = 0;
+      const slides = document.querySelectorAll('.festivals-carousel-slide');
+      const dots = document.querySelectorAll('.festivals-carousel-dot');
+      const totalFestSlides = slides.length;
+
+      function showFestSlide(index) {
+        slides[activeFestIndex].classList.remove('active');
+        dots[activeFestIndex].classList.remove('active');
+        activeFestIndex = (index + totalFestSlides) % totalFestSlides;
+        slides[activeFestIndex].classList.add('active');
+        dots[activeFestIndex].classList.add('active');
+      }
+
+      document.querySelector('.festivals-carousel-next').addEventListener('click', () => {
+        showFestSlide(activeFestIndex + 1);
+      });
+
+      document.querySelector('.festivals-carousel-prev').addEventListener('click', () => {
+        showFestSlide(activeFestIndex - 1);
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+          showFestSlide(idx);
+        });
+      });
+    })();
+  </script>
   <section class="section aratis-schedule-sec" id="schedule">
     <div class="container">
       

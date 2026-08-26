@@ -262,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const countdownHours = document.getElementById('cHours');
   const countdownMinutes = document.getElementById('cMinutes');
   const countdownSeconds = document.getElementById('cSeconds');
-  const targetDate = new Date("August 16, 2026 00:00:00").getTime();
+  const targetDate = new Date("September 4, 2026 00:00:00").getTime();
 
   const updateCountdown = () => {
     const now = new Date().getTime();

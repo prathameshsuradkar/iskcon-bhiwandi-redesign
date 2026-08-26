@@ -10,9 +10,14 @@
   <style>
     .blog-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 3rem;
       margin-top: 3rem;
+    }
+    @media (max-width: 768px) {
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .blog-card {
       background: var(--white);
@@ -265,7 +270,29 @@
 
       <!-- Blogs Grid -->
       <div class="blog-grid">
-        <!-- Blog 0: Snana Yatra 2026 -->
+        <!-- Blog 0: Gundicha Marjana 2026 -->
+        <a href="blogs/gundicha-marjana-2026.html" class="blog-card reveal" style="text-decoration: none; color: inherit;">
+          <div class="blog-img" style="background-image: url('images/deity_altar.jpg');"></div>
+          <div class="blog-info">
+            <span class="blog-date">July 15, 2026</span>
+            <h3>Gundicha Marjana 2026: Significance and 5 Lessons</h3>
+            <p class="blog-excerpt">Commemorating Sri Chaitanya Mahaprabhu personally leading the cleaning of Gundicha Temple before Rath Yatra.</p>
+            <span class="blog-readmore">Read Article ➔</span>
+          </div>
+        </a>
+
+        <!-- Blog 0.2: Ratha Yatra 2026 -->
+        <a href="blogs/rath-yatra-2026.html" class="blog-card reveal" style="text-decoration: none; color: inherit;">
+          <div class="blog-img" style="background-image: url('images/Jagannath Rath Yatra 2025/j15.JPG');"></div>
+          <div class="blog-info">
+            <span class="blog-date">June 27, 2026</span>
+            <h3>What is Rath Yatra and Why is it Celebrated?</h3>
+            <p class="blog-excerpt">Discover the meaning, significance, benefits, and history of Lord Jagannath's annual chariot festival.</p>
+            <span class="blog-readmore">Read Article ➔</span>
+          </div>
+        </a>
+
+        <!-- Blog 0.5: Snana Yatra 2026 -->
         <a href="blogs/snana-yatra-2026.html" class="blog-card reveal" style="text-decoration: none; color: inherit;">
           <div class="blog-img" style="background-image: url('images/Snana Yatra.jpg');"></div>
           <div class="blog-info">

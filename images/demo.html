@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Sticker Demo</title>
+<style>
+  body{
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    background:#fdf8f0;
+    margin:0;
+    padding:40px 20px;
+  }
+  h2{ text-align:center; color:#7a1f1f; margin-bottom:6px;}
+  p.sub{ text-align:center; color:#888; margin-top:0; font-size:14px;}
+
+  /* ---------- DEMO 1: plain drop-in sticker ---------- */
+  .demo-box{
+    max-width:700px; margin:30px auto 70px; text-align:center;
+    background:#fff; border-radius:16px; padding:30px;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+  }
+  .sticker-img{
+    width:220px;
+    height:auto;
+    display:inline-block;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
+  }
+
+  /* ---------- DEMO 2: walking along the route path ---------- */
+  .route-wrap{
+    position:relative;
+    max-width:900px;
+    margin:0 auto;
+    background:#fff;
+    border-radius:16px;
+    padding:40px 20px 70px;
+    box-shadow:0 8px 30px rgba(0,0,0,.06);
+    overflow:hidden;
+  }
+  .stop-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    margin-bottom:90px;
+    z-index:2;
+  }
+  .stop{
+    background:linear-gradient(135deg,#ff8a1e,#f2600a);
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    padding:14px 18px;
+    border-radius:30px;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+    white-space:nowrap;
+  }
+  .stop.start{ background:linear-gradient(135deg,#c72d2d,#8f1b1b); }
+  .stop.end{ background:linear-gradient(135deg,#2d8f3f,#1c5e28); }
+
+  .path-svg{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+  }
+
+  /* the walker follows the SVG path using offset-path */
+  .walker{
+    position:absolute;
+    width:110px;
+    height:auto;
+    top:0; left:0;
+    offset-path: path('M 60,60 C 300,60 300,60 480,60 C 600,60 620,180 480,220 L 60,220');
+    offset-rotate: 0deg;
+    animation: walk-path 9s linear infinite;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,.2));
+  }
+  @keyframes walk-path{
+    0%   { offset-distance: 0%; }
+    100% { offset-distance: 100%; }
+  }
+
+  .note{
+    text-align:center; color:#999; font-size:13px; max-width:600px; margin:16px auto 0;
+  }
+  code{ background:#f2f2f2; padding:2px 6px; border-radius:4px; font-size:12px;}
+</style>
+</head>
+<body>
+
+  <h2>1. Drop-in animated sticker</h2>
+  <p class="sub">Just an &lt;img&gt; tag — loops forever, transparent background, no video player</p>
+  <div class="demo-box">
+    <img class="sticker-img" src="sn_boy_chariot_sticker.webp" alt="Ratha Yatra chariot sticker">
+    <p class="note">This is a single &lt;img src="sn_boy_chariot_sticker.webp"&gt; — the browser animates it natively, same as a GIF but smaller and with real transparency.</p>
+  </div>
+
+  <h2>2. Walking along your route map</h2>
+  <p class="sub">Same sticker, animated along a path with pure CSS (no JS, no video)</p>
+  <div class="route-wrap">
+    <div class="stop-row">
+      <div class="stop start">Ayappa Temple<br><small>START · 2:00 PM</small></div>
+      <div class="stop">Padma Nagar</div>
+      <div class="stop">Dhamankar Naka</div>
+      <div class="stop">BNN College</div>
+    </div>
+    <div class="stop-row" style="margin-bottom:0;">
+      <div class="stop end">Maharaja Ground<br><small>END POINT</small></div>
+      <div class="stop">Fene Gaon</div>
+      <div class="stop">Peace Park</div>
+      <div class="stop">Chandan Baug</div>
+      <div class="stop">Varal Devi Circle</div>
+    </div>
+
+    <img class="walker" src="sn_boy_chariot_sticker.webp" alt="walking chariot">
+  </div>
+  <p class="note" style="max-width:700px;">The path in this demo is a placeholder curve — swap the <code>d</code> value inside <code>offset-path: path('...')</code> for the exact coordinates of your route line so it follows your stop markers precisely.</p>
+
+</body>
+</html>
