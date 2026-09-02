@@ -7,6 +7,276 @@
   <meta name="description" content="Help feed school children and sadhus with daily prasadam distribution in Bhiwandi. Sponsor a meal online under 80G tax benefit.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="images/logo_bhiwandi.png" type="image/png">
+  <style>
+    .annadaan-container {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0 2rem 0; /* Reduced top padding */
+    }
+    
+    /* Table styling */
+    .seva-table-card {
+      background: #FFFDFB;
+      border: 1px solid rgba(243, 176, 27, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .seva-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .seva-table th {
+      background: #8A1A24;
+      color: #FFF;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 16px 20px;
+      text-align: left;
+    }
+    
+    .seva-table th:nth-child(2) {
+      text-align: right;
+    }
+    
+    .seva-table th:last-child {
+      text-align: right;
+      padding-right: 24px;
+    }
+    
+    .seva-table td {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(243, 176, 27, 0.15);
+      vertical-align: middle;
+      font-size: 0.95rem;
+      color: #333;
+    }
+    
+    .seva-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .seva-table tr:nth-child(even) {
+      background: #FFFDFB;
+    }
+    
+    .seva-table tr:nth-child(odd) {
+      background: #FFFFFF;
+    }
+    
+    .seva-name {
+      font-weight: 600;
+      color: #2D3748;
+    }
+    
+    .seva-amount {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: #8A1A24;
+      font-size: 1.05rem;
+      text-align: right;
+    }
+    
+    .seva-action {
+      text-align: right;
+      padding-right: 24px;
+    }
+    
+    .table-donate-btn {
+      background: #F3B01B;
+      color: #2D3748;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 18px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 5px rgba(243, 176, 27, 0.25);
+    }
+    
+    .table-donate-btn:hover {
+      background: #8A1A24;
+      color: #FFF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(138, 26, 36, 0.35);
+    }
+    
+    /* Input box for custom amount */
+    .custom-amount-box {
+      border: 1.5px solid #F3B01B;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      width: 130px;
+      margin-right: 12px;
+      outline: none;
+      font-weight: 600;
+      color: #8A1A24;
+      background: #FFF;
+    }
+    
+    /* Gallery styling */
+    .gallery-preview-box {
+      position: sticky;
+      top: 120px;
+    }
+    
+    .main-preview-img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 4px solid #FFF;
+      transition: opacity 0.2s ease;
+    }
+    
+    .gallery-thumbs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    
+    .thumb-img {
+      width: 100%;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2.5px solid transparent;
+      transition: all 0.25s ease;
+      opacity: 0.8;
+    }
+    
+    .thumb-img:hover {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+    
+    .thumb-img.active {
+      border-color: #F3B01B;
+      box-shadow: 0 4px 12px rgba(243, 176, 27, 0.4);
+      opacity: 1;
+      transform: scale(1.02);
+    }
+    
+    @media (max-width: 991px) {
+      .annadaan-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .main-preview-img {
+        height: 380px;
+      }
+    }
+
+    /* Lock navbar height, background, and shadow to prevent scrolling layout-jumps */
+    .nav-top, .nav-top.scrolled {
+      height: 74px !important; /* Fixed compact height */
+      background: #FFFDF9 !important; /* Soft cream color */
+      position: sticky !important;
+      top: 0 !important;
+      box-shadow: var(--shadow-sm) !important;
+      transition: none !important;
+      border-bottom: 1px solid rgba(243, 176, 27, 0.2) !important;
+    }
+    
+    /* Lock brand text colors */
+    .nav-top .nav-brand .b1, .nav-top.scrolled .nav-brand .b1 {
+      color: #8A1A24 !important;
+    }
+    .nav-top .nav-brand .b2, .nav-top.scrolled .nav-brand .b2 {
+      color: #666666 !important;
+    }
+    
+    /* Lock link text colors */
+    .nav-top .nav-links li a, .nav-top.scrolled .nav-links li a {
+      color: #2D3748 !important;
+    }
+    .nav-top .nav-links li a:hover, .nav-top.scrolled .nav-links li a:hover {
+      color: #8A1A24 !important;
+    }
+    .nav-top .hamburger span, .nav-top.scrolled .hamburger span {
+      background: #8A1A24 !important;
+    }
+    
+    /* Lock logo size and filter */
+    .nav-top .nav-logo-mark, .nav-top.scrolled .nav-logo-mark {
+      width: 60px !important;
+      height: 60px !important;
+    }
+    .nav-top .nav-logo-mark img, .nav-top.scrolled .nav-logo-mark img {
+      width: 54px !important;
+      height: 54px !important;
+      filter: none !important;
+    }
+    @media (max-width: 991px) {
+      .annadaan-title-one-line {
+        white-space: normal !important;
+        font-size: 1.5rem !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .annadaan-header-banner-wrap {
+        display: none !important;
+      }
+    }
+    /* Pull content even closer */
+    .sacred-divider {
+      margin: 0.5rem auto !important;
+    }
+
+    /* Header Slideshow Styles */
+    .annadaan-header-banner-wrap {
+      width: 520px;
+      height: 110px;
+      overflow: hidden;
+      position: relative;
+      margin-right: 50px;
+      flex-shrink: 0;
+    }
+    .annadaan-header-slideshow-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      animation: header-slide-loop-4 12s infinite ease-in-out;
+    }
+    .annadaan-header-slide {
+      width: 25%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-shrink: 0;
+    }
+    @keyframes header-slide-loop-4 {
+      0%, 28% {
+        transform: translateX(0);
+      }
+      33%, 61% {
+        transform: translateX(-25%);
+      }
+      66%, 94% {
+        transform: translateX(-50%);
+      }
+      98%, 100% {
+        transform: translateX(-75%);
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -105,51 +375,230 @@
     </div>
   </nav>
 
-  <!-- BANNER HEADER -->
-  <section class="section dark-section" style="padding: 10rem 0 6rem; text-align: center; background-image: linear-gradient(rgba(17,9,5,0.7), rgba(17,9,5,0.9)), url('images/annadaan.jpg.jpg'); background-size: cover; background-position: center;">
-    <div class="container">
-      <span class="label" style="color:var(--gold)">Food For Life</span>
-      <h1 style="color:var(--white); font-weight: 300; margin-top: 1rem;">Sponsor <em>Annadaan Seva</em></h1>
-      <div class="sacred-divider"><span>🍲</span></div>
+  <!-- COMPACT RED HEADER STRIP -->
+  <section style="background: #8A1A24; padding: 0.6rem 0; color: #fff; border-bottom: 3.5px solid #F3B01B; margin-top: 0;">
+    <div class="container" style="max-width: 1200px; width: 95%; display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+      <!-- Left text info -->
+      <div>
+        <h1 style="font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 700; margin: 0; color: #fff; text-transform: uppercase; letter-spacing: 1px; line-height: 1.1;">Annadaan</h1>
+        <div style="width: 580px; height: 2px; background-color: #F3B01B; margin: 10px 0 12px; opacity: 1;"></div>
+        <div style="font-size: 0.85rem; color: rgba(255,255,255,0.75); font-family: 'Outfit', sans-serif; font-weight: 500;">
+          <a href="index.html" style="color: rgba(255,255,255,0.75); text-decoration: none;">Home</a> &nbsp;▸&nbsp; <span style="color: #F3B01B;">Annadaan</span>
+        </div>
+      </div>
+      <!-- Right Circular image & text callout Slideshow -->
+      <div class="annadaan-header-banner-wrap">
+        <div class="annadaan-header-slideshow-track">
+          
+          <!-- Slide 1: Annadaan Seva -->
+          <div class="annadaan-header-slide">
+            <div style="width: 110px; height: 110px; border-radius: 50%; border: 3px solid #F3B01B; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #FFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <img src="images/annadaan_monk_serving.jpg" alt="ISKCON Annadaan Seva" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: #FFF; font-weight: 500; text-align: left; line-height: 1.25;">
+              Support Daily<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: inline-block; margin: 2px 0; vertical-align: middle;">Annadaan</span> On the auspicious day of<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: block; margin-top: 3px; line-height: 1.1; white-space: nowrap;">Raksha Bandhan & Purnima</span>
+            </div>
+          </div>
+
+          <!-- Slide 2: Vidyadaan Seva -->
+          <div class="annadaan-header-slide">
+            <div style="width: 110px; height: 110px; border-radius: 50%; border: 3px solid #F3B01B; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #FFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <img src="images/vidyadaan_presentation.jpg" alt="ISKCON Vidyadaan Seva" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: #FFF; font-weight: 500; text-align: left; line-height: 1.25;">
+              Perform Vidyadaan<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: inline-block; margin: 2px 0; vertical-align: middle;">Vidyadaan</span> On the auspicious day of<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: block; margin-top: 3px; line-height: 1.1; white-space: nowrap;">Raksha Bandhan & Purnima</span>
+            </div>
+          </div>
+
+          <!-- Slide 3: Sadhu Seva -->
+          <div class="annadaan-header-slide">
+            <div style="width: 110px; height: 110px; border-radius: 50%; border: 3px solid #F3B01B; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #FFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <img src="images/annadaan_sadhu_seva.jpg" alt="ISKCON Sadhu Seva" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: #FFF; font-weight: 500; text-align: left; line-height: 1.25;">
+              Perform<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: inline-block; margin: 2px 0; vertical-align: middle;">Sadhu Seva</span> On the auspicious day of<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: block; margin-top: 3px; line-height: 1.1; white-space: nowrap;">Raksha Bandhan & Purnima</span>
+            </div>
+          </div>
+
+          <!-- Slide 4: Duplicate of Slide 1 for seamless loop -->
+          <div class="annadaan-header-slide">
+            <div style="width: 110px; height: 110px; border-radius: 50%; border: 3px solid #F3B01B; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.3); background: #FFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <img src="images/annadaan_monk_serving.jpg" alt="ISKCON Annadaan Seva" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: #FFF; font-weight: 500; text-align: left; line-height: 1.25;">
+              Support Daily<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: inline-block; margin: 2px 0; vertical-align: middle;">Annadaan</span> On the auspicious day of<br>
+              <span style="color: #F3B01B; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; display: block; margin-top: 3px; line-height: 1.1; white-space: nowrap;">Raksha Bandhan & Purnima</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- IMPACT GIVING OPTIONS -->
-  <section class="section" style="background-color: var(--light-bg);">
-    <div class="container">
+  <section class="section" style="background-color: var(--light-bg); padding: 1.25rem 0 3.5rem;">
+    <div class="container" style="max-width: 1200px; width: 95%;">
       
-      <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 4rem;" class="reveal">
-        <span class="label">Sponsor Meals</span>
-        <h2>Choose Your Meal Sponsorship Cause</h2>
-        <div class="sacred-divider"><span>🍛</span></div>
-        <p>Your contribution directly finances standard vegetarian meals cooked under strict cleanliness in the temple kitchen and offered to Krishna before distribution.</p>
+      <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 1rem;" class="reveal">
+        <h2 class="annadaan-title-one-line" style="font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 700; color: #8A1A24; white-space: nowrap;">Help ISKCON in serving Annadaan Seva to Society</h2>
+        <div class="sacred-divider" style="margin-top: 0.8rem;"><span>🍲</span></div>
       </div>
 
-      <div class="donation-impact-grid reveal" style="grid-template-columns: repeat(4, 1fr); gap: 1.25rem;">
-        <a href="donation-form.html?cause=annadaan&amount=501" class="impact-give-card" style="text-decoration:none">
-          <span class="impact-give-icon">🍛</span>
-          <h4>Feed 10 Children</h4>
-          <p class="impact-give-desc">Sponsors hot sattvic meals for 10 school kids</p>
-          <div class="impact-give-amount">₹501</div>
-        </a>
-        <a href="donation-form.html?cause=annadaan&amount=1100" class="impact-give-card" style="text-decoration:none">
-          <span class="impact-give-icon">👨‍👩‍👧‍👦</span>
-          <h4>Sponsor a Family</h4>
-          <p class="impact-give-desc">Provides a family meal package for a week</p>
-          <div class="impact-give-amount">₹1,100</div>
-        </a>
-        <a href="donation-form.html?cause=annadaan&amount=5100" class="impact-give-card" style="text-decoration:none">
-          <span class="impact-give-icon">🏘️</span>
-          <h4>Community Annadaan</h4>
-          <p class="impact-give-desc">Feeds 100 people in local village communities</p>
-          <div class="impact-give-amount">₹5,100</div>
-        </a>
-        <a href="donation-form.html?cause=annadaan&amount=11000" class="impact-give-card" style="text-decoration:none">
-          <span class="impact-give-icon">📦</span>
-          <h4>Festival Feeding</h4>
-          <p class="impact-give-desc">Sponsors 200+ meals prepared during major festivals</p>
-          <div class="impact-give-amount">₹11,000</div>
-        </a>
+      <div class="annadaan-container reveal">
+        <!-- Left Column: Seva Sponsorship Table -->
+        <div class="seva-table-card">
+          <table class="seva-table">
+            <thead>
+              <tr>
+                <th>DONATE FOR</th>
+                <th>AMOUNT</th>
+                <th>DONATE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="seva-name">Feed 50 people</td>
+                <td class="seva-amount">₹1,500</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=1500" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 100 people</td>
+                <td class="seva-amount">₹3,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=3000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 200 people</td>
+                <td class="seva-amount">₹6,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=6000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 500 people</td>
+                <td class="seva-amount">₹15,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=15000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 1000 people</td>
+                <td class="seva-amount">₹30,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=30000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 2000 people</td>
+                <td class="seva-amount">₹60,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=60000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 3000 people</td>
+                <td class="seva-amount">₹90,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=90000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 5000 people</td>
+                <td class="seva-amount">₹1,50,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=150000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Feed 10000 people</td>
+                <td class="seva-amount">₹3,00,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=food-for-life&amount=300000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Archana Seva</td>
+                <td class="seva-amount">₹1,501</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=offer-a-puja&amount=1501" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Daily Abhishek Seva</td>
+                <td class="seva-amount">₹2,501</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=offer-a-puja&amount=2501" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Vidyadaan Seva</td>
+                <td class="seva-amount">₹5,001</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=sponsor-book-distribution&amount=5001" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Sadhu Bhojan Seva</td>
+                <td class="seva-amount">₹21,000</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=sanga-sadhu-bhojan&amount=21000" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Full day Vigraha (Deity) Seva (Arati & Bhoga)</td>
+                <td class="seva-amount">₹25,001</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=deity-worship&amount=2501" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">International Life Patron</td>
+                <td class="seva-amount">₹55,555</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=life-membership&amount=55555" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Utsav Shringar Seva</td>
+                <td class="seva-amount">₹51,001</td>
+                <td class="seva-action">
+                  <a href="donation-form.html?cause=deity-worship&amount=51001" class="table-donate-btn">DONATE</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="seva-name">Any amount you wish</td>
+                <td class="seva-amount" style="text-align: right; padding-right: 0;">
+                  <input type="number" id="customSevaInput" class="custom-amount-box" placeholder="₹ Enter amount" min="100">
+                </td>
+                <td class="seva-action">
+                  <button type="button" class="table-donate-btn" onclick="donateCustomAmount()">DONATE</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right Column: Interactive Gallery -->
+        <div class="gallery-preview-box">
+          <img src="images/annadaan_distribution.jpg" id="mainPreview" class="main-preview-img" alt="Annadaan Food Distribution">
+          <div class="gallery-thumbs-row">
+            <img src="images/annadaan_distribution.jpg" class="thumb-img active" onclick="swapPreview(this)" alt="Food Distribution">
+            <img src="images/1762312582207.jpg" class="thumb-img" onclick="swapPreview(this)" alt="Distribution 2">
+            <img src="images/1762312619277.jpg" class="thumb-img" onclick="swapPreview(this)" alt="Distribution 3">
+            <img src="images/1780806048671.jpg" class="thumb-img" onclick="swapPreview(this)" alt="Distribution 4">
+          </div>
+        </div>
       </div>
 
     </div>
@@ -293,5 +742,37 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    function swapPreview(el) {
+      const mainPreview = document.getElementById("mainPreview");
+      const thumbs = document.querySelectorAll(".thumb-img");
+      
+      // Fade out effect
+      mainPreview.style.opacity = 0.3;
+      
+      setTimeout(() => {
+        // Swap src
+        mainPreview.src = el.src;
+        mainPreview.alt = el.alt;
+        // Fade in
+        mainPreview.style.opacity = 1;
+      }, 150);
+
+      // Manage active class
+      thumbs.forEach(t => t.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function donateCustomAmount() {
+      const customInput = document.getElementById("customSevaInput");
+      const amount = customInput.value;
+      if (!amount || amount < 100) {
+        alert("Please enter a valid donation amount of ₹100 or more.");
+        customInput.focus();
+        return;
+      }
+      window.location.href = "donation-form.html?cause=food-for-life&amount=" + amount;
+    }
+  </script>
 </body>
 </html>
