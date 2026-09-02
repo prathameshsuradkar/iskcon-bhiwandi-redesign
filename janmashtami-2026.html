@@ -467,8 +467,11 @@
     .timeline-marquee-container{overflow:hidden;width:100%;position:relative;padding:10px 0 25px}
     .timeline{display:flex !important;width:max-content;gap:16px;animation:marquee-rtl 30s linear infinite}
     .timeline:hover{animation-play-state:paused}
-    .time-card{display:flex;align-items:center;gap:15px;border:1px solid rgba(243,168,59,0.48);border-radius:18px;padding:16px;background:#fffbf6;width:310px;min-height:130px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s cubic-bezier(.2,.8,.2,1),border-color .3s ease,background-color .3s ease;text-align:left;flex-shrink:0}
+    .time-card{cursor:pointer;display:flex;align-items:center;gap:15px;border:1px solid rgba(243,168,59,0.48);border-radius:18px;padding:16px;background:#fffbf6;width:310px;min-height:130px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s cubic-bezier(.2,.8,.2,1),border-color .3s ease,background-color .3s ease;text-align:left;flex-shrink:0}
     .time-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(73,53,35,0.12);border-color:rgba(231,152,24,0.85);background:#fff}
+    .time-card.is-active{transform:translateY(-6px);box-shadow:0 18px 40px rgba(169,30,38,.22);border-color:var(--maroon);background:#fff9f7}
+    .time-card.is-active .time{color:var(--maroon);letter-spacing:.14em}
+    .time-card.is-active h3{color:#640a12}
     .time-card-img{width:105px;height:105px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid rgba(243,168,59,0.35)}
     .time-card-content{flex:1;min-width:0}
     .time-card .time{color:var(--maroon);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:letter-spacing .3s ease}
@@ -480,6 +483,41 @@
     .schedule-video-wrap, .section-head .btn{position:relative;z-index:2}
     .schedule-video-wrap{position:absolute;left:67%;bottom:-35px;transform:translateX(-50%);display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:5;overflow:visible}
     .schedule-kirtan-video{height:230px;object-fit:contain;mix-blend-mode:multiply}
+
+    .schedule-detail-panel{max-height:0;opacity:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease,margin .5s cubic-bezier(.2,.8,.2,1);margin-top:0}
+    .schedule-detail-panel.is-open{max-height:900px;opacity:1;margin-top:24px}
+    .detail-inner{background:linear-gradient(180deg,#fffdf9,#fffaf1);border:1px solid rgba(231,152,24,.35);border-radius:22px;box-shadow:0 20px 50px rgba(53,34,22,.14);padding:22px;display:flex;gap:26px;position:relative;transform:translateY(-10px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+    .schedule-detail-panel.is-open .detail-inner{transform:translateY(0);opacity:1}
+    .detail-image-wrap{flex:0 0 42%;max-width:42%;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(53,34,22,.14);min-height:180px;background:#f3e6d6}
+    .detail-image-wrap img{width:100%;height:100%;min-height:180px;max-height:320px;object-fit:cover;display:block;transition:opacity .35s ease}
+    .detail-content{flex:1;min-width:0;display:flex;flex-direction:column}
+    .detail-badge{display:inline-block;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--saffron-dark);background:rgba(231,152,24,.12);border:1px solid rgba(231,152,24,.35);border-radius:999px;padding:5px 14px;margin-bottom:12px}
+    .detail-title{font-family:"Playfair Display",serif;font-size:26px;line-height:1.15;margin:0 0 12px;color:#640a12}
+    .detail-divider{display:flex;align-items:center;width:100%;margin:0 0 14px}
+    .detail-divider::before{content:"";height:1px;flex:0 0 44px;background:linear-gradient(to right,var(--maroon),rgba(201,162,75,.4))}
+    .detail-divider::after{content:"";height:1px;flex:1;background:linear-gradient(to right,rgba(201,162,75,.4),transparent)}
+    .detail-desc{font-size:14.5px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+    .detail-info-row{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:20px}
+    .detail-info-item{min-width:120px}
+    .detail-info-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon);margin-bottom:4px}
+    .detail-info-value{font-size:13.5px;color:var(--ink);font-weight:600}
+    .detail-cta-row{margin-top:auto;display:flex;justify-content:flex-end}
+    .detail-cta{min-height:44px;padding:0 24px;font-size:12px;letter-spacing:.04em}
+    .detail-close{position:absolute;top:14px;right:14px;width:36px;height:36px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(169,30,38,.25);background:#fff;color:var(--maroon);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .3s ease,transform .3s ease}
+    .detail-close:hover{background:rgba(169,30,38,.08);transform:rotate(90deg)}
+
+    @media(max-width:780px){
+      .detail-inner{flex-direction:column;padding:18px;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+      .detail-image-wrap{max-width:100%;flex:0 0 auto;min-height:0}
+      .detail-image-wrap img{max-height:220px;min-height:160px}
+      .detail-title{font-size:22px}
+      .detail-cta-row{justify-content:stretch}
+      .detail-cta{width:100%}
+      .schedule-detail-panel.is-open{max-height:none}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .schedule-detail-panel,.detail-inner,.detail-close{transition:none!important}
+    }
 
     /* --- SEVA OFFERINGS STYLING --- */
     .seva{background:#FFE9D2; padding: 80px 0; position: relative; overflow: hidden;}
@@ -902,7 +940,7 @@
         </div>
         <div class="timeline-marquee-container">
           <div class="timeline">
-            <article class="time-card">
+            <article class="time-card" data-event="mangala">
               <img src="images/SY-28.jpg" alt="Morning Darshan" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Morning</div>
@@ -910,7 +948,7 @@
                 <p>Begin the sacred day with darshan, kirtan and temple worship.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="kirtan">
               <img src="images/_DSC6406.jpg" alt="Devotional Katha" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Daytime</div>
@@ -918,7 +956,7 @@
                 <p>Join devotional singing and hear the glories of Sri Krishna&rsquo;s appearance.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="drama">
               <img src="images/Sri Krishna Janmashtami 2025/JA5.JPG" alt="Drama & Krishna Leela" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Evening</div>
@@ -926,7 +964,7 @@
                 <p>Devotees, including children, enact scenes from the Lord&rsquo;s childhood pastimes.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="festival">
               <img src="images/timeline_evening.jpg" alt="Evening Offerings" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Evening</div>
@@ -934,7 +972,7 @@
                 <p>Special darshan, bhajans, offerings and festivities continue through the evening.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="abhishek">
               <img src="images/Sri Krishna Janmashtami 2025/JA18.JPG" alt="Midnight Abhishek" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Midnight</div>
@@ -942,7 +980,7 @@
                 <p>Celebrate the divine appearance of Sri Krishna at Nishita Kaal.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="mangala">
               <img src="images/SY-28.jpg" alt="Morning Darshan" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Morning</div>
@@ -950,7 +988,7 @@
                 <p>Begin the sacred day with darshan, kirtan and temple worship.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="kirtan">
               <img src="images/_DSC6406.jpg" alt="Devotional Katha" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Daytime</div>
@@ -958,7 +996,7 @@
                 <p>Join devotional singing and hear the glories of Sri Krishna&rsquo;s appearance.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="drama">
               <img src="images/Sri Krishna Janmashtami 2025/JA5.JPG" alt="Drama & Krishna Leela" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Evening</div>
@@ -966,7 +1004,7 @@
                 <p>Devotees, including children, enact scenes from the Lord&rsquo;s childhood pastimes.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="festival">
               <img src="images/timeline_evening.jpg" alt="Evening Offerings" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Evening</div>
@@ -974,7 +1012,7 @@
                 <p>Special darshan, bhajans, offerings and festivities continue through the evening.</p>
               </div>
             </article>
-            <article class="time-card">
+            <article class="time-card" data-event="abhishek">
               <img src="images/Sri Krishna Janmashtami 2025/JA18.JPG" alt="Midnight Abhishek" class="time-card-img">
               <div class="time-card-content">
                 <div class="time">Midnight</div>
@@ -982,6 +1020,37 @@
                 <p>Celebrate the divine appearance of Sri Krishna at Nishita Kaal.</p>
               </div>
             </article>
+          </div>
+        </div>
+        <div class="schedule-detail-panel" id="scheduleDetailPanel" role="region" aria-hidden="true">
+          <div class="detail-inner">
+            <button type="button" class="detail-close" id="scheduleDetailClose" aria-label="Close details">&times;</button>
+            <div class="detail-image-wrap">
+              <img id="scheduleDetailImage" src="" alt="">
+            </div>
+            <div class="detail-content">
+              <span class="detail-badge" id="scheduleDetailBadge"></span>
+              <h3 class="detail-title" id="scheduleDetailTitle"></h3>
+              <div class="detail-divider" aria-hidden="true"></div>
+              <p class="detail-desc" id="scheduleDetailDesc"></p>
+              <div class="detail-info-row">
+                <div class="detail-info-item">
+                  <div class="detail-info-label">Time</div>
+                  <div class="detail-info-value" id="scheduleDetailTime"></div>
+                </div>
+                <div class="detail-info-item">
+                  <div class="detail-info-label">Location</div>
+                  <div class="detail-info-value" id="scheduleDetailLocation"></div>
+                </div>
+                <div class="detail-info-item">
+                  <div class="detail-info-label">Who Can Attend</div>
+                  <div class="detail-info-value" id="scheduleDetailAudience"></div>
+                </div>
+              </div>
+              <div class="detail-cta-row">
+                <a href="#visit" class="btn btn-primary detail-cta" id="scheduleDetailCta">Know More</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1892,6 +1961,153 @@
         }, { threshold: 0.15 });
         
         observer.observe(section);
+      })();
+
+      // --- INTERACTIVE SCHEDULE DETAIL PANEL ---
+      (function() {
+        var EVENT_DATA = {
+          mangala: {
+            badge: "Morning",
+            title: "Mangala Arati & Darshan",
+            fullDescription: "Begin the sacred day with the temple's early morning Mangala Arati. Devotees gather for darshan of the Deities, offering prayers and kirtan as the temple awakens to celebrate Sri Krishna Janmashtami.",
+            time: "6:00 AM – 7:30 AM",
+            location: "Main Temple Hall",
+            audience: "Open to all devotees",
+            buttonText: "Know More"
+          },
+          kirtan: {
+            badge: "Daytime",
+            title: "Kirtan & Krishna Katha",
+            fullDescription: "Join devotees through the day for melodious kirtan and enriching Krishna Katha sessions, where the pastimes and glories of Sri Krishna are narrated and celebrated with song.",
+            time: "9:00 AM – 4:00 PM",
+            location: "Main Temple Hall",
+            audience: "Open to all devotees",
+            buttonText: "Know More"
+          },
+          drama: {
+            badge: "Evening",
+            title: "Drama & Krishna Leela",
+            fullDescription: "Devotees, including children, enact vivid scenes from Lord Krishna's childhood pastimes in a heartfelt dramatic presentation, bringing the Leela to life for the whole community.",
+            time: "5:00 PM – 7:00 PM",
+            location: "Festival Stage",
+            audience: "Families & children welcome",
+            buttonText: "Know More"
+          },
+          festival: {
+            badge: "Evening",
+            title: "Festival Celebrations",
+            fullDescription: "The evening continues with special darshan, bhajans, decorative offerings and festivities as the temple comes alive in preparation for the midnight celebration of the Lord's appearance.",
+            time: "7:00 PM – 11:00 PM",
+            location: "Temple Courtyard",
+            audience: "Open to all devotees",
+            buttonText: "Know More"
+          },
+          abhishek: {
+            badge: "Midnight",
+            title: "Maha Abhishek & Janmotsav",
+            fullDescription: "Celebrate the divine appearance of Sri Krishna at Nishita Kaal with the grand Maha Abhishek — a sacred bathing ceremony for the Deities — followed by Janmotsav celebrations.",
+            time: "11:30 PM – 1:00 AM",
+            location: "Main Temple Hall",
+            audience: "Open to all devotees",
+            buttonText: "Join The Event"
+          }
+        };
+
+        var panel = document.getElementById("scheduleDetailPanel");
+        if (!panel) return;
+
+        var closeBtn = document.getElementById("scheduleDetailClose");
+        var imgEl = document.getElementById("scheduleDetailImage");
+        var badgeEl = document.getElementById("scheduleDetailBadge");
+        var titleEl = document.getElementById("scheduleDetailTitle");
+        var descEl = document.getElementById("scheduleDetailDesc");
+        var timeEl = document.getElementById("scheduleDetailTime");
+        var locationEl = document.getElementById("scheduleDetailLocation");
+        var audienceEl = document.getElementById("scheduleDetailAudience");
+        var ctaEl = document.getElementById("scheduleDetailCta");
+
+        var cards = Array.prototype.slice.call(document.querySelectorAll(".time-card[data-event]"));
+        var activeCard = null;
+
+        function firstCardImage(eventId) {
+          var match = document.querySelector('.time-card[data-event="' + eventId + '"] .time-card-img');
+          return match ? match.getAttribute("src") : "";
+        }
+
+        function openPanel(card) {
+          var eventId = card.getAttribute("data-event");
+          var data = EVENT_DATA[eventId];
+          if (!data) return;
+
+          panel.classList.add("is-transitioning");
+
+          imgEl.style.opacity = "0";
+          window.setTimeout(function () {
+            imgEl.src = firstCardImage(eventId);
+            imgEl.alt = data.title;
+            imgEl.style.opacity = "1";
+          }, 120);
+
+          badgeEl.textContent = data.badge;
+          titleEl.textContent = data.title;
+          descEl.textContent = data.fullDescription;
+          timeEl.textContent = data.time;
+          locationEl.textContent = data.location;
+          audienceEl.textContent = data.audience;
+          ctaEl.textContent = data.buttonText;
+
+          cards.forEach(function (c) { c.classList.remove("is-active"); });
+          card.classList.add("is-active");
+          activeCard = card;
+
+          panel.classList.add("is-open");
+          panel.setAttribute("aria-hidden", "false");
+
+          window.setTimeout(function () {
+            var rect = panel.getBoundingClientRect();
+            if (rect.bottom > window.innerHeight) {
+              panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          }, 300);
+        }
+
+        function closePanel() {
+          panel.classList.remove("is-open");
+          panel.setAttribute("aria-hidden", "true");
+          if (activeCard) {
+            activeCard.classList.remove("is-active");
+            activeCard = null;
+          }
+        }
+
+        cards.forEach(function (card) {
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.addEventListener("click", function () {
+            if (activeCard === card) {
+              closePanel();
+            } else {
+              openPanel(card);
+            }
+          });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            closePanel();
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closePanel();
+        });
       })();
     })();
   </script>
